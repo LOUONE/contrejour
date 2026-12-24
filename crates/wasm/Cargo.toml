@@ -1,0 +1,19 @@
+[package]
+name = "contrejour-wasm"
+description = "Thin WebAssembly layer over contrejour-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+contrejour-core.workspace = true
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+
+[lints]
+workspace = true
