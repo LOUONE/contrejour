@@ -1,0 +1,15 @@
+From: Book Club <news@books.example>
+To: louis@maison.example
+Subject: December reading
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="alt"
+
+--alt
+Content-Type: text/plain; charset=utf-8
+
+Short text.
+--alt
+Content-Type: text/html; charset=utf-8
+
+<p>A longer page.</p>
+--alt--

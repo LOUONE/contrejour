@@ -1,0 +1,7 @@
+From: "Parcel Service" <info@parcel.example>
+To: louis@maison.example
+Subject: Your parcel
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>Track it <a href="http://198.51.100.23/track">here</a>.</p>
