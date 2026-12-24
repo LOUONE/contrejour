@@ -12,6 +12,12 @@ import {
 } from './strings.ts';
 import type { Attachment, Done, FailureReason, Summary } from './worker/messages.ts';
 
+/**
+ * iOS greys out .eml files when no installed app declares that type. The last entry means "any
+ * file": the user can pick the email, and the engine deals with the rest.
+ */
+const ACCEPTED_FILES = '.eml,message/rfc822,application/octet-stream';
+
 type Startup = { totalMs: number; initMs: number };
 type Reading = { result: Done; runs: number };
 
@@ -48,7 +54,7 @@ export function App({ analyser }: { analyser: Analyser }) {
         {strings.analyseExample}
       </button>
       <label htmlFor="file">{strings.chooseFile}</label>
-      <input id="file" type="file" accept=".eml,message/rfc822" onChange={analyseFile} />
+      <input id="file" type="file" accept={ACCEPTED_FILES} onChange={analyseFile} />
 
       <section className="result" aria-live="polite">
         <h2>{strings.resultTitle}</h2>
