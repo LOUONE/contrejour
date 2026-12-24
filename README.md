@@ -6,8 +6,9 @@ The analysis runs in the browser, with a Rust core compiled to WebAssembly.
 **Status: phase 0, prototype.** The page is throwaway. It only shows that the core can read an email
 in the browser, and how long that takes.
 
-A Content Security Policy forbids the page to make network requests. The test that proves it is not
-written yet. See [the phase 0 plan](docs/plan/phase-0.md).
+A Content Security Policy forbids the page to make network requests. It does not stop everything:
+`make e2e` tries to send data out in three browsers, and writes what passed in
+[docs/reports/zero-network.md](docs/reports/zero-network.md).
 
 ## Run it
 
@@ -18,6 +19,8 @@ make setup    # install the pinned wasm-bindgen-cli and the web dependencies
 make test     # run the tests
 make check    # everything CI runs
 make serve    # build, then open http://127.0.0.1:4173
+make setup-e2e  # download the three test browsers into web/node_modules
+make e2e      # try to send data out of the page, in three browsers
 ```
 
 `make` alone lists the targets.

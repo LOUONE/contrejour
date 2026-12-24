@@ -14,6 +14,8 @@
     "types": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json && tsc --noEmit -p tsconfig.node.json",
     "format": "biome check --write .",
     "serve": "node server/serve.ts",
+    "setup:e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium firefox webkit",
+    "e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test -c e2e/playwright.config.ts",
     "size": "node scripts/size.ts"
   },
   "dependencies": {
@@ -22,6 +24,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.66.1",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
