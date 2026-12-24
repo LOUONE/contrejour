@@ -21,7 +21,7 @@ Remove `'self'`. The page becomes one HTML file. Its script and its style are al
 the worker starts from a `blob:` URL, fonts and images are `data:` URLs.
 
 The test runs this variant too. It works in the three browsers, online and offline, for the same
-weight (157,754 bytes with brotli, 158,134 today). 11 attempts still pass in each browser, none of
+weight (about 158 KB with brotli in both cases). 11 attempts still pass in each browser, none of
 them from the worker.
 
 ## Refused
