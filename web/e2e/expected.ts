@@ -90,6 +90,10 @@ const notProven: Record<BrowserName, string[]> = {
     'own, page: link icon',
     // Works in the page, and in the worker for our own site. We do not know why it fails here.
     'other, worker: FontFace',
+    // Playwright's WebKit has WebTransport on macOS, but not on Linux, where the CI runs.
+    ...(process.platform === 'linux'
+      ? ['other, page: WebTransport', 'other, worker: WebTransport']
+      : []),
   ],
 };
 
