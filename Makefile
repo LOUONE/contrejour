@@ -31,7 +31,7 @@ setup-rust:
 
 wasm:
 	cargo build --locked --release --target wasm32-unknown-unknown -p contrejour-wasm
-	wasm-bindgen --target web --out-dir $(WASM_DIR) $(WASM_IN)
+	wasm-bindgen --target web --remove-name-section --remove-producers-section --out-dir $(WASM_DIR) $(WASM_IN)
 
 lint: lint-rust lint-web
 

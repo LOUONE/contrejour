@@ -28,4 +28,5 @@ opt-level = "z"
 lto = "fat"
 codegen-units = 1
 panic = "abort"
-strip = true
+# Keeps the `target_features` section, which wasm-bindgen reads. The Makefile removes the names.
+strip = "debuginfo"
