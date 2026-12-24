@@ -1,0 +1,7 @@
+{
+  // Files that run in Node: the server, the scripts, the Vite config and all the tests.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["node", "vite/client"] },
+  "include": ["vite.config.ts", "server", "scripts", "tests", "src/**/*.test.ts"],
+  "exclude": []
+}

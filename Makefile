@@ -7,10 +7,8 @@ WASM_BINDGEN := 0.2.130
 WASM_IN := target/wasm32-unknown-unknown/release/contrejour_wasm.wasm
 WASM_DIR := web/src/generated
 WASM_OUT := $(WASM_DIR)/contrejour_wasm_bg.wasm
-HAS_WEB := $(wildcard web/package.json)
-NO_WEB = @echo "Skipped $@: web/package.json does not exist yet."
 
-.PHONY: help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web size text check
+.PHONY: help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web serve serve-lan size text check
 
 help:
 	@echo "contrejour, available targets:"
@@ -19,7 +17,9 @@ help:
 	@echo "  lint     Check format and lints, Rust then web"
 	@echo "  format   Fix the format"
 	@echo "  test     Run all tests"
-	@echo "  size     Print the raw, gzip and brotli size of the WASM"
+	@echo "  serve    Build, then serve the site on this machine only"
+	@echo "  serve-lan  The same, open to the local network, to test on a phone"
+	@echo "  size     Print the raw, gzip and brotli size of the WASM and of web/dist"
 	@echo "  text     Fail on long dashes in tracked files"
 	@echo "  check    Everything CI runs"
 
@@ -31,7 +31,7 @@ setup-rust:
 
 wasm:
 	cargo build --locked --release --target wasm32-unknown-unknown -p contrejour-wasm
-	wasm-bindgen --target web --out-dir $(WASM_DIR) $(WASM_IN)
+	wasm-bindgen --target web --omit-default-module-path --remove-name-section --remove-producers-section --out-dir $(WASM_DIR) $(WASM_IN)
 
 lint: lint-rust lint-web
 
@@ -44,10 +44,12 @@ test: test-rust test-web
 test-rust:
 	cargo test --locked --workspace
 
-size: wasm
+size: build-web
+	@echo "WASM alone"
 	@printf "raw     %8d bytes\n" $$(wc -c < $(WASM_OUT))
 	@printf "gzip    %8d bytes\n" $$(gzip -9 -n -c $(WASM_OUT) | wc -c)
 	@printf "brotli  %8d bytes\n" $$(brotli -q 11 -c $(WASM_OUT) | wc -c)
+	@cd web && npm run --silent size
 
 text:
 	python3 scripts/check_text.py
@@ -55,7 +57,6 @@ text:
 check: lint test size text build-web
 
 # The web app imports the generated WASM, so its steps build it first.
-ifneq ($(HAS_WEB),)
 setup-web:
 	cd web && npm ci
 
@@ -66,16 +67,15 @@ format:
 lint-web: wasm
 	cd web && npm run lint
 
-test-web: wasm
-	cd web && npm test
-
 build-web: wasm
 	cd web && npm run build
-else
-setup-web lint-web test-web build-web:
-	$(NO_WEB)
 
-format:
-	cargo fmt --all
-	@echo "Skipped the web format: web/package.json does not exist yet."
-endif
+# Some tests read the built files.
+test-web: build-web
+	cd web && npm test
+
+serve: build-web
+	cd web && npm run --silent serve
+
+serve-lan: build-web
+	cd web && npm run --silent serve -- --host 0.0.0.0

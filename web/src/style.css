@@ -1,0 +1,114 @@
+:root {
+  --background: #d9e1ea;
+  --text: #13203b;
+  --secondary: #44536f;
+  --block: #fbfcfd;
+  --focus: #34549b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font:
+    17px / 1.5 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+  /* Safari on iPhone would enlarge some text in landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  margin: 24px 0 16px;
+  padding: 10px 16px;
+  border: 0;
+  background: var(--text);
+  color: var(--block);
+}
+
+label {
+  display: block;
+}
+
+input {
+  padding: 8px 0;
+}
+
+/* The browser's own button is small, with round corners on iPhone. */
+::file-selector-button {
+  min-height: 44px;
+  margin-right: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+section {
+  margin-top: 24px;
+}
+
+.result {
+  padding: 16px;
+  background: var(--block);
+}
+
+dl {
+  margin: 0;
+}
+
+dl > div + div {
+  margin-top: 12px;
+}
+
+dt,
+.secondary {
+  color: var(--secondary);
+}
+
+dd {
+  margin: 0;
+}
