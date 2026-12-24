@@ -1,0 +1,15 @@
+# Build output
+target/
+node_modules/
+dist/
+web/src/generated/
+.vercel/
+
+# Real mail never enters this repo
+private/
+*.mbox
+
+# Secrets
+.env*
+
+.DS_Store
