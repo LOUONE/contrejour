@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./private/**)",
+      "Read(**/*.mbox)",
+      "Read(~/mailguard-data/**)"
+    ]
+  },
+  "sandbox": {
+    "filesystem": {
+      "denyRead": ["~/mailguard-data"]
+    }
+  }
+}

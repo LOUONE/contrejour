@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+# Emails use CRLF line endings, and a test must read the exact bytes.
+*.eml -text
+
+*.woff2 binary
