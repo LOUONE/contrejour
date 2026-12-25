@@ -109,7 +109,7 @@ Three ideas hold it together.
    sun. Nothing has its own glow.
 2. **Engraved.** The landscape is cut in fine lines that swell in the dark and thin out in the light,
    like a postage stamp, a banknote, or the tint printed inside a bank envelope so that nobody reads
-   through it. Privacy has had this texture since 1903.
+   through it. Privacy has had this texture for more than a century.
 3. **Calculated, not downloaded.** There is no picture. A small program draws the scene on the
    device, from nothing, the way the analysis runs. The page says so.
 
@@ -198,8 +198,8 @@ Short, plain, kind. Tell people what to do before why. Never "safe". Never frigh
 - **Light button.** One, orange, on the lower corner of the sheet. Spreads the light over the whole
   sheet, or takes it back. Key `L`.
 - **Evidence.** A ruled list, no cards. Choosing a line sends the sun to its passage.
-- **Envelope.** Its inside has a pattern drawn from the fingerprint of the email. No two are the same.
-  This is where you open a file.
+- **Envelope.** Its inside has a pattern drawn from the fingerprint of the email. The same
+  email always has the same pattern. This is where you open a file.
 
 ## Do's and Don'ts
 
