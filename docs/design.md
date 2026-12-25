@@ -52,14 +52,15 @@ Two versions to compare, then one is deleted:
 | | Torch | Dark room |
 |---|---|---|
 | Room | Stays light | Goes dark shortly after the page opens |
-| Light | Small disc, clear edge | Wide, fades to amber, leaks around the sheet |
+| Light | Small disc, clear edge, radius 180 px, or 170 when narrow | Wide, fades to amber, leaks around the sheet, radius 250 px, or 190 when narrow |
 | Good at | The email stays easy to read, you search word by word | The idea is clear at first sight |
 | Weak at | Quieter | The unlit text is dimmer |
 
-- At rest, the lamp is on the main evidence, so the idea is visible without touching anything.
+- At rest, the lamp is on the main evidence, so the idea is visible without touching anything. The
+  clear part of the light holds the whole truth: a test checks it for each font and width.
 - With a mouse, it follows the pointer over the sheet, and goes back to its place after.
-- With a finger, you drag a handle that sits below the light, so the hand does not cover it. The page
-  still scrolls everywhere else.
+- With a finger, you drag a handle beside the centre of the light, so the hand does not cover the
+  truth. The page still scrolls everywhere else.
 - Choosing a piece of evidence, by click or keyboard, moves the lamp to its passage. Choosing a
   passage marks its evidence in the list.
 - `L` or the button lights the whole sheet.
