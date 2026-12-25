@@ -8,7 +8,7 @@ WASM_IN := target/wasm32-unknown-unknown/release/contrejour_wasm.wasm
 WASM_DIR := web/src/generated
 WASM_OUT := $(WASM_DIR)/contrejour_wasm_bg.wasm
 
-.PHONY: help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web build-prototype setup-e2e e2e shots serve serve-lan size text check
+.PHONY: help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web build-prototype setup-e2e e2e e2e-screen e2e-network shots serve serve-lan size text check
 
 help:
 	@echo "contrejour, available targets:"
@@ -19,6 +19,7 @@ help:
 	@echo "  test     Run all tests"
 	@echo "  setup-e2e  Download the three test browsers into web/node_modules"
 	@echo "  e2e      Build, test the main screen, then try to send data out of the prototype, in three browsers"
+	@echo "  e2e-screen, e2e-network  Only one half of e2e"
 	@echo "  shots    Build, then write captures of the main screen to web/shots"
 	@echo "  serve    Build, then serve the site on this machine only"
 	@echo "  serve-lan  The same, open to the local network, to test on a phone"
@@ -83,7 +84,7 @@ test-web: build-web build-prototype
 
 # Browsers stay in web/node_modules: the shared cache of Playwright belongs to other projects too.
 # `make setup` deletes web/node_modules, so run setup-e2e again after it.
-setup-e2e e2e shots: export PLAYWRIGHT_BROWSERS_PATH := 0
+setup-e2e e2e e2e-screen e2e-network shots: export PLAYWRIGHT_BROWSERS_PATH := 0
 
 setup-e2e:
 	cd web && npm run setup:e2e
@@ -91,6 +92,14 @@ setup-e2e:
 # Not part of check: it takes more than a minute. It writes docs/reports/zero-network.md.
 e2e: build-web build-prototype
 	cd web && npm run e2e
+
+# CI runs the two halves on two machines. The browsers draw this screen without a graphics card there,
+# so it also asks for fewer of them at the same time.
+e2e-screen: build-web
+	cd web && npm run e2e -- screen $(if $(WORKERS),--workers=$(WORKERS))
+
+e2e-network: build-prototype
+	cd web && npm run e2e -- zero-network
 
 shots: build-web
 	cd web && npm run --silent shots
