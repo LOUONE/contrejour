@@ -22,7 +22,7 @@ type PaypalTexts = {
 const paypal = (t: PaypalTexts): Report => ({
   level: 'alert',
   main: 'sender',
-  fingerprint: '3f9a61c27be0485d92c4e7710ab6d358',
+  fingerprint: '399a61c27be0485d92c4e7710ab6d358',
   evidence: [
     {
       id: 'sender',
@@ -49,7 +49,11 @@ const paypal = (t: PaypalTexts): Report => ({
       text(t.hello),
       {
         type: 'paragraph',
-        segments: [{ text: t.before }, { text: t.deadline, evidence: 'deadline' }, { text: t.after }],
+        segments: [
+          { text: t.before },
+          { text: t.deadline, evidence: 'deadline' },
+          { text: t.after },
+        ],
       },
       {
         type: 'paragraph',
