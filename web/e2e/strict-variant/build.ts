@@ -11,7 +11,7 @@ import type { AddressInfo } from 'node:net';
 import { resolve } from 'node:path';
 import type { Site } from '../run-attempts.ts';
 
-export const DIST = resolve(import.meta.dirname, '../../dist');
+export const DIST = resolve(import.meta.dirname, '../../dist-prototype');
 
 const hash = (text: string) => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
 
@@ -23,7 +23,7 @@ function replaceOnce(text: string, pattern: RegExp, replacement: string): string
   return text.replace(pattern, () => replacement);
 }
 
-/** `root` is a build of the app, web/dist or a copy. */
+/** `root` is a build of the prototype, web/dist-prototype or a copy. */
 export function buildStrictVariant(root: string): { html: string; csp: string } {
   const assets = resolve(root, 'assets');
   const read = (pattern: RegExp) => {

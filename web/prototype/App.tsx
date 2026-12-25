@@ -1,5 +1,6 @@
 import { type ChangeEvent, type ReactNode, useEffect, useState } from 'react';
-import type { Analyser } from './analyser.ts';
+import type { Analyser } from '../src/analyser.ts';
+import type { Attachment, Done, FailureReason, Summary } from '../src/worker/messages.ts';
 import { EXAMPLE_EMAIL } from './example.ts';
 import {
   EXAMPLE_RUNS,
@@ -10,7 +11,6 @@ import {
   formatShortMs,
   strings,
 } from './strings.ts';
-import type { Attachment, Done, FailureReason, Summary } from './worker/messages.ts';
 
 /**
  * iOS greys out .eml files when no installed app declares that type. The last entry means "any

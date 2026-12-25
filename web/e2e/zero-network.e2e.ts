@@ -1,7 +1,7 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { type BrowserType, expect, type TestInfo, test } from '@playwright/test';
+import { strings } from '../prototype/strings.ts';
 import { startServer } from '../server/serve.ts';
-import { strings } from '../src/strings.ts';
 import { launch, openApp } from './app.ts';
 import { type BrowserName, expected, type Variant } from './expected.ts';
 import { instrumentedCopy } from './instrument.ts';
