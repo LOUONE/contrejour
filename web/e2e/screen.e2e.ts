@@ -7,9 +7,15 @@ import { translations } from '../src/i18n.ts';
 
 const { fr } = translations;
 
+/**
+ * These tests check where the light goes, not how fast. On the machine of the CI, which has no
+ * graphics card, a WebKit that has just started can need 3 seconds for its very first frame.
+ */
+const ARRIVES = { timeout: 15_000 };
+
 type Fixtures = {
   site: RunningServer;
-  /** Opens the screen in French, and waits until the lamp is on. */
+  /** Opens the screen, in French unless the query says otherwise. Waits until the lamp is on. */
   open: (query?: string) => Promise<void>;
 };
 
@@ -29,7 +35,8 @@ const test = base.extend<Fixtures>({
       if (message.type() === 'error') errors.push(message.text());
     });
     await use(async (query = '') => {
-      await page.goto(`http://127.0.0.1:${site.port}/?lang=fr&${query}`);
+      // The page takes the first `lang`, so the one of the query wins.
+      await page.goto(`http://127.0.0.1:${site.port}/?${query}&lang=fr`);
       if (!query.includes('torch')) {
         await expect(page.locator('html')).toHaveAttribute('data-room', 'night');
       }
@@ -63,7 +70,7 @@ const expectLightOn = (page: Page, target: Locator) =>
       await light(page).elementHandle(),
     );
     expect(distance).toBeLessThan(2);
-  }).toPass({ timeout: 3_000 });
+  }).toPass(ARRIVES);
 
 for (const query of ['lamp=torch', 'lamp=room', 'light=all']) {
   for (const email of ['paypal', 'colleague', 'newsletter']) {
@@ -141,7 +148,7 @@ test('the light follows the mouse, then goes back', async ({ page, open, isMobil
   await expect(async () => {
     const { x, y } = await centre(light(page));
     expect(Math.hypot(x - sheet.x - 400, y - sheet.y - 300)).toBeLessThan(2);
-  }).toPass({ timeout: 3_000 });
+  }).toPass(ARRIVES);
   await page.mouse.move(sheet.x + sheet.width + 40, sheet.y + 300);
   await expectLightOn(page, spot(page, 'sender'));
 });
@@ -175,7 +182,7 @@ test('everything works with the keyboard', async ({ page, open, browserName }) =
     const after = await centre(light(page));
     expect(after.x - before.x).toBeCloseTo(24, -0.5);
     expect(after.y - before.y).toBeCloseTo(24, -0.5);
-  }).toPass({ timeout: 3_000 });
+  }).toPass(ARRIVES);
 });
 
 test.describe('on a phone', () => {
@@ -194,7 +201,7 @@ test.describe('on a phone', () => {
       expect(async () => {
         const { x } = await centre(light(page));
         expect(Math.abs(x - sheet.x - sheet.width)).toBeLessThan(2);
-      }).toPass({ timeout: 3_000 });
+      }).toPass(ARRIVES);
 
     if (browserName === 'chromium') {
       const devtools = await page.context().newCDPSession(page);
@@ -213,7 +220,7 @@ test.describe('on a phone', () => {
       await expect(async () => {
         const { x } = await centre(handle);
         expect(x).toBeLessThan(sheet.x + sheet.width - 28);
-      }).toPass({ timeout: 3_000 });
+      }).toPass(ARRIVES);
     } else {
       // Playwright cannot drag a finger here. The mouse sends the same pointer events.
       await handle.focus();
@@ -237,7 +244,7 @@ test.describe('on a phone', () => {
     await expect(async () => {
       const { x, y } = await centre(light(page));
       expect(Math.hypot(x - box.x - 20, y - box.y - 10)).toBeLessThan(2);
-    }).toPass({ timeout: 3_000 });
+    }).toPass(ARRIVES);
   });
 
   test('the verdict and the truth of the link need no scrolling', async ({ page, open }) => {
@@ -279,10 +286,13 @@ for (const width of [320, 390, 900, 1100]) {
 for (const fonts of ['press', 'legible', 'postal']) {
   test(`everything fits in 1440 x 900 with the fonts: ${fonts}`, async ({ page, open }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await open(`fonts=${fonts}`);
-    for (const part of ['envelope', 'evidence']) {
-      const box = await page.getByTestId(part).boundingBox();
-      expect(box && box.y + box.height).toBeLessThanOrEqual(900);
+    for (const lang of ['fr', 'en'] as const) {
+      await open(`fonts=${fonts}&lang=${lang}`);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      for (const part of ['envelope', 'evidence']) {
+        const box = await page.getByTestId(part).boundingBox();
+        expect(box && box.y + box.height).toBeLessThanOrEqual(900);
+      }
     }
   });
 }
