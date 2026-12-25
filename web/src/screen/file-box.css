@@ -1,0 +1,53 @@
+.file-box {
+  position: relative;
+  z-index: 1;
+  margin-top: 28px;
+}
+
+.file-row {
+  display: grid;
+  gap: 10px;
+  align-items: center;
+  color: var(--fg-soft);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.open-file {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--fg);
+  border-radius: 22px;
+  color: var(--fg);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.open-file:focus-visible {
+  border-radius: 22px;
+}
+
+/* A file is held over the page. */
+[data-ready] .open-file {
+  border-style: dashed;
+}
+
+[data-ready] .envelope {
+  outline: 3px dashed var(--focus);
+  outline-offset: 6px;
+}
+
+@media (width >= 900px) {
+  /* The sheet has just come out of the envelope, and still covers its flap. */
+  .file-box {
+    margin-top: -78px;
+  }
+
+  .file-row {
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    font-size: 15px;
+  }
+}
