@@ -95,9 +95,9 @@ const en: Strings = {
   language: 'Language',
   examples: 'Example emails',
   exampleNames: {
-    paypal: 'The fake PayPal',
-    colleague: 'The colleague',
-    newsletter: 'The newsletter',
+    paypal: 'Fake PayPal',
+    colleague: 'Colleague',
+    newsletter: 'Newsletter',
   },
   holdToLight: 'Hold it to the light',
   layFlat: 'Lay it flat',
