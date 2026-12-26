@@ -12,11 +12,15 @@
 //!
 //! On the standard output, one line of JSON for each email, in the same order. With a second argument,
 //! `levels`, the line has the levels and the evidence instead: see `levels.rs`.
+//!
+//! `contrejour-cli survey PATH...` is for a person with a mailbox of their own: see `survey.rs`.
 
 #![forbid(unsafe_code)]
 
 mod fields;
 mod levels;
+mod mailbox;
+mod survey;
 
 use std::error::Error;
 use std::io::{self, BufWriter, Read, Write};
@@ -38,6 +42,16 @@ fn main() -> Result<(), Box<dyn Error>> {
             eprintln!("panic at {}:{}", place.file(), place.line());
         }
     }));
+    if std::env::args_os().nth(1).is_some_and(|it| it == "survey") {
+        match survey::run(std::env::args_os().skip(2)) {
+            Ok(answer) => print!("{answer}"),
+            Err(problem) => {
+                eprintln!("{problem}");
+                std::process::exit(1);
+            }
+        }
+        return Ok(());
+    }
     let folder = std::env::args_os()
         .nth(1)
         .ok_or("give the folder of the artifact")?;

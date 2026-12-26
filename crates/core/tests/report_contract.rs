@@ -138,29 +138,15 @@ fn kinds_of_typescript() -> BTreeSet<String> {
 #[test]
 fn both_languages_have_the_same_kinds() {
     assert_eq!(kinds_of_rust(), kinds_of_typescript());
-    assert_eq!(kinds_of_rust().len(), 11);
+    let listed = Finding::KINDS.map(str::to_owned);
+    assert_eq!(kinds_of_rust(), BTreeSet::from(listed));
 }
 
 #[test]
 fn one_email_with_every_kind_in_order() {
     let found = report(&every_kind(), &model_that_flags(), b"");
     let kinds: Vec<&str> = found.evidence.iter().map(|it| it.finding.kind()).collect();
-    assert_eq!(
-        kinds,
-        [
-            "brand-mismatch",
-            "link-to-ip",
-            "link-with-decoy",
-            "disguised-file",
-            "link-elsewhere",
-            "unverified-sender",
-            "asks-secrets",
-            "deadline",
-            "reply-elsewhere",
-            "known-wording",
-            "remote-image",
-        ]
-    );
+    assert_eq!(kinds, Finding::KINDS);
     assert_eq!(found.level, Level::Alert);
     assert_eq!(found.main.as_deref(), Some("brand-mismatch-1"));
     assert_eq!(

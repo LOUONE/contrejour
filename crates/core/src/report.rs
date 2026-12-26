@@ -80,6 +80,21 @@ pub enum Finding {
 }
 
 impl Finding {
+    /// Every kind, in the order of the list. A test compares it with the variants.
+    pub const KINDS: [&str; 11] = [
+        "brand-mismatch",
+        "link-to-ip",
+        "link-with-decoy",
+        "disguised-file",
+        "link-elsewhere",
+        "unverified-sender",
+        "asks-secrets",
+        "deadline",
+        "reply-elsewhere",
+        "known-wording",
+        "remote-image",
+    ];
+
     /// The `kind` of the JSON.
     #[must_use]
     pub fn kind(&self) -> &'static str {
