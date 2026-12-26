@@ -3,7 +3,11 @@ import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, expect, test, vi } from 'vitest';
+import { CSP, headersFor } from '../build/headers.ts';
 import { type RunningServer, startServer } from './serve.ts';
+
+const PAGE = '<style>a{}</style><script>1</script>';
+const NOT_FOUND = '<style>b{}</style>Nothing here';
 
 let folder: string;
 let server: RunningServer;
@@ -29,13 +33,18 @@ function get(path: string, options: { method?: string; port?: number } = {}) {
   );
 }
 
+/** Node gives the names in lower case. */
+const asReceived = (headers: Record<string, string>) =>
+  Object.fromEntries(Object.entries(headers).map(([key, value]) => [key.toLowerCase(), value]));
+
 beforeAll(async () => {
   vi.spyOn(console, 'log').mockImplementation(() => {});
   folder = await mkdtemp(join(tmpdir(), 'contrejour-'));
-  await mkdir(join(folder, 'dist/assets'), { recursive: true });
+  await mkdir(join(folder, 'dist/folder'), { recursive: true });
   await mkdir(join(folder, 'dist-private'));
-  await writeFile(join(folder, 'dist/index.html'), 'home');
-  await writeFile(join(folder, 'dist/assets/app.js'), 'code');
+  await writeFile(join(folder, 'dist/index.html'), PAGE);
+  await writeFile(join(folder, 'dist/404.html'), NOT_FOUND);
+  await writeFile(join(folder, 'dist/og.jpg'), 'image');
   await writeFile(join(folder, 'secret.txt'), 'secret');
   await writeFile(join(folder, 'dist-private/secret.txt'), 'secret');
   server = await startServer({ root: join(folder, 'dist'), port: 0 });
@@ -46,45 +55,43 @@ afterAll(async () => {
   await rm(folder, { recursive: true });
 });
 
-test('serves the page with the headers of vercel.json', async () => {
-  const { status, headers, body } = await get('/');
+test.each(['/', '/index.html', '/?lang=fr'])('serves the page at %s', async (path) => {
+  const { status, headers, body } = await get(path);
   expect(status).toBe(200);
-  expect(body).toBe('home');
+  expect(body).toBe(PAGE);
   expect(headers).toMatchObject({
+    ...asReceived(headersFor(PAGE)),
     'content-type': 'text/html; charset=utf-8',
-    'cache-control': 'no-cache',
-    'x-content-type-options': 'nosniff',
-    'referrer-policy': 'no-referrer',
-    'cross-origin-opener-policy': 'same-origin',
-    'permissions-policy': 'camera=(), microphone=(), geolocation=()',
   });
-  expect(headers['content-security-policy']).toContain("connect-src 'none'");
 });
 
-test('serves the assets with the CSP and a long cache', async () => {
-  const { headers } = await get('/assets/app.js?v=1');
+test('serves the image, with the headers of the page 404', async () => {
+  const { status, headers } = await get('/og.jpg');
+  expect(status).toBe(200);
   expect(headers).toMatchObject({
-    'content-type': 'text/javascript; charset=utf-8',
-    'cache-control': 'public, max-age=31536000, immutable',
+    ...asReceived(headersFor(NOT_FOUND)),
+    'content-type': 'image/jpeg',
   });
-  expect(headers['content-security-policy']).toContain("default-src 'none'");
 });
 
 test.each([
   '/../secret.txt',
-  '/assets/../../secret.txt',
+  '/folder/../../secret.txt',
   '/%2e%2e/secret.txt',
   '/..%2fsecret.txt',
   '/../dist-private/secret.txt',
   '/%00',
   '/%zz',
-  '/assets',
+  '/folder',
   '/missing.js',
 ])('answers 404 to %s', async (path) => {
   const { status, headers, body } = await get(path);
   expect(status).toBe(404);
-  expect(body).not.toContain('secret');
-  expect(headers).toHaveProperty('content-security-policy');
+  expect(body).toBe(NOT_FOUND);
+  expect(headers).toMatchObject({
+    ...asReceived(headersFor(NOT_FOUND)),
+    'content-type': 'text/html; charset=utf-8',
+  });
 });
 
 test('refuses other methods, but records them', async () => {
@@ -102,6 +109,6 @@ test('removes only the CSP when asked', async () => {
   const open = await startServer({ root: join(folder, 'dist'), port: 0, csp: false });
   const { headers } = await get('/', { port: open.port });
   await open.close();
-  expect(headers).not.toHaveProperty('content-security-policy');
+  expect(headers).not.toHaveProperty(CSP.toLowerCase());
   expect(headers).toHaveProperty('x-content-type-options');
 });

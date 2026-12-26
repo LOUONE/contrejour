@@ -10,7 +10,7 @@ WASM_IN := target/wasm32-unknown-unknown/release/contrejour_wasm.wasm
 WASM_DIR := web/src/generated
 WASM_OUT := $(WASM_DIR)/contrejour_wasm_bg.wasm
 
-.PHONY: parity-raw measure-core coverage help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web examples setup-e2e e2e e2e-screen e2e-network shots serve serve-lan size text check
+.PHONY: parity-raw measure-core coverage help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web examples setup-e2e e2e e2e-screen e2e-network shots share-image serve serve-lan size text check
 
 help:
 	@echo "contrejour, available targets:"
@@ -26,10 +26,12 @@ help:
 	@echo "  examples  Run the core on the example emails, and write their reports"
 	@echo "  e2e      Build, test the main screen, then try to send data out of it, in three browsers"
 	@echo "  e2e-screen, e2e-network  Only one half of e2e"
+	@echo "  build-web  Build the site in web/dist, and the same for the host in .vercel/output"
 	@echo "  shots    Build, then write captures of the main screen to web/shots"
+	@echo "  share-image  Build, then write web/public/og.jpg, the image that goes with a link"
 	@echo "  serve    Build, then serve the site on this machine only"
 	@echo "  serve-lan  The same, open to the local network, to test on a phone"
-	@echo "  size     Print the raw, gzip and brotli size of the WASM and of the web build"
+	@echo "  size     Print the raw, gzip and brotli size of the WASM and of each part of the page"
 	@echo "  text     Fail on long dashes in tracked files"
 	@echo "  check    Everything CI runs"
 
@@ -102,7 +104,7 @@ test-web: build-web
 
 # Browsers stay in web/node_modules: the shared cache of Playwright belongs to other projects too.
 # `make setup` deletes web/node_modules, so run setup-e2e again after it.
-setup-e2e e2e e2e-screen e2e-network shots: export PLAYWRIGHT_BROWSERS_PATH := 0
+setup-e2e e2e e2e-screen e2e-network shots share-image: export PLAYWRIGHT_BROWSERS_PATH := 0
 
 setup-e2e:
 	cd web && npm run setup:e2e
@@ -114,13 +116,16 @@ e2e: build-web
 # CI runs the two halves on two machines. The browsers draw this screen without a graphics card there,
 # so it also asks for fewer of them at the same time.
 e2e-screen: build-web
-	cd web && npm run e2e -- screen scene open $(if $(WORKERS),--workers=$(WORKERS))
+	cd web && npm run e2e -- screen scene open one-file $(if $(WORKERS),--workers=$(WORKERS))
 
 e2e-network: build-web
 	cd web && npm run e2e -- zero-network
 
 shots: build-web
 	cd web && npm run --silent shots
+
+share-image: build-web
+	cd web && npm run --silent share-image
 
 serve: build-web
 	cd web && npm run --silent serve

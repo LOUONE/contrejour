@@ -2,6 +2,15 @@
 
 import type { Report } from '../report.ts';
 
+/** The first message. The worker has no way to load these by itself. */
+export type StartRequest = {
+  type: 'start';
+  /** model.json, as text. */
+  model: string;
+  /** vocab.bin, in base64. */
+  vocabulary: string;
+};
+
 export type AnalyseRequest = {
   type: 'analyse';
   /** Transferred, not copied: the page can no longer read it once sent. */
