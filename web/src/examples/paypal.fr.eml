@@ -1,0 +1,40 @@
+Return-Path: <bounce@secure-paypal.example>
+Received: from mail.secure-paypal.example (mail.secure-paypal.example [198.51.100.23])
+	by mx.maison.example with ESMTP id 4Tz8k21Q; Thu, 14 Jan 2027 08:42:09 +0100
+Authentication-Results: mx.maison.example; spf=pass smtp.mailfrom=secure-paypal.example; dkim=none; dmarc=none
+Date: Thu, 14 Jan 2027 08:42:07 +0100
+From: "Service Client PayPal" <alerte@secure-paypal.example>
+To: dominique@maison.example
+Subject: =?utf-8?Q?Votre_compte_est_limit=C3=A9?=
+Message-ID: <20270114074207.8f3a9c2e@secure-paypal.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Bonjour,
+
+Nous avons remarqué une activité inhabituelle et limité l'accès à votre compte. Confirmez vos informations sous 24 heures, sinon il sera fermé.
+
+www.paypal.com/verification
+
+Merci de votre confiance,
+Le service client PayPal
+
+--b1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+<!doctype html>
+<html lang="fr">
+<body>
+<p>Bonjour,</p>
+<p>Nous avons remarqué une activité inhabituelle et limité l'accès à votre compte. Confirmez vos informations <b>sous 24 heures</b>, sinon il sera fermé.</p>
+<p><a href="http://198.51.100.23/paypal/login.php?id=8f3a9c2e">www.paypal.com/verification</a></p>
+<p>Merci de votre confiance,<br>Le service client PayPal</p>
+</body>
+</html>
+
+--b1--

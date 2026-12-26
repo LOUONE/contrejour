@@ -1,0 +1,708 @@
+{
+  "fr": {
+    "paypal": {
+      "level": "alert",
+      "main": "brand-mismatch-1",
+      "evidence": [
+        {
+          "id": "brand-mismatch-1",
+          "strength": "strong",
+          "finding": {
+            "kind": "brand-mismatch",
+            "brand": "PayPal",
+            "address": "alerte@secure-paypal.example"
+          }
+        },
+        {
+          "id": "link-to-ip-1",
+          "strength": "strong",
+          "finding": {
+            "kind": "link-to-ip",
+            "shown": "paypal.com",
+            "host": "198.51.100.23"
+          }
+        },
+        {
+          "id": "deadline-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "deadline",
+            "hours": 24
+          }
+        },
+        {
+          "id": "known-wording-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "known-wording"
+          }
+        }
+      ],
+      "sheet": {
+        "from": {
+          "name": "Service Client PayPal",
+          "host": "secure-paypal.example",
+          "evidence": "brand-mismatch-1"
+        },
+        "subject": "Votre compte est limité",
+        "date": "2027-01-14T08:42:07+01:00",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Bonjour,"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Nous avons remarqué une "
+              },
+              {
+                "text": "activité",
+                "evidence": "known-wording-1"
+              },
+              {
+                "text": " inhabituelle et "
+              },
+              {
+                "text": "limité",
+                "evidence": "known-wording-1"
+              },
+              {
+                "text": " l'accès à votre compte. "
+              },
+              {
+                "text": "Confirmez",
+                "evidence": "known-wording-1"
+              },
+              {
+                "text": " vos informations "
+              },
+              {
+                "text": "sous 24 heures",
+                "evidence": "deadline-1"
+              },
+              {
+                "text": ", sinon il sera fermé."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "www.paypal.com/verification",
+                "leadsTo": "198.51.100.23",
+                "evidence": "link-to-ip-1"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Merci "
+              },
+              {
+                "text": "de",
+                "evidence": "known-wording-1"
+              },
+              {
+                "text": " votre confiance,\nLe service client "
+              },
+              {
+                "text": "PayPal",
+                "evidence": "known-wording-1"
+              }
+            ]
+          }
+        ]
+      },
+      "fingerprint": "289b4f699d432468de03feb9b7a7cc3f",
+      "details": {
+        "score": 0.996757,
+        "margin": 7.743697,
+        "contributions": [
+          {
+            "feature": "urls__url_keyword_hits",
+            "value": 1.516112
+          },
+          {
+            "feature": "urls__url_anchor_mismatches",
+            "value": 0.990573
+          },
+          {
+            "feature": "lexicon__body_credential_cues",
+            "value": 0.46721
+          },
+          {
+            "feature": "lexicon__subject_credential_cues",
+            "value": -0.450664
+          },
+          {
+            "feature": "headers__hdr_return_path_mismatch",
+            "value": 0.324854
+          },
+          {
+            "feature": "urls__url_max_host_entropy",
+            "value": -0.288951
+          },
+          {
+            "feature": "attachments__att_count",
+            "value": -0.108026
+          },
+          {
+            "feature": "lexicon__body_exclamation_ratio",
+            "value": 0.101404
+          }
+        ]
+      }
+    },
+    "colleague": {
+      "level": "nothing",
+      "main": null,
+      "evidence": [],
+      "sheet": {
+        "from": {
+          "name": "Camille Rey",
+          "host": "atelier.example"
+        },
+        "subject": "Compte rendu de mardi",
+        "date": "2027-01-14T10:15:31+01:00",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Salut,"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "J'ai mis au propre les notes de mardi et ajouté les deux points de Samir à la fin."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Dis-moi si j'ai oublié quelque chose. Sinon, je l'envoie à tout le monde vendredi."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Belle journée,\nCamille"
+              }
+            ]
+          }
+        ]
+      },
+      "fingerprint": "859eef68a75132a2aa7c9f0f7dfa5484",
+      "details": {
+        "score": 0.676753,
+        "margin": 0.972566,
+        "contributions": [
+          {
+            "feature": "urls__url_keyword_hits",
+            "value": -0.599811
+          },
+          {
+            "feature": "urls__url_max_host_entropy",
+            "value": -0.575626
+          },
+          {
+            "feature": "lexicon__subject_credential_cues",
+            "value": -0.562199
+          },
+          {
+            "feature": "lexicon__body_credential_cues",
+            "value": -0.554244
+          },
+          {
+            "feature": "headers__hdr_return_path_mismatch",
+            "value": 0.336016
+          },
+          {
+            "feature": "urls__url_count",
+            "value": -0.256914
+          },
+          {
+            "feature": "attachments__att_count",
+            "value": -0.182148
+          },
+          {
+            "feature": "urls__url_anchor_mismatches",
+            "value": -0.176182
+          }
+        ]
+      }
+    },
+    "newsletter": {
+      "level": "doubt",
+      "main": "link-elsewhere-1",
+      "evidence": [
+        {
+          "id": "link-elsewhere-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "link-elsewhere",
+            "shown": "velo.example",
+            "host": "suivi.courrier.example"
+          }
+        },
+        {
+          "id": "remote-image-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "remote-image",
+            "host": "pixel.courrier.example"
+          }
+        }
+      ],
+      "sheet": {
+        "from": {
+          "name": "La Gazette du vélo",
+          "host": "velo.example"
+        },
+        "subject": "Cinq cols à grimper ce printemps",
+        "date": "2027-01-14T07:00:12+01:00",
+        "blocks": [
+          {
+            "type": "image",
+            "host": "pixel.courrier.example",
+            "evidence": "remote-image-1"
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "La neige fond et les routes rouvrent. On a choisi cinq cols faciles d'accès en train, avec la carte et le dénivelé de chacun."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "www.velo.example/cols",
+                "leadsTo": "suivi.courrier.example",
+                "evidence": "link-elsewhere-1"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Bonne route,\nL'équipe de la Gazette"
+              }
+            ]
+          }
+        ]
+      },
+      "fingerprint": "65a566f6bbea38988a74f66d58959051",
+      "details": {
+        "score": 0.334654,
+        "margin": -0.962929,
+        "contributions": [
+          {
+            "feature": "urls__url_anchor_mismatches",
+            "value": 1.361229
+          },
+          {
+            "feature": "headers__hdr_return_path_mismatch",
+            "value": -0.943313
+          },
+          {
+            "feature": "lexicon__body_credential_cues",
+            "value": -0.656191
+          },
+          {
+            "feature": "lexicon__subject_credential_cues",
+            "value": -0.606224
+          },
+          {
+            "feature": "urls__url_keyword_hits",
+            "value": -0.56717
+          },
+          {
+            "feature": "urls__url_max_host_entropy",
+            "value": -0.520647
+          },
+          {
+            "feature": "headers__hdr_message_id_domain_mismatch",
+            "value": -0.202881
+          },
+          {
+            "feature": "lexicon__body_uppercase_ratio",
+            "value": -0.133189
+          }
+        ]
+      }
+    }
+  },
+  "en": {
+    "paypal": {
+      "level": "alert",
+      "main": "brand-mismatch-1",
+      "evidence": [
+        {
+          "id": "brand-mismatch-1",
+          "strength": "strong",
+          "finding": {
+            "kind": "brand-mismatch",
+            "brand": "PayPal",
+            "address": "alerte@secure-paypal.example"
+          }
+        },
+        {
+          "id": "link-to-ip-1",
+          "strength": "strong",
+          "finding": {
+            "kind": "link-to-ip",
+            "shown": "paypal.com",
+            "host": "198.51.100.23"
+          }
+        },
+        {
+          "id": "deadline-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "deadline",
+            "hours": 24
+          }
+        },
+        {
+          "id": "known-wording-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "known-wording"
+          }
+        }
+      ],
+      "sheet": {
+        "from": {
+          "name": "PayPal Customer Service",
+          "host": "secure-paypal.example",
+          "evidence": "brand-mismatch-1"
+        },
+        "subject": "Your account is limited",
+        "date": "2027-01-14T08:42:07+01:00",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Hello,"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "We "
+              },
+              {
+                "text": "noticed",
+                "evidence": "known-wording-1"
+              },
+              {
+                "text": " unusual activity and limited access to "
+              },
+              {
+                "text": "your account",
+                "evidence": "known-wording-1"
+              },
+              {
+                "text": ". Please confirm your "
+              },
+              {
+                "text": "details",
+                "evidence": "known-wording-1"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "within 24 hours",
+                "evidence": "deadline-1"
+              },
+              {
+                "text": ", or it will be closed."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "www.paypal.com/verification",
+                "leadsTo": "198.51.100.23",
+                "evidence": "link-to-ip-1"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Thank",
+                "evidence": "known-wording-1"
+              },
+              {
+                "text": " you for your trust,\nPayPal "
+              },
+              {
+                "text": "Customer",
+                "evidence": "known-wording-1"
+              },
+              {
+                "text": " Service"
+              }
+            ]
+          }
+        ]
+      },
+      "fingerprint": "89794604c0f372e32308ff56b609f16d",
+      "details": {
+        "score": 0.999922,
+        "margin": 12.798981,
+        "contributions": [
+          {
+            "feature": "lexicon__subject_credential_cues",
+            "value": 1.290632
+          },
+          {
+            "feature": "urls__url_keyword_hits",
+            "value": 1.067776
+          },
+          {
+            "feature": "lexicon__body_credential_cues",
+            "value": 0.815339
+          },
+          {
+            "feature": "urls__url_anchor_mismatches",
+            "value": 0.540232
+          },
+          {
+            "feature": "urls__url_max_host_entropy",
+            "value": -0.267423
+          },
+          {
+            "feature": "headers__hdr_return_path_mismatch",
+            "value": 0.156843
+          },
+          {
+            "feature": "lexicon__body_exclamation_ratio",
+            "value": 0.082801
+          },
+          {
+            "feature": "urls__url_count",
+            "value": 0.070308
+          }
+        ]
+      }
+    },
+    "colleague": {
+      "level": "nothing",
+      "main": null,
+      "evidence": [],
+      "sheet": {
+        "from": {
+          "name": "Camille Rey",
+          "host": "atelier.example"
+        },
+        "subject": "Notes from Tuesday",
+        "date": "2027-01-14T10:15:31+01:00",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Hi,"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "I cleaned up the notes from Tuesday and added the two points from Samir at the end."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Tell me if I forgot something. If not, I will send them to everyone on Friday."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Have a good day,\nCamille"
+              }
+            ]
+          }
+        ]
+      },
+      "fingerprint": "c0170bad145939912bd3dce31f3dde7a",
+      "details": {
+        "score": 0.139793,
+        "margin": -2.49628,
+        "contributions": [
+          {
+            "feature": "urls__url_max_host_entropy",
+            "value": -0.644669
+          },
+          {
+            "feature": "urls__url_keyword_hits",
+            "value": -0.618459
+          },
+          {
+            "feature": "lexicon__subject_credential_cues",
+            "value": -0.603473
+          },
+          {
+            "feature": "lexicon__body_credential_cues",
+            "value": -0.491328
+          },
+          {
+            "feature": "lexicon__subject_uppercase_ratio",
+            "value": 0.345486
+          },
+          {
+            "feature": "headers__hdr_return_path_mismatch",
+            "value": 0.291535
+          },
+          {
+            "feature": "urls__url_count",
+            "value": -0.270305
+          },
+          {
+            "feature": "attachments__att_count",
+            "value": -0.188274
+          }
+        ]
+      }
+    },
+    "newsletter": {
+      "level": "nothing",
+      "main": "link-elsewhere-1",
+      "evidence": [
+        {
+          "id": "link-elsewhere-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "link-elsewhere",
+            "shown": "velo.example",
+            "host": "suivi.courrier.example"
+          }
+        },
+        {
+          "id": "remote-image-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "remote-image",
+            "host": "pixel.courrier.example"
+          }
+        }
+      ],
+      "sheet": {
+        "from": {
+          "name": "The Bike Gazette",
+          "host": "velo.example"
+        },
+        "subject": "Five passes to climb this spring",
+        "date": "2027-01-14T07:00:12+01:00",
+        "blocks": [
+          {
+            "type": "image",
+            "host": "pixel.courrier.example",
+            "evidence": "remote-image-1"
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "The snow is melting and the roads are open again. We picked five passes you can reach by train, with a map and the climb for each."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "www.velo.example/cols",
+                "leadsTo": "suivi.courrier.example",
+                "evidence": "link-elsewhere-1"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Enjoy the ride,\nThe Gazette team"
+              }
+            ]
+          }
+        ]
+      },
+      "fingerprint": "9f4ca59d588904e05b2c6d6fa0a6162e",
+      "details": {
+        "score": 0.08874,
+        "margin": -3.191307,
+        "contributions": [
+          {
+            "feature": "urls__url_anchor_mismatches",
+            "value": 1.351741
+          },
+          {
+            "feature": "headers__hdr_return_path_mismatch",
+            "value": -0.816378
+          },
+          {
+            "feature": "lexicon__body_credential_cues",
+            "value": -0.680121
+          },
+          {
+            "feature": "urls__url_keyword_hits",
+            "value": -0.607076
+          },
+          {
+            "feature": "lexicon__subject_credential_cues",
+            "value": -0.570241
+          },
+          {
+            "feature": "urls__url_max_host_entropy",
+            "value": -0.567963
+          },
+          {
+            "feature": "headers__hdr_message_id_domain_mismatch",
+            "value": -0.166783
+          },
+          {
+            "feature": "attachments__att_count",
+            "value": -0.130457
+          }
+        ]
+      }
+    }
+  }
+}
