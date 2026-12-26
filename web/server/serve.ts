@@ -1,32 +1,22 @@
-// Serves web/dist with the headers of vercel.json, so that what we test is what is deployed.
+// Serves web/dist with the headers of build/headers.ts, so that what we test is what is deployed.
 // It also records every request: the network test needs to know what really reached a server.
 //
 // Usage: node server/serve.ts [--host 127.0.0.1] [--port 4173] [--no-csp]
 
-import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { networkInterfaces } from 'node:os';
 import { extname, join, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
+import { CSP, headersFor } from '../build/headers.ts';
 
 const WEB = resolve(import.meta.dirname, '..');
-const CSP = 'content-security-policy';
 
 const MIME_TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.webmanifest': 'application/manifest+json; charset=utf-8',
-  '.svg': 'image/svg+xml',
   '.png': 'image/png',
-  '.woff2': 'font/woff2',
-  '.wasm': 'application/wasm',
 };
-
-type HeaderRule = { source: string; headers: { key: string; value: string }[] };
 
 export type ServerOptions = { root?: string; host?: string; port?: number; csp?: boolean };
 export type SeenRequest = { time: string; method: string; url: string; browser: string };
@@ -36,25 +26,6 @@ export type RunningServer = {
   requests: () => readonly SeenRequest[];
   close: () => Promise<void>;
 };
-
-/** Handles the only two patterns we use: a plain path, and `(.*)` for "anything". */
-function toRegExp(source: string): RegExp {
-  const parts = source.split('(.*)');
-  if (parts.some((part) => /[():*?+{}\\]/.test(part))) {
-    throw new Error(`vercel.json: this server does not understand the source ${source}`);
-  }
-  return new RegExp(`^${parts.map((part) => part.replaceAll('.', '\\.')).join('.*')}$`);
-}
-
-function loadHeaderRules(csp: boolean) {
-  const config: { headers: HeaderRule[] } = JSON.parse(
-    readFileSync(resolve(WEB, '../vercel.json'), 'utf8'),
-  );
-  return config.headers.map(({ source, headers }) => ({
-    pattern: toRegExp(source),
-    headers: headers.filter(({ key }) => csp || key.toLowerCase() !== CSP),
-  }));
-}
 
 /** Returns the content of a file inside `root`, or null for anything else. */
 async function readInside(root: string, path: string): Promise<Buffer | null> {
@@ -81,7 +52,6 @@ function browserFamily(userAgent = ''): string {
 export async function startServer(options: ServerOptions = {}): Promise<RunningServer> {
   const { host = '127.0.0.1', port = 4173, csp = true } = options;
   const root = resolve(options.root ?? join(WEB, 'dist'));
-  const rules = loadHeaderRules(csp);
   const seen: SeenRequest[] = [];
 
   async function answer(request: IncomingMessage, response: ServerResponse): Promise<void> {
@@ -96,24 +66,26 @@ export async function startServer(options: ServerOptions = {}): Promise<RunningS
     console.log(entry.time, method, url, entry.browser);
 
     const path = url.split('?')[0] ?? '/';
-    for (const rule of rules) {
-      if (!rule.pattern.test(path)) continue;
-      for (const { key, value } of rule.headers) response.setHeader(key, value);
-    }
+    const isPage = path === '/' || path === '/index.html';
+    const file = isPage ? '/index.html' : path;
+    const content = await readInside(root, file);
+    // Any other answer has the headers of the page 404, like on the host.
+    const notFound = await readFile(join(root, '404.html'));
+    const headers = headersFor(String(isPage && content ? content : notFound));
+    if (!csp) delete headers[CSP];
+    for (const [key, value] of Object.entries(headers)) response.setHeader(key, value);
 
     if (method !== 'GET' && method !== 'HEAD') {
       response.writeHead(405, { allow: 'GET, HEAD' }).end();
       return;
     }
-    const file = path === '/' ? '/index.html' : path;
-    const content = await readInside(root, file);
-    if (!content) {
-      response.writeHead(404, { 'content-type': 'text/plain' }).end('Not found\n');
-      return;
-    }
-    const type = MIME_TYPES[extname(file)] ?? 'application/octet-stream';
-    response.writeHead(200, { 'content-type': type, 'content-length': content.length });
-    response.end(method === 'HEAD' ? undefined : content);
+    const body = content ?? notFound;
+    const type = content ? MIME_TYPES[extname(file)] : MIME_TYPES['.html'];
+    response.writeHead(content ? 200 : 404, {
+      'content-type': type ?? 'application/octet-stream',
+      'content-length': body.length,
+    });
+    response.end(method === 'HEAD' ? undefined : body);
   }
 
   const server = createServer(answer);

@@ -3,17 +3,7 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react()],
-  // Vite does not treat these as assets by default, and ?inline needs one.
-  assetsInclude: ['**/*.wasm', '**/*.bin'],
-  // The model is in ../artifact.
-  server: { fs: { allow: ['..'] } },
-  build: {
-    // The polyfill calls fetch, which the CSP blocks.
-    modulePreload: { polyfill: false },
-    // The CSP blocks data: fonts and styles. The WASM is inlined on purpose, with ?inline.
-    assetsInlineLimit: 0,
-    sourcemap: false,
-  },
-  worker: { format: 'es' },
+  // Vite does not treat it as an asset by default, and ?inline needs one.
+  assetsInclude: ['**/*.wasm'],
   test: { environment: 'node' },
 });

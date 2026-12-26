@@ -1,3 +1,4 @@
+import { createWorker } from './worker/create.ts';
 import type {
   AnalyseRequest,
   Done,
@@ -15,10 +16,6 @@ export const MAX_BYTES = 25 * 1024 * 1024;
 const REFUSALS: readonly FailureReason[] = ['not-an-email', 'outlook-format'] satisfies Refusal[];
 
 const failed = (reason: FailureReason): Failed => ({ type: 'failed', reason });
-
-/** Vite sees this exact form at build time and bundles the worker in its own file. */
-export const createWorker = () =>
-  new Worker(new URL('./worker/worker.ts', import.meta.url), { type: 'module' });
 
 /**
  * The page's side of the worker. It never throws: a failure is a normal answer with a reason.
@@ -84,7 +81,13 @@ export class Analyser {
       this.#settleStarted(failed('wasm-unavailable'));
       return;
     }
-    const worker = this.#createWorker();
+    let worker: Worker;
+    try {
+      worker = this.#createWorker();
+    } catch {
+      this.#settleStarted(failed('wasm-unavailable'));
+      return;
+    }
     worker.onmessage = (event: MessageEvent<WorkerResponse>) => this.#receive(event.data);
     worker.onerror = () => this.#fail(this.#ready ? 'unreadable' : 'wasm-unavailable');
     this.#worker = worker;

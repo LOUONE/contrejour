@@ -140,6 +140,15 @@ test('does not loop when the worker cannot start', async () => {
   expect(workers).toHaveLength(1);
 });
 
+test('says so when the page has no engine to start', async () => {
+  const analyser = new Analyser(() => {
+    throw new Error('cut');
+  });
+  const failed = { type: 'failed', reason: 'wasm-unavailable' };
+  expect(await analyser.started).toEqual(failed);
+  expect(await analyser.analyse(email())).toEqual(failed);
+});
+
 test('creates no worker when the browser has no WebAssembly', async () => {
   vi.stubGlobal('WebAssembly', undefined);
   const analyser = newAnalyser();
