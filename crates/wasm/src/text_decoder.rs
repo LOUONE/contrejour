@@ -29,8 +29,7 @@ extern "C" {
 }
 
 /// A `contrejour_core::parse::AsianDecoder`. With `strict`, broken bytes give `None`.
-#[must_use]
-pub fn decode_asian(label: &str, bytes: &[u8], strict: bool) -> Option<String> {
+pub(crate) fn decode_asian(label: &str, bytes: &[u8], strict: bool) -> Option<String> {
     let options = Options::new();
     options.set_fatal(strict);
     let decoder = TextDecoder::new(label, &options).ok()?;
