@@ -44,7 +44,7 @@ const withoutWebGL = (page: Page) =>
     } as typeof getContext;
   });
 
-const TEXTS = ['.header', '.verdict', '.examples', '.evidence', '.calculated'];
+const TEXTS = ['.header', '.verdict h2', '.why', '.act', '.examples', '.evidence', '.calculated'];
 
 /**
  * The highest relative luminance (WCAG 2) of the pixels behind the texts that are on the screen. The
@@ -157,6 +157,33 @@ for (const [name, width, height] of [
     });
   }
 }
+
+test('the lake shows between the sheet and the envelope', async ({ page, open }) => {
+  await withoutMotion(page);
+  await open();
+  const sheet = await page.getByTestId('sheet').boundingBox();
+  const envelope = await page.getByTestId('envelope').boundingBox();
+  if (!sheet || !envelope) throw new Error('No sheet or no envelope');
+  await page.waitForTimeout(500);
+  const picture = await capture(page);
+  // A Chromium without a graphics card once left it black.
+  const darkest = await page.evaluate(
+    async ([data, x, y]) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      const pen = canvas.getContext('2d');
+      if (!pen) throw new Error('No 2D canvas');
+      pen.drawImage(image, -x, -y);
+      const { data: rgba } = pen.getImageData(0, 0, 60, 30);
+      const blues = Array.from({ length: rgba.length / 4 }, (_, i) => rgba[i * 4 + 2] ?? 0);
+      return Math.min(...blues);
+    },
+    [picture, sheet.x + 20, envelope.y - 34] as const,
+  );
+  expect(darkest).toBeGreaterThan(40);
+});
 
 test('at rest, the page draws nothing', async ({ page, open }) => {
   await countDraws(page);

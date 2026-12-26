@@ -1,4 +1,5 @@
 import common from './shaders/common.glsl?raw';
+import crest from './shaders/crest.glsl?raw';
 import lake from './shaders/lake.glsl?raw';
 import land from './shaders/land.glsl?raw';
 import light from './shaders/light.glsl?raw';
@@ -16,5 +17,5 @@ precision highp int;
 /** GLSL has no import: a program is one text, and each part can only use what comes before it. */
 const program = (...parts: string[]) => START + parts.join('\n');
 
-export const WORLD = program(palette, common, light, sky, land, lake, world);
-export const PAPER = program(palette, common, paper);
+export const WORLD = program(palette, common, crest, light, sky, land, lake, world);
+export const PAPER = program(palette, common, crest, paper);

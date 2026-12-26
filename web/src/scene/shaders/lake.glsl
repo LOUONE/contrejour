@@ -23,6 +23,7 @@ Layer lakeAt(vec2 p) {
   lake.line = 0.0;
   lake.width = 0.0;
   drawLand(lake, mirrored, 0.003 + 0.012 * near);
+  drawBoat(lake, mirrored, 0.003 + 0.012 * near);
   lake.colour *= mix(vec3(0.74, 0.84, 0.90), vec3(0.42, 0.56, 0.74), smoothstep(0.0, 0.8, near));
   vec3 depth = mix(WATER_FAR, WATER_NEAR, smoothstep(0.0, 0.7, near));
   lake.colour = mix(lake.colour, depth, 0.18 * (1.0 - smoothstep(0.2, 0.6, light)));
@@ -33,7 +34,8 @@ Layer lakeAt(vec2 p) {
 
   // The path of the sun: a warm column under it, and sparks where a ripple is turned the right way.
   float fromSun = abs(p.x - uSun.x) / uWindow.y;
-  float strength = 1.0 - smoothstep(0.1, 0.7, sunHeight()) * 0.45;
+  // Behind a text it would turn brown, so it nearly goes out.
+  float strength = (1.0 - smoothstep(0.1, 0.7, sunHeight()) * 0.45) * (1.0 - 0.9 * behindText);
   float path = exp(-pow(fromSun / (0.030 + 0.13 * pow(near, 0.85)), 1.7));
   float ripple = medium * 0.62 + small * 0.42 + large * 0.12;
   float spark = smoothstep(1.02 - 0.62 * path, 1.12 - 0.55 * path, ripple);

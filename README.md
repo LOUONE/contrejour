@@ -5,8 +5,8 @@ The analysis runs in the browser, with a Rust core compiled to WebAssembly.
 
 **Status: phase 1, design.** The main screen is real, but its three reports are made up: it does not
 read your files yet. You hold the email against the sun, and what it hides appears between its lines.
-The landscape is not a picture: a small program draws it on your device. The page of phase 0, in `web/prototype`, does read them. The network test runs on
-that page.
+The landscape is not a picture: a small program draws it on your device. The page of phase 0, in
+`web/prototype`, does read files, and the network test runs on that page.
 
 A Content Security Policy forbids the page to make network requests. It does not stop everything:
 `make e2e` tries to send data out in three browsers, and writes what passed in

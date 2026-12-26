@@ -121,8 +121,8 @@ main {
 
   .verdict {
     grid-area: verdict;
-    /* The verdict stands in the sky, and the evidence lies on the lake. */
-    min-height: calc(60svh - 138px);
+    /* The verdict stands in the sky, the evidence lies on the lake, and the dawn is between them. */
+    min-height: calc(60svh - 119px);
   }
 
   .letter {

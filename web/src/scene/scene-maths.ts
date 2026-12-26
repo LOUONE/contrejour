@@ -8,9 +8,9 @@ export const HORIZON = 0.6;
 /** The world moves less than the light on the sheet, because it is farther away. */
 const PARALLAX = 0.72;
 
-export const worldSun = (light: Point, middleOfSheet: number): Point => ({
+export const worldSun = (light: Point, middleOfSheet: number, horizon: number): Point => ({
   x: middleOfSheet + (light.x - middleOfSheet) * PARALLAX,
-  y: light.y,
+  y: horizon + (light.y - horizon) * PARALLAX,
 });
 
 /** Starts fast and ends softly. The same curve as cubic-bezier(0.22, 1, 0.36, 1). */
@@ -28,27 +28,37 @@ type Box = { left: number; top: number; bottom: number };
 /** The blocks of text that lie on the scene, in the window. */
 export type TextBoxes = {
   header: Box;
-  verdict: Box;
+  /** The title, and the last line under it. */
+  title: Box;
+  advice: Box;
   examples: Box;
   findings: Box;
 };
+
+/** How soft the edges of the bands are: at their sides, then above and below. In CSS pixels. */
+export function feather({ advice, findings }: TextBoxes, wide: boolean): number[] {
+  if (!wide) return [56, 56];
+  // The dawn needs most of the space between the verdict and the evidence to grow and to fade.
+  return [120, Math.min(Math.max((findings.top - advice.bottom) * 0.7, 44), 160)];
+}
 
 /** Farther than any edge of the window. */
 const FAR = 10_000;
 
 /**
  * The bands where the sky must stay dark: four times left, top, right, bottom. A band that is not
- * used is all zeros.
+ * used is all zeros. On a wide screen the dawn crosses the page between the verdict and the evidence.
  */
-export function textBands({ header, verdict, examples, findings }: TextBoxes, wide: boolean) {
+export function textBands({ header, title, advice, examples, findings }: TextBoxes, wide: boolean) {
   const bands = wide
     ? [
         [-FAR, -FAR, FAR, header.bottom + 2],
-        [verdict.left - 12, -FAR, FAR, FAR],
+        [title.left - 12, -FAR, FAR, advice.bottom + 4],
+        [findings.left - 12, findings.top - 8, FAR, FAR],
       ]
     : [
-        [-FAR, -FAR, FAR, Math.max(verdict.bottom, examples.bottom) + 4],
+        [-FAR, -FAR, FAR, Math.max(advice.bottom, examples.bottom) + 4],
         [-FAR, findings.top - 8, FAR, findings.bottom + 8],
       ];
-  return [...bands.flat(), ...Array<number>(8).fill(0)];
+  return [...bands.flat(), ...Array<number>(16 - bands.length * 4).fill(0)];
 }

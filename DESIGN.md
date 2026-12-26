@@ -132,7 +132,7 @@ as in a real dawn.
 
 The sky knows where the text is. In the bands behind the text its luminance never goes above 0.10, so
 cream keeps at least 6 to 1, and an address at least 4.5 to 1, wherever the sun is. A test measures
-the pixels.
+the pixels. Snow and clouds turn blue there too: straw that is made darker looks like mud.
 
 ## Typography
 
@@ -151,14 +151,15 @@ Both are served by the page itself. The verdict is the only very large text. Sen
 | First view | Everything, at 1440 x 900 | Verdict, and the top of the lit sheet, at 390 x 760 |
 | Horizon | 60 % of the height | 60 % of the height |
 
-The verdict stands in the sky, the evidence lies on the lake, and the envelope rests on the window
-sill: it touches the bottom of the page. Between the sheet and the envelope, leave room for the
-reflection of the sun.
+The verdict stands in the sky, the evidence lies on the lake, and **the dawn crosses the page between
+them**: this strip has no text, so it is allowed to be bright. The envelope rests on the window sill: it
+touches the bottom of the page. Between the sheet and the envelope, leave room for the reflection of the
+sun.
 
 ## Elevation & Depth
 
 Depth comes from the light, not from shadows. The sheet has one soft shadow towards you and a warm rim
-where the light leaks around it. No blur of the background, no frosted glass, no floating cards.
+where the light leaks around it. Through it you can guess the shadow of the Alps. No blur of the background, no frosted glass, no floating cards.
 
 ## Shapes
 
@@ -194,16 +195,20 @@ Short, plain, kind. Tell people what to do before why. Never "safe". Never frigh
 - **Sheet.** Laid paper drawn by the browser: fibres, wire lines, two folds. In its lower margin, a
   **watermark: the domain the email really comes from**. Like a real one, you only see it against the
   light. It repeats what the text already says, so it is hidden from screen readers.
+- **Blocked image.** Filled with engraved lines, as engravers do with an empty place. Its truth is a
+  label on top.
 - **Truths.** Printed between the lines, in space that is always reserved. Only the light shows them.
 - **Light button.** One, orange, on the lower corner of the sheet. Spreads the light over the whole
-  sheet, or takes it back. Key `L`.
+  sheet, or takes it back. Key `L`. On a phone it stays near the thumb while the sheet is there, and
+  leaves with it.
 - **Evidence.** A ruled list, no cards. Choosing a line sends the sun to its passage.
 - **Envelope.** Its inside has a pattern drawn from the fingerprint of the email. The same
   email always has the same pattern. This is where you open a file.
 
 ## Do's and Don'ts
 
-- Do let the landscape stay empty. It is the light that is interesting.
+- Do let the landscape stay empty. It is the light that is interesting. One barque with lateen sails,
+  as on Lake Geneva a century ago, gives the scale. It is enough.
 - Do check every state with the sun high, low, left and right.
 - Do keep a plain version: without WebGL the page has a quiet painted sky and the same content.
 - Don't add a second light, a glow on text, or a gradient on a button.

@@ -3,6 +3,9 @@
 .letter {
   position: relative;
   align-self: start;
+  /* A column, so that the light button can come after the sheet on a phone. */
+  display: flex;
+  flex-direction: column;
   width: 100%;
   margin-top: 18px;
 }
@@ -121,8 +124,8 @@
   }
 
   .stack {
-    --radius: 250px;
-    --clear: 66%;
+    --radius: 215px;
+    --clear: 78%;
     --leak: 60px;
     --leak-down: 8px;
   }

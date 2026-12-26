@@ -200,6 +200,18 @@ test.describe('on a phone', () => {
     }
   });
 
+  test('the light button stays with the sheet, and never covers the envelope', async ({
+    page,
+    open,
+  }) => {
+    await open();
+    const button = page.locator('.light-button');
+    await expect(button).toBeInViewport({ ratio: 1 });
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect(page.getByTestId('envelope')).toBeInViewport();
+    await expect(button).not.toBeInViewport();
+  });
+
   test('a choice in the list brings its passage into view', async ({ page, open }) => {
     await open();
     await evidence(page).nth(3).tap();

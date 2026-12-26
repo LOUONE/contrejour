@@ -19,7 +19,7 @@ world, one for the paper. About 160 lines of TypeScript give them their numbers 
   and a test measures the pixels.
 - Nothing is drawn at rest.
 
-`make size` gives, with gzip: 23 KB of shaders become about 8 KB. The whole JS is 89 KB and the CSS
+`make size` gives, with gzip: 27 KB of shaders become about 9 KB. The whole JS is 91 KB and the CSS
 4 KB.
 
 ## Refused

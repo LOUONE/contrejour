@@ -132,7 +132,19 @@
 }
 
 .front .image {
-  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  --hatch: color-mix(in srgb, var(--ink) 17%, transparent);
+
+  /* Engravers fill an empty place with lines. 5.657 px is 8 px along the rows, so all lines look alike. */
+  background: repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 5.657px);
+  box-shadow: inset 0 0 0 1px var(--hatch);
+}
+
+.image .truth {
+  padding: 1px 10px;
+}
+
+.lit .image .truth {
+  background: var(--paper-lit);
 }
 
 .lit .image {

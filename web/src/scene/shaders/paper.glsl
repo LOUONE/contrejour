@@ -32,10 +32,17 @@ float watermark(vec2 p) {
 
 // The side you see without the sun behind it: cool, and a little warmer near the light.
 vec3 unlitPaper(vec2 p, float pulp, float warmth) {
-  float belowHorizon = smoothstep(-26.0, 26.0, p.y + uOrigin.y - uHorizon);
-  vec3 colour = mix(PAPER_SHADE, WARM_SHADE, warmth) * mix(1.03, 0.93, belowHorizon);
+  vec3 colour = mix(PAPER_SHADE, WARM_SHADE, warmth) * 1.03;
   colour *= 1.0 + pulp * 0.10 + wiresAt(p) * 0.02;
   return colour * mix(0.62, 1.0, uRise);
+}
+
+// The Alps and the lake, seen through the sheet: soft, because the paper spreads the light.
+float landscapeShadow(vec2 p) {
+  vec2 place = placeInLand(p + uOrigin);
+  float mountain = smoothstep(-0.018, 0.012, crestHeight(place.x) - abs(place.y));
+  float lake = smoothstep(0.012, -0.012, place.y);
+  return mountain * mix(0.15, 0.08, lake) + lake * 0.06;
 }
 
 // A letter is folded in three: a dark crease, light above it and a soft shadow below.
@@ -67,6 +74,8 @@ void main() {
   colour = mix(colour, vec3(1.0, 0.98, 0.92), watermark(p) * 0.55 * smoothstep(0.15, 0.7, glow));
   colour += RIM * wide * (1.0 - glow) * 0.10;
 
+  // The sun is brighter than the shadow.
+  colour *= 1.0 - landscapeShadow(p) * (1.0 - 0.6 * glow);
   colour *= folds(p);
   // The cut edge catches the light.
   vec2 toEdge = min(p, uSheet - p);

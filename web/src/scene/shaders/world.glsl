@@ -12,6 +12,7 @@ Layer aboveTheLake(vec2 p) {
   drawClouds(scene, p);
   drawSun(scene, p);
   drawLand(scene, p, 0.0);
+  drawBoat(scene, p, 0.0);
   return scene;
 }
 
@@ -29,6 +30,7 @@ float engravedInk(Layer scene, float brightness, float spread) {
 
 void main() {
   vec2 p = pixelFromTopLeft(uWindow.y);
+  behindText = textAt(p);
   Layer scene = Layer(vec3(0.0), 0.0, 0.0);
   if (p.y < uHorizon) scene = aboveTheLake(p);
   else scene = lakeAt(p);
@@ -36,7 +38,6 @@ void main() {
   vec3 colour = softenHighlights(scene.colour * mix(0.34, 1.0, uRise), 0.86);
 
   // The promise to the text: never brighter than this, wherever the sun is.
-  float behindText = textAt(p);
   float limit = mix(1.0, MAX_BEHIND_TEXT, behindText);
   float light = luminance(colour);
   colour *= min(1.0, limit / max(light, 1e-4));

@@ -44,7 +44,9 @@ export class Painter {
     this.#canvas = canvas;
     this.#fragment = fragment;
     this.#onChange = onChange;
-    this.#gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false });
+    // Every pixel is opaque, but `alpha: false` leaves a black hole under the sheet in a Chromium that
+    // has no graphics card: it believes that the sheet hides the landscape below it too.
+    this.#gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false });
     this.slow = this.#gl !== null && hasNoGraphicsCard(this.#gl);
 
     // The system can take the graphics card back at any time, for example when a phone sleeps.

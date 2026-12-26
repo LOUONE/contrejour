@@ -4,6 +4,7 @@ import { Quality } from './quality.ts';
 import './scene.css';
 import {
   easeOut,
+  feather,
   HORIZON,
   type TextBoxes,
   textBands,
@@ -35,6 +36,8 @@ const ALL_LIT_MS = 700;
 const LONGEST_WAIT_MS = 1500;
 /** Above two pixels per CSS pixel, a phone works more and the eye sees no difference. */
 const MAX_PIXEL_RATIO = 2;
+/** The boat sails in the margin beside the sheet, when there is one. */
+const ROOM_FOR_BOAT = 90;
 /** The page counts as scrolling for this long after each scroll event. */
 const SCROLL_ENDS_MS = 150;
 
@@ -50,6 +53,7 @@ type Layout = {
   height: number;
   sheet: DOMRect;
   bands: number[];
+  feather: number[];
   wide: boolean;
   /** The blank margin at the bottom of the sheet, which holds the watermark. */
   markHeight: number;
@@ -177,7 +181,7 @@ export class Scene {
 
   #draw(sun: Sun, drawWorld: boolean): void {
     this.#layout ??= this.#measure();
-    const { width, height, sheet, bands, wide, markHeight } = this.#layout;
+    const { width, height, sheet, bands, feather, wide, markHeight } = this.#layout;
     if (!width || !height || !sheet.width || !sheet.height) return;
     const ratio = Math.min(devicePixelRatio, MAX_PIXEL_RATIO);
     const light = { x: sheet.x + sun.light.x, y: sheet.y + sun.light.y };
@@ -186,10 +190,12 @@ export class Scene {
       uHorizon: height * HORIZON,
       uRise: sun.rise,
       uAll: this.#allLit,
+      // On a phone, the high peaks come into view.
+      uAnchor: wide ? 0.8 : 1.22,
     };
 
     if (drawWorld) {
-      const { x, y } = worldSun(light, sheet.x + sheet.width / 2);
+      const { x, y } = worldSun(light, sheet.x + sheet.width / 2, height * HORIZON);
       const worldRatio = ratio * this.#quality.scale;
       this.#world.draw(width, height, worldRatio, {
         ...shared,
@@ -197,8 +203,8 @@ export class Scene {
         uSun: [x, y],
         uTime: this.#waterTime,
         uText: bands,
-        uFeather: wide ? 120 : 56,
-        uAnchor: wide ? 0.8 : 1.22,
+        uFeather: feather,
+        uBoat: wide && sheet.x > ROOM_FOR_BOAT ? sheet.x * 0.5 : -1,
       });
       this.#worldDrawn = true;
     }
@@ -221,7 +227,8 @@ export class Scene {
     const print = sheet.querySelector('.print');
     const boxes: TextBoxes = {
       header: boxOf('.header'),
-      verdict: boxOf('.verdict'),
+      title: boxOf('.verdict h2'),
+      advice: boxOf('.act'),
       examples: boxOf('.examples'),
       findings: boxOf('.findings'),
     };
@@ -230,6 +237,7 @@ export class Scene {
       height: world.clientHeight,
       sheet: sheet.getBoundingClientRect(),
       bands: textBands(boxes, wide),
+      feather: feather(boxes, wide),
       wide,
       markHeight: print ? Number.parseFloat(getComputedStyle(print).paddingBottom) : 1,
     };

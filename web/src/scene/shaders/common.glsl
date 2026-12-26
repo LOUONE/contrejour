@@ -33,6 +33,20 @@ float noise(vec2 place) {
   return mix(top, bottom, inside.y);
 }
 
+// The same random values, joined by flat triangles: facets with straight edges, like cut rock.
+float facets(vec2 place) {
+  vec2 cell = floor(place);
+  vec2 inside = fract(place);
+  float near = randomAt(cell);
+  float far = randomAt(cell + vec2(1, 1));
+  if (inside.x > inside.y) {
+    float corner = randomAt(cell + vec2(1, 0));
+    return near + inside.x * (corner - near) + inside.y * (far - corner);
+  }
+  float corner = randomAt(cell + vec2(0, 1));
+  return near + inside.y * (corner - near) + inside.x * (far - corner);
+}
+
 // Four layers of noise, each twice as fine and half as strong: clouds, or the pulp of paper.
 float layeredNoise(vec2 place) {
   float strength = 0.5;

@@ -43,7 +43,7 @@ void drawCloud(inout Layer scene, vec2 p, vec2 centre, vec2 radius, float id) {
   vec2 outwards = normalize(vec2(place.x * 0.5, place.y) + 1e-3);
   float facing = clamp(dot(outwards, normalize(uSun - p)) * 0.6 + 0.5, 0.0, 1.0);
   vec3 body = skyColour(clamp(light * 0.72 - 0.03, 0.0, 1.0), daylight()) * 0.80;
-  vec3 bright = skyColour(clamp(light * 1.05 + 0.24, 0.0, 0.97), daylight());
+  vec3 bright = brightColour(light * 1.05 + 0.24, daylight());
 
   scene.colour = mix(scene.colour, mix(body, bright, edge * facing * 0.9), cover);
   if (cover > 0.5) {
