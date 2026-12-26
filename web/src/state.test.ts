@@ -17,6 +17,8 @@ const email = (id: number): OpenedEmail => ({
   id,
   name: `${id}.eml`,
   report: examples.en.colleague,
+  ms: 6,
+  openedAt: 0,
 });
 const reading = (id: number, skipped = 0): Action => ({ type: 'reading', id, skipped });
 const read = (id: number): Action => ({ type: 'read', email: email(id) });

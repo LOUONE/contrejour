@@ -1,0 +1,74 @@
+/* After the clues, in their style: a rule above, no card. */
+.technical {
+  border-top: 1px solid color-mix(in srgb, var(--cream) 24%, transparent);
+  font-size: 15px;
+}
+
+.technical summary {
+  width: fit-content;
+  padding: 5px 0;
+  color: var(--cream-soft);
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.technical summary::marker {
+  font-size: 0.8em;
+}
+
+.technical[open] summary {
+  color: var(--cream);
+  font-weight: 700;
+}
+
+.technical h3 {
+  margin: 18px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* The two ends of the bars, named once. */
+.directions {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--cream-soft);
+  font-size: 14px;
+}
+
+.directions span:last-child {
+  text-align: end;
+}
+
+.technical li {
+  padding-top: 9px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.technical code {
+  color: var(--sign-address);
+  font-size: 15px;
+  white-space: pre-wrap;
+}
+
+.technical svg {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin-top: 5px;
+}
+
+.technical rect {
+  fill: var(--cream);
+}
+
+.technical .axis {
+  stroke: color-mix(in srgb, var(--cream) 35%, transparent);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.technical ul + p {
+  margin: 18px 0 20px;
+}
