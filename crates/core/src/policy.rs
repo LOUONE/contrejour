@@ -44,9 +44,13 @@ pub fn level(rule: Rule, flagged: Flagged, evidence: &[Evidence]) -> Level {
 }
 
 /// `KnownWording` comes from the score, so it would count the same thing twice. `RemoteImage` is in
-/// almost every newsletter.
+/// almost every newsletter. `ReplyElsewhere` is normal in a mailing list: it was measured on more
+/// legitimate mail (15%) than phishing (5%).
 fn counts(finding: &Finding) -> bool {
-    !matches!(finding, Finding::KnownWording | Finding::RemoteImage { .. })
+    !matches!(
+        finding,
+        Finding::KnownWording | Finding::RemoteImage { .. } | Finding::ReplyElsewhere { .. }
+    )
 }
 
 #[cfg(test)]
@@ -77,6 +81,11 @@ mod tests {
                 host: "a.example".to_owned(),
             })
         };
+        let reply = || {
+            piece(Finding::ReplyElsewhere {
+                address: "a@b.example".to_owned(),
+            })
+        };
         // Over 1%, over 0.1%, the evidence, then the levels of `Model`, `Brief` and `Both`.
         let cases = [
             (false, false, vec![], [Nothing, Nothing, Nothing]),
@@ -86,7 +95,7 @@ mod tests {
             (
                 true,
                 false,
-                vec![wording(), image()],
+                vec![wording(), image(), reply()],
                 [Doubt, Doubt, Nothing],
             ),
             (true, false, vec![weak()], [Doubt, Doubt, Doubt]),
@@ -95,7 +104,7 @@ mod tests {
             (
                 true,
                 true,
-                vec![wording(), image()],
+                vec![wording(), image(), reply()],
                 [Alert, Doubt, Nothing],
             ),
             (true, true, vec![weak()], [Alert, Doubt, Doubt]),

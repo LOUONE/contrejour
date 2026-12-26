@@ -7,7 +7,7 @@ Date: 2026-12-26. Command: `make measure-core`. Written by `scripts/measure_core
 - The two thresholds were chosen on these same validation rows. So the false alarms of the score are
   optimistic here.
 - The 1% threshold is exactly the score of some legitimate emails. Python and Rust put them a few
-  digits above it, so they count as "over 1%". The table of the score says how many. Without them, the
+  digits above it, so they count as "over 1%". The table of the score counts them. Without them, the
   share of legitimate mail over the threshold is under 1%.
 - The legitimate mail is from 2002. Modern brands, `dmarc` headers and newsletters full of images
   hardly appear in it. A kind that never fires on it is not proved harmless.
@@ -44,7 +44,7 @@ Left out, because mailguard could not score them: 0.
 | --- | --- | --- | --- |
 | model | 1184 of 1206 (98.18%) | 11 of 1206 (0.91%) | 11 of 1206 (0.91%) |
 | brief | 376 of 1206 (31.18%) | 820 of 1206 (67.99%) | 10 of 1206 (0.83%) |
-| both | 376 of 1206 (31.18%) | 333 of 1206 (27.61%) | 497 of 1206 (41.21%) |
+| both | 376 of 1206 (31.18%) | 302 of 1206 (25.04%) | 528 of 1206 (43.78%) |
 
 ### spam, validation
 
@@ -68,7 +68,7 @@ Left out, because mailguard could not score them: 0.
 | --- | --- | --- | --- |
 | model | 36 of 41 (87.80%) | 3 of 41 (7.32%) | 2 of 41 (4.88%) |
 | brief | 6 of 41 (14.63%) | 33 of 41 (80.49%) | 2 of 41 (4.88%) |
-| both | 6 of 41 (14.63%) | 3 of 41 (7.32%) | 32 of 41 (78.05%) |
+| both | 6 of 41 (14.63%) | 2 of 41 (4.88%) | 33 of 41 (80.49%) |
 
 ## The score and the evidence
 
@@ -77,7 +77,7 @@ Left out, because mailguard could not score them: 0.
 | score over 1% | 14 of 622 (2.25%) | 1195 of 1206 (99.09%) | 18 of 285 (6.32%) | 193 of 300 (64.33%) | 39 of 41 (95.12%) |
 | over 1%, by the last digits only | 10 of 622 (1.61%) | 0 of 1206 (0.00%) | 0 of 285 (0.00%) | 0 of 300 (0.00%) | 0 of 41 (0.00%) |
 | score over 0.1% | 0 of 622 (0.00%) | 1184 of 1206 (98.18%) | 11 of 285 (3.86%) | 115 of 300 (38.33%) | 36 of 41 (87.80%) |
-| over 1%, and no evidence that counts | 5 of 622 (0.80%) | 487 of 1206 (40.38%) | 14 of 285 (4.91%) | 193 of 300 (64.33%) | 30 of 41 (73.17%) |
+| over 1%, and no evidence that counts | 5 of 622 (0.80%) | 518 of 1206 (42.95%) | 14 of 285 (4.91%) | 193 of 300 (64.33%) | 31 of 41 (75.61%) |
 | over 1%, and no evidence at all | 3 of 622 (0.48%) | 62 of 1206 (5.14%) | 4 of 285 (1.40%) | 135 of 300 (45.00%) | 22 of 41 (53.66%) |
 | under 1%, and a strong piece | 2 of 622 (0.32%) | 1 of 1206 (0.08%) | 58 of 285 (20.35%) | 0 of 300 (0.00%) | 0 of 41 (0.00%) |
 | at least one strong piece | 2 of 622 (0.32%) | 377 of 1206 (31.26%) | 61 of 285 (21.40%) | 0 of 300 (0.00%) | 6 of 41 (14.63%) |
