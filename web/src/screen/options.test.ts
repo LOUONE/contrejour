@@ -14,10 +14,10 @@ describe('readOptions', () => {
   });
 
   it('reads every option', () => {
-    const search = '?lang=en&email=newsletter&light=all';
+    const search = '?lang=en&email=parcel&light=all';
     expect(readOptions(search, 'fr')).toEqual({
       lang: 'en',
-      email: 'newsletter',
+      email: 'parcel',
       allLit: true,
     });
   });

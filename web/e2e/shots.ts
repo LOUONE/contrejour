@@ -43,7 +43,7 @@ function listScreens(): Screen[] {
     const add = (lang: string, email: string, moment: Moment) =>
       screens.push({ size, lang, email, moment, name: [size, lang, email, moment].join('-') });
     for (const lang of ['fr', 'en']) {
-      for (const email of ['paypal', 'colleague', 'newsletter']) add(lang, email, 'rest');
+      for (const email of ['paypal', 'parcel', 'colleague']) add(lang, email, 'rest');
       add(lang, 'paypal', 'all');
     }
     add('fr', 'paypal', 'low');
@@ -97,7 +97,7 @@ const STATES: Record<string, State> = {
       await dropFiles(page, [
         ...many,
         emails.longSubject,
-        example('newsletter.fr'),
+        example('parcel.fr'),
         example('paypal.fr'),
       ]);
     },

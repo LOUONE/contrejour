@@ -62,10 +62,10 @@ describe('reduce', () => {
   });
 
   it('does not take the screen back from an example', () => {
-    const state = run([reading(1), { type: 'show-example', name: 'newsletter' }, read(1)]);
+    const state = run([reading(1), { type: 'show-example', name: 'parcel' }, read(1)]);
     expect(state.view).toEqual({
       step: 'shown',
-      source: { kind: 'example', name: 'newsletter' },
+      source: { kind: 'example', name: 'parcel' },
     });
     expect(ids(state)).toEqual([1]);
   });

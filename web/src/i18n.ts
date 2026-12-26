@@ -20,8 +20,8 @@ const fr = {
   examples: "Emails d'exemple",
   exampleNames: {
     paypal: 'Le faux PayPal',
+    parcel: 'Le colis',
     colleague: 'Le collègue',
-    newsletter: 'La newsletter',
   },
   holdToLight: 'Mettre à contrejour',
   layFlat: 'Reposer à plat',
@@ -230,8 +230,8 @@ const en: Strings = {
   examples: 'Example emails',
   exampleNames: {
     paypal: 'Fake PayPal',
+    parcel: 'The parcel',
     colleague: 'Colleague',
-    newsletter: 'Newsletter',
   },
   holdToLight: 'Hold it to the light',
   layFlat: 'Lay it flat',

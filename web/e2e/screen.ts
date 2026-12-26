@@ -66,7 +66,7 @@ export const test = base.extend<Fixtures>({
 
 export const light = (page: Page) => page.getByTestId('light');
 /** The main evidence of an example: its sun rests there. */
-export const mainOf = (email: 'paypal' | 'newsletter', lang: Language = 'fr') =>
+export const mainOf = (email: 'paypal' | 'parcel', lang: Language = 'fr') =>
   examples[lang][email].main ?? '';
 /** The rank of a kind of evidence in the list. */
 export const rankOf = (kind: string) =>

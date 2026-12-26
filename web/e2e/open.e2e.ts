@@ -135,14 +135,14 @@ test('two files, one after the other: the last one stays', async ({ page, open }
 
 test('the list shows an email again, without its file', async ({ page, open }) => {
   await open();
-  await openFile(page, example('newsletter.fr'));
+  await openFile(page, example('parcel.fr'));
   await openFile(page, { name: 'without-a-subject.eml', content: 'From: a@b.example\n\nHello' });
   await expect(session(page).first()).toContainText('without-a-subject.eml');
   await page.getByRole('button', { name: fr.exampleNames.paypal }).click();
   await expect(page.getByTestId('session').locator('[aria-pressed="true"]')).toHaveCount(0);
 
   await session(page).nth(1).click();
-  await expect(subject(page)).toHaveText(examples.fr.newsletter.sheet.subject);
+  await expect(subject(page)).toHaveText(examples.fr.parcel.sheet.subject);
   await expect(title(page)).toBeFocused();
   await expect(title(page)).toBeInViewport({ ratio: 1 });
   await expect(session(page)).toHaveCount(2);
@@ -227,8 +227,8 @@ test('a browser that cannot run the core', async ({ page, open }) => {
   await expect(subject(page)).toHaveText(examples.fr.paypal.sheet.subject);
   await dropFiles(page, [plain('Hello')]);
   await expectFailure(page, 'wasm-unavailable', 'Hello.eml');
-  await page.getByRole('button', { name: fr.exampleNames.newsletter }).click();
-  await expect(subject(page)).toHaveText(examples.fr.newsletter.sheet.subject);
+  await page.getByRole('button', { name: fr.exampleNames.parcel }).click();
+  await expect(subject(page)).toHaveText(examples.fr.parcel.sheet.subject);
 });
 
 test('a quick file does not say that it is being read', async ({ page, open }) => {

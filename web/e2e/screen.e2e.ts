@@ -21,7 +21,7 @@ import {
 const { fr } = translations;
 
 for (const query of ['lang=fr', 'lang=en', 'light=all']) {
-  for (const email of ['paypal', 'colleague', 'newsletter']) {
+  for (const email of ['paypal', 'parcel', 'colleague']) {
     test(`axe finds nothing: ${query}, ${email}`, async ({ page, open }) => {
       await withoutMotion(page);
       await open(`${query}&email=${email}`);
@@ -43,9 +43,10 @@ test('nothing leaves while someone uses the page', async ({ page, site, open }) 
 
   await evidence(page).nth(1).click();
   await page.keyboard.press('l');
-  await page.getByRole('button', { name: fr.exampleNames.newsletter }).click();
-  await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.locator('.front .image').click();
+  await page.getByRole('button', { name: fr.exampleNames.parcel }).click();
+  await page.locator('.front .link button').click();
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
   await openFile(page, { name: 'test.eml', content: 'Subject: test' });
   await expect(page.locator('.front .subject')).toHaveText('test');
   await page.waitForTimeout(500);
@@ -262,7 +263,7 @@ for (const width of [320, 390, 900, 1024, 1200, 1280, 1440, 1920]) {
     test(`everything fits in the width: ${width} px, ${lang}`, async ({ page, open }) => {
       await page.setViewportSize({ width, height: 900 });
       await withoutMotion(page);
-      for (const email of ['paypal', 'colleague', 'newsletter']) {
+      for (const email of ['paypal', 'parcel', 'colleague']) {
         await open(`lang=${lang}&email=${email}`);
         await expect(page.locator('html')).toHaveAttribute('lang', lang);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -304,7 +305,7 @@ test('everything fits in 1440 x 900, with room for the reflection', async ({ pag
   await page.setViewportSize({ width: 1440, height: 900 });
   await withoutMotion(page);
   for (const lang of ['fr', 'en'] as const) {
-    for (const email of ['paypal', 'colleague', 'newsletter']) {
+    for (const email of ['paypal', 'parcel', 'colleague']) {
       await open(`lang=${lang}&email=${email}`);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       const name = `${lang}, ${email}`;
@@ -329,7 +330,7 @@ for (const [width, height] of [
     }) => {
       await page.setViewportSize({ width, height });
       await withoutMotion(page);
-      for (const email of ['paypal', 'newsletter'] as const) {
+      for (const email of ['paypal', 'parcel'] as const) {
         const main = mainOf(email, lang);
         await open(`lang=${lang}&email=${email}`);
         await expectLightOn(page, spot(page, main));

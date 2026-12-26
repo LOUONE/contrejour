@@ -271,8 +271,8 @@ const seenSun = (page: Page) =>
 test('the sun rises once', async ({ page, open }) => {
   await recordSun(page);
   await open();
-  await page.getByRole('button', { name: 'La newsletter' }).click();
-  await expectLightOn(page, spot(page, mainOf('newsletter')));
+  await page.getByRole('button', { name: 'Le colis' }).click();
+  await expectLightOn(page, spot(page, mainOf('parcel')));
   expect(await seenSun(page)).toEqual(['rising', 'up']);
 });
 

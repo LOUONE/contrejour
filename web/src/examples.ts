@@ -7,7 +7,7 @@ import type { Report } from './report.ts';
  * domains end in .example and the IP is for documentation.
  */
 
-export type ExampleName = 'paypal' | 'colleague' | 'newsletter';
+export type ExampleName = 'paypal' | 'parcel' | 'colleague';
 
 // TypeScript reads a JSON file with wide types, such as string for a level. A test checks its content.
 export const examples = reports as unknown as Record<Language, Record<ExampleName, Report>>;

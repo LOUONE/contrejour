@@ -9,10 +9,10 @@ import { Verdict } from './Verdict.tsx';
 
 describe.each(LANGUAGES)('the verdict in %s', (lang) => {
   const strings = translations[lang];
-  const { newsletter } = examples[lang];
-  /** The newsletter has two weak pieces of evidence. */
+  const { parcel } = examples[lang];
+  /** The parcel notice has two weak pieces of evidence. */
   const markup = (level: Level, clues = 2) => {
-    const report: Report = { ...newsletter, level, evidence: newsletter.evidence.slice(0, clues) };
+    const report: Report = { ...parcel, level, evidence: parcel.evidence.slice(0, clues) };
     // React writes an apostrophe as a reference.
     return renderToStaticMarkup(createElement(Verdict, { report, strings })).replaceAll(
       '&#x27;',
