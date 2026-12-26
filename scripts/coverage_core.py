@@ -32,6 +32,8 @@ def main() -> None:
         env = os.environ | {
             "CARGO_TARGET_DIR": str(TARGET),
             "RUSTFLAGS": "-C instrument-coverage",
+            # The optimiser confuses `llvm-cov`: some functions no longer match their counts.
+            "CARGO_PROFILE_TEST_OPT_LEVEL": "0",
             "LLVM_PROFILE_FILE": f"{folder}/%p-%m.profraw",
         }
         command = ["cargo", "test", "--locked", "-p", "contrejour-core", "--message-format=json"]
