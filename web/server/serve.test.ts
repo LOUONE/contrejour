@@ -44,7 +44,7 @@ beforeAll(async () => {
   await mkdir(join(folder, 'dist-private'));
   await writeFile(join(folder, 'dist/index.html'), PAGE);
   await writeFile(join(folder, 'dist/404.html'), NOT_FOUND);
-  await writeFile(join(folder, 'dist/og.png'), 'image');
+  await writeFile(join(folder, 'dist/og.jpg'), 'image');
   await writeFile(join(folder, 'secret.txt'), 'secret');
   await writeFile(join(folder, 'dist-private/secret.txt'), 'secret');
   server = await startServer({ root: join(folder, 'dist'), port: 0 });
@@ -66,11 +66,11 @@ test.each(['/', '/index.html', '/?lang=fr'])('serves the page at %s', async (pat
 });
 
 test('serves the image, with the headers of the page 404', async () => {
-  const { status, headers } = await get('/og.png');
+  const { status, headers } = await get('/og.jpg');
   expect(status).toBe(200);
   expect(headers).toMatchObject({
     ...asReceived(headersFor(NOT_FOUND)),
-    'content-type': 'image/png',
+    'content-type': 'image/jpeg',
   });
 });
 

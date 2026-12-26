@@ -33,8 +33,6 @@ function contentSecurityPolicy(html: string): string {
     "form-action 'none'",
     "base-uri 'none'",
     "frame-ancestors 'none'",
-    // No browser obeys yet.
-    "webrtc 'block'",
   ].join('; ');
 }
 

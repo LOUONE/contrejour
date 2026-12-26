@@ -45,5 +45,5 @@ The site is one HTML file, and its policy allows no address at all.
 - No service worker, because it needs `'self'`. So opening the page again without a network is not
   guaranteed. Someone who needs it can save the file and open it from their disk.
 - A library that adds a `<style>` or loads a file at run time will not work here.
-- Chromium and WebKit write in the console that they do not know `webrtc 'block'`. We keep it for the day
-  they do.
+- The draft of the next CSP has `webrtc 'block'`. No browser obeys it yet, and two of them log an error
+  about it, so we leave it out until it does something.

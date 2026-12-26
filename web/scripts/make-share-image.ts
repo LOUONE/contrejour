@@ -1,12 +1,11 @@
 // Takes the image that other sites show next to a link to the page, from the page itself. Run it again
-// when the main screen changes: make share-image. Then look at web/public/og.png.
+// when the main screen changes: make share-image. Then look at web/public/og.jpg.
 
 import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import { startServer } from '../server/serve.ts';
 
-const IMAGE = resolve(import.meta.dirname, '../public/og.png');
-const WIDTH = 1200;
+const IMAGE = resolve(import.meta.dirname, '../public/og.jpg');
 const HEIGHT = 630;
 /** The screen is made for 900 px of height, so take all of it, smaller. */
 const VIEWPORT = { width: 1714, height: 900 };
@@ -25,9 +24,8 @@ try {
   await page.locator('html[data-engine="ready"][data-sun="up"]').waitFor();
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await page.waitForTimeout(SETTLED_MS);
-  const image = await page.screenshot({ path: IMAGE });
-  const size = [image.readUInt32BE(16), image.readUInt32BE(20)];
-  if (size[0] !== WIDTH || size[1] !== HEIGHT) throw new Error(`The image is ${size.join(' x ')}`);
+  const clip = { x: 0, y: 0, width: VIEWPORT.width, height: VIEWPORT.height };
+  const image = await page.screenshot({ path: IMAGE, type: 'jpeg', quality: 88, clip });
   console.log(`Wrote ${IMAGE}, ${image.length} bytes`);
 } finally {
   await browser.close();

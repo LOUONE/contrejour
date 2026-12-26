@@ -12,8 +12,8 @@ const navigation = ['a click', 'meta refresh', 'window.open', 'location'].flatMa
 ]);
 
 /**
- * `connect-src` does not cover WebRTC. The CSP draft has `webrtc 'block'`, and we ask for
- * it, but none of these browsers obeys.
+ * `connect-src` does not cover WebRTC. The CSP draft has `webrtc 'block'`, but none of
+ * these browsers obeys it, and two of them log an error about it.
  */
 const webrtc = [
   // One packet to a server that the page chooses. It shows the IP address, and that we were there.

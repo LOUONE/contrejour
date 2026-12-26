@@ -17,8 +17,7 @@ img-src data:;
 connect-src 'none';
 form-action 'none';
 base-uri 'none';
-frame-ancestors 'none';
-webrtc 'block'
+frame-ancestors 'none'
 ```
 
 The script and the style are inside the page, and each one is allowed by the hash of its content. The
@@ -172,4 +171,4 @@ In bytes:
 
 | Raw | gzip | brotli |
 | --- | --- | --- |
-| 2648605 | 1072377 | 906510 |
+| 2648605 | 1072377 | 905836 |

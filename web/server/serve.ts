@@ -15,7 +15,7 @@ const WEB = resolve(import.meta.dirname, '..');
 
 const MIME_TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
-  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
 };
 
 export type ServerOptions = { root?: string; host?: string; port?: number; csp?: boolean };

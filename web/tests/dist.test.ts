@@ -25,7 +25,7 @@ test('there is no other file', () => {
   expect(readdirSync(DIST, { recursive: true }).sort()).toEqual([
     '404.html',
     'index.html',
-    'og.png',
+    'og.jpg',
   ]);
 });
 
@@ -56,13 +56,13 @@ describe('the page', () => {
   });
 
   test('names its image for other sites, with the same address everywhere', () => {
-    const { width, height } = readPngSize(resolve(DIST, 'og.png'));
+    const { width, height } = readJpegSize(resolve(DIST, 'og.jpg'));
     expect([width, height]).toEqual([1200, 630]);
     const metas = [...html.matchAll(/<meta\s+(?:property|name)="([^"]+)"\s+content="([^"]+)"/g)];
     const meta = Object.fromEntries(metas.map(([, name = '', content]) => [name, content]));
     expect(meta).toMatchObject({
       'og:url': 'https://contrejour-lemon.vercel.app/',
-      'og:image': 'https://contrejour-lemon.vercel.app/og.png',
+      'og:image': 'https://contrejour-lemon.vercel.app/og.jpg',
       'og:image:width': '1200',
       'og:image:height': '630',
       'og:title': 'Contrejour',
@@ -72,9 +72,11 @@ describe('the page', () => {
   });
 });
 
-function readPngSize(path: string) {
-  const png = readFileSync(path);
-  return { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
+/** The frame header of a JPEG, `FF C0`, holds its precision, its height and its width. */
+function readJpegSize(path: string) {
+  const image = readFileSync(path);
+  const frame = image.indexOf(Buffer.from([0xff, 0xc0]));
+  return { height: image.readUInt16BE(frame + 5), width: image.readUInt16BE(frame + 7) };
 }
 
 test.each(pages)('%s asks for nothing by itself', (_name, page) => {
@@ -130,7 +132,7 @@ describe('.vercel/output', () => {
     ['/', html],
     ['/index.html', html],
     ['/404.html', notFound],
-    ['/og.png', notFound],
+    ['/og.jpg', notFound],
     ['/INDEX.HTML', notFound],
     ['/index.html/', notFound],
     ['/missing', notFound],

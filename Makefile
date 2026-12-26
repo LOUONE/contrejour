@@ -28,7 +28,7 @@ help:
 	@echo "  e2e-screen, e2e-network  Only one half of e2e"
 	@echo "  build-web  Build the site in web/dist, and the same for the host in .vercel/output"
 	@echo "  shots    Build, then write captures of the main screen to web/shots"
-	@echo "  share-image  Build, then write web/public/og.png, the image that goes with a link"
+	@echo "  share-image  Build, then write web/public/og.jpg, the image that goes with a link"
 	@echo "  serve    Build, then serve the site on this machine only"
 	@echo "  serve-lan  The same, open to the local network, to test on a phone"
 	@echo "  size     Print the raw, gzip and brotli size of the WASM and of each part of the page"

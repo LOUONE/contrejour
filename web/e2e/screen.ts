@@ -26,12 +26,7 @@ export async function capture(page: Page): Promise<string> {
   return (await page.screenshot({ caret: 'initial' })).toString('base64');
 }
 
-/** We ask for `webrtc 'block'` in advance. Chromium and WebKit say that they do not know it yet. */
-export const isAboutWebrtc = (message: string) =>
-  /^Unrecognized Content-Security-Policy directive 'webrtc'/.test(message);
-
 function isExcused(page: Page, message: string): boolean {
-  if (isAboutWebrtc(message)) return true;
   const left = excused.get(page) ?? 0;
   if (left === 0 || !message.startsWith('Refused to apply a stylesheet')) return false;
   excused.set(page, left - 1);

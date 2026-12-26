@@ -16,7 +16,6 @@ import {
   dropFiles,
   evidence,
   expect,
-  isAboutWebrtc,
   openFile,
   test,
 } from './screen.ts';
@@ -123,7 +122,7 @@ test('an address that does not exist', async ({ page, site }) => {
   await expect(page.getByText("Cette page n'existe pas.")).toBeVisible();
   // The style is applied, so its hash is right.
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(6, 19, 71)');
-  expect(errors.filter((text) => !text.includes('404') && !isAboutWebrtc(text))).toEqual([]);
+  expect(errors.filter((text) => !text.includes('404'))).toEqual([]);
   await page.getByRole('link').click();
   await expect(page).toHaveURL(`http://127.0.0.1:${site.port}/`);
   await expect(engine(page)).toHaveAttribute('data-engine', 'ready', ARRIVES);
