@@ -38,6 +38,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "contrejour-cli"
+version = "0.1.0"
+dependencies = [
+ "contrejour-core",
+ "serde_json",
+]
+
+[[package]]
 name = "contrejour-core"
 version = "0.1.0"
 dependencies = [
