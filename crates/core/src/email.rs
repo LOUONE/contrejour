@@ -7,7 +7,7 @@ use std::borrow::Cow;
 use serde::{Deserialize, Serialize};
 
 use crate::chars::is_space;
-use crate::html::read_html;
+use crate::html::{HtmlContent, read_html};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -37,11 +37,27 @@ impl Email {
     /// `Cow` is "borrowed or owned": the plain text is lent, and only the HTML makes a new string.
     #[must_use]
     pub fn body_text(&self) -> Cow<'_, str> {
-        if self.text_body.chars().all(is_space) {
-            Cow::Owned(read_html(&self.html_body).text)
-        } else {
+        if self.has_text() {
             Cow::Borrowed(&self.text_body)
+        } else {
+            Cow::Owned(read_html(&self.html_body).text)
         }
+    }
+
+    /// The same, for a caller that has already read the HTML.
+    ///
+    /// `'a` says that the answer points into the email or into `html`, so both must live as long.
+    #[must_use]
+    pub fn body_text_with<'a>(&'a self, html: &'a HtmlContent) -> &'a str {
+        if self.has_text() {
+            &self.text_body
+        } else {
+            &html.text
+        }
+    }
+
+    fn has_text(&self) -> bool {
+        !self.text_body.chars().all(is_space)
     }
 }
 

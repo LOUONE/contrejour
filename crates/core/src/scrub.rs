@@ -18,17 +18,26 @@ const CORPUS_WORDS: [&str; 5] = ["jose", "nazario", "monkey", "spamassassin", "t
 
 #[must_use]
 pub fn scrubbed_text(email: &Email) -> String {
-    let text = first_chars_of_body(email);
-    let text = replace_addresses(&text);
+    scrub(first_chars(&email.body_text()), &email.to)
+}
+
+/// The same, for a caller that already has the first characters of the body.
+#[must_use]
+pub fn scrub(body: &str, recipients: &[String]) -> String {
+    let text = replace_addresses(body);
     let text = replace_urls(&text);
     let text = replace_digits(&text);
     let text = remove_corpus_words(&text);
-    remove_names(&text, &recipient_words(email))
+    remove_names(&text, &recipient_words(recipients))
 }
 
-/// `email.body_text[:MAX_TEXT_CHARS]`
-pub(crate) fn first_chars_of_body(email: &Email) -> String {
-    email.body_text().chars().take(MAX_TEXT_CHARS).collect()
+/// `text[:MAX_TEXT_CHARS]`, without a copy.
+#[must_use]
+pub fn first_chars(text: &str) -> &str {
+    match text.char_indices().nth(MAX_TEXT_CHARS) {
+        Some((end, _)) => text.get(..end).unwrap_or(text),
+        None => text,
+    }
 }
 
 /// Splits after the characters that `belongs` accepts. The first part may be empty.
@@ -165,9 +174,9 @@ fn remove_names(text: &str, names: &HashSet<String>) -> String {
 }
 
 /// The words of the recipients: `jane.doe@x` gives `jane` and `doe`. Three letters or more.
-fn recipient_words(email: &Email) -> HashSet<String> {
+fn recipient_words(recipients: &[String]) -> HashSet<String> {
     let mut names = HashSet::new();
-    for address in &email.to {
+    for address in recipients {
         let Some((local, _)) = address.rsplit_once('@') else {
             continue;
         };

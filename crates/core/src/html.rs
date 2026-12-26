@@ -3,6 +3,10 @@
 //! The rules are those of `html.parser` in Python 3.14, not those of a browser. The parser goes
 //! forward only: `rest` is the text not read yet, and each function returns a shorter one. There is
 //! no index to get wrong, and the time grows with the length of the text, even when it is hostile.
+//!
+//! Two readers need the same tokens: the one of this file, which copies mailguard, and the one of
+//! [`page`](crate::page), which keeps what a person sees. So [`each_token`] cuts the text once, and a
+//! function receives the pieces.
 
 mod entities;
 
@@ -27,6 +31,10 @@ pub struct HtmlContent {
 /// Their content is not shown to the reader.
 const INVISIBLE: [&str; 5] = ["script", "style", "head", "title", "template"];
 
+/// The attributes that a reader may ask for. The others are skipped, so that a tag with a million
+/// attributes costs no memory.
+const KEPT_ATTRIBUTES: [&str; 5] = ["href", "action", "src", "background", "alt"];
+
 /// Their content is plain text until the matching end tag. `plaintext` has no end.
 const RAW: [&str; 9] = [
     "script",
@@ -42,19 +50,34 @@ const RAW: [&str; 9] = [
 
 #[must_use]
 pub fn read_html(html: &str) -> HtmlContent {
-    let mut reader = Reader::default();
+    let mut collector = Collector::default();
+    each_token(html, |token| collector.take(&token));
+    collector.finish()
+}
+
+/// A piece of the document.
+pub(crate) enum Token<'a> {
+    Start(&'a Tag<'a>),
+    /// The name of the element, in the case of the document.
+    End(&'a str),
+    /// Character references are already replaced: `&amp;` is `&`.
+    Text(&'a str),
+}
+
+/// Calls `found` on each piece, in order.
+///
+/// `impl FnMut` accepts any function or closure, even one that changes the variables around it.
+pub(crate) fn each_token(html: &str, found: impl FnMut(Token)) {
+    let mut tokenizer = Tokenizer {
+        found,
+        raw_element: None,
+    };
     let mut rest = html;
     while !rest.is_empty() {
-        rest = match reader.raw_element {
-            Some(name) => reader.read_raw(name, rest),
-            None => reader.read_next(rest),
+        rest = match tokenizer.raw_element {
+            Some(name) => tokenizer.read_raw(name, rest),
+            None => tokenizer.read_next(rest),
         };
-    }
-    reader.close_anchor(); // An <a> left open at the end of the document.
-    HtmlContent {
-        links: reader.links,
-        text: reader.text.text,
-        anchors: reader.anchors,
     }
 }
 
@@ -81,20 +104,17 @@ impl Words {
     }
 }
 
-/// The `_Collector` of Python.
-#[derive(Default)]
-struct Reader {
-    links: Vec<String>,
-    text: Words,
-    anchors: Vec<Anchor>,
-    hidden_depth: usize,
-    /// The target and the text of the open `<a>`.
-    anchor: Option<(String, Words)>,
+struct Tokenizer<F> {
+    found: F,
     /// The element of `RAW` that we are in.
     raw_element: Option<&'static str>,
 }
 
-impl Reader {
+impl<F: FnMut(Token)> Tokenizer<F> {
+    fn data(&mut self, data: &str) {
+        (self.found)(Token::Text(data));
+    }
+
     /// Text up to the next `<`, then what this `<` opens.
     fn read_next<'a>(&mut self, rest: &'a str) -> &'a str {
         let Some((data, markup)) = rest.split_once('<') else {
@@ -142,23 +162,8 @@ impl Reader {
         let Some((tag, rest)) = read_tag(markup) else {
             return "";
         };
-        if is_one_of(&INVISIBLE, tag.name).is_some() {
-            self.hidden_depth += 1;
-        }
-        let mut targets: Vec<String> = tag
-            .targets
-            .iter()
-            .map(|raw| unescape_attribute(raw).trim_matches(is_space).to_owned())
-            .filter(|target| !target.is_empty())
-            .collect();
-        if tag.name.eq_ignore_ascii_case("a") {
-            self.close_anchor(); // An unclosed <a> ends where the next one starts.
-            self.anchor = targets.first().map(|href| (href.clone(), Words::default()));
-        }
-        self.links.append(&mut targets);
-        if tag.closes_itself {
-            self.close(tag.name);
-        } else {
+        (self.found)(Token::Start(&tag));
+        if !tag.closes_itself {
             self.raw_element = is_one_of(&RAW, tag.name);
         }
         rest
@@ -176,9 +181,58 @@ impl Reader {
         let Some((tag, rest)) = read_tag(markup) else {
             return "";
         };
-        self.close(tag.name);
+        (self.found)(Token::End(tag.name));
         self.raw_element = None;
         rest
+    }
+}
+
+/// The `_Collector` of Python.
+#[derive(Default)]
+pub(crate) struct Collector {
+    links: Vec<String>,
+    text: Words,
+    anchors: Vec<Anchor>,
+    hidden_depth: usize,
+    /// The target and the text of the open `<a>`.
+    anchor: Option<(String, Words)>,
+}
+
+impl Collector {
+    pub(crate) fn take(&mut self, token: &Token) {
+        match token {
+            Token::Start(tag) => self.start_tag(tag),
+            Token::End(name) => self.close(name),
+            Token::Text(data) => self.data(data),
+        }
+    }
+
+    pub(crate) fn finish(mut self) -> HtmlContent {
+        self.close_anchor(); // An <a> left open at the end of the document.
+        HtmlContent {
+            links: self.links,
+            text: self.text.text,
+            anchors: self.anchors,
+        }
+    }
+
+    fn start_tag(&mut self, tag: &Tag) {
+        if is_one_of(&INVISIBLE, tag.name).is_some() {
+            self.hidden_depth += 1;
+        }
+        let mut targets: Vec<String> = tag
+            .targets()
+            .map(|raw| unescape_attribute(raw).trim_matches(is_space).to_owned())
+            .filter(|target| !target.is_empty())
+            .collect();
+        if tag.name.eq_ignore_ascii_case("a") {
+            self.close_anchor(); // An unclosed <a> ends where the next one starts.
+            self.anchor = targets.first().map(|href| (href.clone(), Words::default()));
+        }
+        self.links.append(&mut targets);
+        if tag.closes_itself {
+            self.close(tag.name);
+        }
     }
 
     fn close(&mut self, name: &str) {
@@ -215,7 +269,7 @@ impl Reader {
     }
 }
 
-fn is_one_of(names: &[&'static str], tag: &str) -> Option<&'static str> {
+pub(crate) fn is_one_of(names: &[&'static str], tag: &str) -> Option<&'static str> {
     names
         .iter()
         .find(|name| name.eq_ignore_ascii_case(tag))
@@ -260,12 +314,36 @@ fn ends_name(c: char) -> bool {
     is_blank(c) || matches!(c, '/' | '>')
 }
 
-struct Tag<'a> {
-    name: &'a str,
+pub(crate) struct Tag<'a> {
+    pub name: &'a str,
     /// Ends with `/>`.
     closes_itself: bool,
-    /// The raw values of the attribute that holds a link: `href` or `action`.
-    targets: Vec<&'a str>,
+    /// The names and raw values of `KEPT_ATTRIBUTES`. No value is an empty value.
+    attributes: Vec<(&'a str, &'a str)>,
+}
+
+impl<'a> Tag<'a> {
+    /// A browser keeps the first attribute of a name, and ignores the repeats.
+    pub fn attribute(&self, name: &str) -> Option<String> {
+        let raw = self.all(name).next()?;
+        Some(unescape_attribute(raw).into_owned())
+    }
+
+    /// Where this tag leads, for mailguard: it reads the repeats too.
+    fn targets(&self) -> impl Iterator<Item = &'a str> {
+        self.all(match self.name.to_ascii_lowercase().as_str() {
+            "a" | "area" => "href",
+            "form" => "action",
+            _ => "",
+        })
+    }
+
+    fn all(&self, wanted: &str) -> impl Iterator<Item = &'a str> {
+        self.attributes
+            .iter()
+            .filter(move |(name, _)| name.eq_ignore_ascii_case(wanted))
+            .map(|(_, value)| *value)
+    }
 }
 
 /// Reads a tag up to its `>`, from its name. `None` when it never ends.
@@ -274,12 +352,7 @@ struct Tag<'a> {
 /// grammar, so one reading is enough.
 fn read_tag(markup: &str) -> Option<(Tag<'_>, &str)> {
     let (name, mut rest) = split_before(markup, ends_name);
-    let link_attribute = match name.to_ascii_lowercase().as_str() {
-        "a" | "area" => "href",
-        "form" => "action",
-        _ => "",
-    };
-    let mut targets = Vec::new();
+    let mut attributes = Vec::new();
     loop {
         let start = rest.trim_start_matches(|c| is_blank(c) || c == '/');
         if let Some(after) = start.strip_prefix('>') {
@@ -287,21 +360,21 @@ fn read_tag(markup: &str) -> Option<(Tag<'_>, &str)> {
             let tag = Tag {
                 name,
                 closes_itself: separators.ends_with('/'),
-                targets,
+                attributes,
             };
             return Some((tag, after));
         }
         let (attribute, after) = read_attribute_name(start)?;
-        if let Some((value, after)) = read_value(after) {
-            if attribute.eq_ignore_ascii_case(link_attribute) {
-                targets.push(value);
-            }
-            rest = after;
-        } else if after.starts_with('=') && !attribute.ends_with(['\'', '"']) {
-            return None; // `x='...` without its second quote: for Python this tag never ends.
-        } else {
-            rest = after;
+        let (value, after) = match read_value(after) {
+            Some(found) => found,
+            // `x='...` without its second quote: for Python this tag never ends.
+            None if after.starts_with('=') && !attribute.ends_with(['\'', '"']) => return None,
+            None => ("", after),
+        };
+        if is_one_of(&KEPT_ATTRIBUTES, attribute).is_some() {
+            attributes.push((attribute, value));
         }
+        rest = after;
     }
 }
 
