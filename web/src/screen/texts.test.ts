@@ -8,8 +8,14 @@ import { EMAILS, LANGUAGES } from './options.ts';
 const findings: { [Kind in Finding['kind']]: Extract<Finding, { kind: Kind }> } = {
   'brand-mismatch': { kind: 'brand-mismatch', brand: 'PayPal', address: 'a@b.example' },
   'link-to-ip': { kind: 'link-to-ip', shown: 'paypal.com', host: '198.51.100.23' },
+  'link-with-decoy': { kind: 'link-with-decoy', decoy: 'paypal.com', host: 'evil.example' },
+  'disguised-file': { kind: 'disguised-file', name: 'facture.pdf.exe', shown: 'pdf', real: 'exe' },
   'link-elsewhere': { kind: 'link-elsewhere', shown: 'a.example', host: 'b.example' },
+  'unverified-sender': { kind: 'unverified-sender' },
+  'asks-secrets': { kind: 'asks-secrets', what: 'password' },
   deadline: { kind: 'deadline', hours: 24 },
+  'reply-elsewhere': { kind: 'reply-elsewhere', address: 'a@b.example' },
+  'known-wording': { kind: 'known-wording' },
   'remote-image': { kind: 'remote-image', host: 'pixel.example' },
 };
 
