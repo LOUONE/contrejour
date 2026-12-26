@@ -36,6 +36,20 @@ const fn brand(
 /// How many words of a display name can make one key: `l assurance maladie` has three.
 const MAX_WORDS: usize = 5;
 
+/// For the post office and for its parcels.
+const LA_POSTE: &[&str] = &[
+    "laposte.fr",
+    "laposte.com",
+    "laposte.net",
+    "laposte.info",
+    "colissimo.fr",
+    "chronopost.fr",
+    // The Swiss Post has the same name in French.
+    "post.ch",
+    "poste.ch",
+    "swisspost.ch",
+];
+
 pub(crate) const BRANDS: &[Brand] = &[
     // Accounts, shops and streaming.
     brand(
@@ -47,6 +61,8 @@ pub(crate) const BRANDS: &[Brand] = &[
             "paypal.ch",
             "paypal.de",
             "paypal.co.uk",
+            "paypal.it",
+            "paypal.es",
         ],
     ),
     brand(
@@ -60,6 +76,7 @@ pub(crate) const BRANDS: &[Brand] = &[
             "sharepointonline.com",
             "office.com",
             "office365.com",
+            "microsoft365.com",
             "xbox.com",
         ],
     ),
@@ -104,15 +121,25 @@ pub(crate) const BRANDS: &[Brand] = &[
             "amazon.ca",
             "amazon.com.be",
             "amazon.jobs",
+            "amazon.pl",
+            "amazon.se",
+            "amazon.ie",
+            "primevideo.com",
         ],
     ),
     brand("Netflix", &["netflix"], &["netflix.com"]),
-    brand("Spotify", &["spotify"], &["spotify.com"]),
+    brand("Spotify", &["spotify"], &["spotify.com", "spotifymail.com"]),
     brand("Disney+", &["disneyplus"], &["disneyplus.com"]),
     brand(
         "Facebook",
         &["facebook"],
-        &["facebook.com", "facebookmail.com", "fb.com", "meta.com"],
+        &[
+            "facebook.com",
+            "facebookmail.com",
+            "fb.com",
+            "meta.com",
+            "metamail.com",
+        ],
     ),
     brand(
         "Instagram",
@@ -122,6 +149,7 @@ pub(crate) const BRANDS: &[Brand] = &[
             "facebookmail.com",
             "facebook.com",
             "meta.com",
+            "metamail.com",
         ],
     ),
     brand(
@@ -132,10 +160,15 @@ pub(crate) const BRANDS: &[Brand] = &[
             "facebookmail.com",
             "facebook.com",
             "meta.com",
+            "metamail.com",
         ],
     ),
     brand("LinkedIn", &["linkedin"], &["linkedin.com"]),
-    brand("Dropbox", &["dropbox"], &["dropbox.com", "dropboxmail.com"]),
+    brand(
+        "Dropbox",
+        &["dropbox"],
+        &["dropbox.com", "dropboxmail.com", "dropboxsign.com"],
+    ),
     brand("Docusign", &["docusign"], &["docusign.com", "docusign.net"]),
     brand(
         "Adobe",
@@ -159,7 +192,7 @@ pub(crate) const BRANDS: &[Brand] = &[
     brand(
         "OVHcloud",
         &["ovh", "ovhcloud"],
-        &["ovh.com", "ovhcloud.com"],
+        &["ovh.com", "ovhcloud.com", "ovh.net"],
     ),
     brand(
         "Infomaniak",
@@ -189,8 +222,8 @@ pub(crate) const BRANDS: &[Brand] = &[
         &["labanquepostale.fr", "labanquepostale.com"],
     ),
     brand("PostFinance", &["postfinance"], &["postfinance.ch"]),
-    brand("UBS", &["ubs"], &["ubs.com"]),
-    brand("TWINT", &["twint"], &["twint.ch"]),
+    brand("UBS", &["ubs"], &["ubs.com", "ubs.ch"]),
+    brand("TWINT", &["twint"], &["twint.ch", "twint.com"]),
     brand(
         "Barclays",
         &["barclays"],
@@ -214,20 +247,8 @@ pub(crate) const BRANDS: &[Brand] = &[
     ),
     brand("Wells Fargo", &["wellsfargo"], &["wellsfargo.com"]),
     // Parcels and post offices.
-    brand(
-        "La Poste",
-        &["laposte"],
-        // The Swiss Post has the same name in French.
-        &[
-            "laposte.fr",
-            "laposte.net",
-            "laposte.info",
-            "chronopost.fr",
-            "post.ch",
-            "poste.ch",
-            "swisspost.ch",
-        ],
-    ),
+    brand("La Poste", &["laposte"], LA_POSTE),
+    brand("Colissimo", &["colissimo"], LA_POSTE),
     brand(
         "Swiss Post",
         &["swisspost", "lapostesuisse", "schweizerischepost"],
@@ -280,7 +301,7 @@ pub(crate) const BRANDS: &[Brand] = &[
             "upsfrance",
             "upssuisse",
         ],
-        &["ups.com"],
+        &["ups.com", "upsemail.com"],
     ),
     brand(
         "DPD",
@@ -316,7 +337,13 @@ pub(crate) const BRANDS: &[Brand] = &[
     brand(
         "SFR",
         &["sfr", "redbysfr"],
-        &["sfr.fr", "sfr.com", "sfr.net", "red-by-sfr.fr"],
+        &[
+            "sfr.fr",
+            "sfr.com",
+            "sfr.net",
+            "red-by-sfr.fr",
+            "sfrbusiness.fr",
+        ],
     ),
     brand(
         "Bouygues Telecom",
@@ -376,6 +403,9 @@ pub(crate) const BRANDS: &[Brand] = &[
 
 /// The brand that `name` announces, when `address` belongs to none of the brands it announces.
 pub(crate) fn borrowed_brand(name: &str, address: &str) -> Option<&'static str> {
+    if is_bounce_of_exchange(name, address) {
+        return None;
+    }
     let named = brands_named(name);
     let host = casefold(address.rsplit('@').next().unwrap_or(""));
     let is_own = |brand: &&Brand| brand.domains.iter().any(|domain| is_below(&host, domain));
@@ -383,6 +413,14 @@ pub(crate) fn borrowed_brand(name: &str, address: &str) -> Option<&'static str> 
         return None;
     }
     named.first().map(|brand| brand.name)
+}
+
+/// Exchange, the mail server of many companies, signs "Microsoft Outlook" when it returns an email. The
+/// address is then in the domain of the company.
+fn is_bounce_of_exchange(name: &str, address: &str) -> bool {
+    let user = address.split('@').next().unwrap_or("").to_ascii_lowercase();
+    name.trim().eq_ignore_ascii_case("Microsoft Outlook")
+        && (user == "postmaster" || user.starts_with("microsoftexchange"))
 }
 
 /// `mail.paypal.com` and `paypal.com` are below `paypal.com`. `mypaypal.com` is not.
@@ -454,6 +492,19 @@ mod tests {
                 "x@evil.example",
                 Some("Société Générale"),
             ),
+            ("Colissimo", "x@evil.example", Some("Colissimo")),
+            // Only the bounces of Exchange may use this name.
+            ("Microsoft Outlook", "help@firm.example", Some("Microsoft")),
+            (
+                "Microsoft Outlook",
+                "postmaster2@firm.example",
+                Some("Microsoft"),
+            ),
+            (
+                "Microsoft Support",
+                "postmaster@firm.example",
+                Some("Microsoft"),
+            ),
             ("La Poste Suisse", "x@evil.example", Some("Swiss Post")),
             ("Apple Support", "x@evil.example", Some("Apple")),
             ("PayPal", "x@localhost", Some("PayPal")),
@@ -469,6 +520,15 @@ mod tests {
             ("PayPal", "service@mail.paypal.com"),
             ("La Poste", "x@notifications.post.ch"),
             ("Amazon", "x@amazon.com.be"),
+            ("Amazon Prime", "x@primevideo.com"),
+            ("Colissimo", "x@notif.laposte.fr"),
+            ("La Poste", "x@colissimo.fr"),
+            ("Facebook", "x@metamail.com"),
+            ("Microsoft Outlook", "postmaster@firm.example"),
+            (
+                "Microsoft Outlook",
+                "MicrosoftExchange329e71ec@firm.example",
+            ),
             ("Impots.gouv.fr", "x@impots.gouv.fr"),
             // The sender belongs to one of the two brands.
             ("PayPal via Google", "x@google.com"),
