@@ -1,0 +1,22 @@
+Return-Path: <camille.rey@atelier.example>
+Received: from mail.atelier.example (mail.atelier.example [198.51.100.61])
+	by mx.atelier.example with ESMTPS id 7Qd2m90B; Thu, 14 Jan 2027 10:15:33 +0100
+Authentication-Results: mx.atelier.example; spf=pass smtp.mailfrom=atelier.example; dkim=pass header.d=atelier.example; dmarc=pass
+Date: Thu, 14 Jan 2027 10:15:31 +0100
+From: Camille Rey <camille.rey@atelier.example>
+To: Dominique Favre <dominique.favre@atelier.example>
+Subject: Compte rendu de mardi
+Message-ID: <c41b7d02-5a1e@atelier.example>
+User-Agent: Mozilla Thunderbird
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 8bit
+
+Salut,
+
+J'ai mis au propre les notes de mardi et ajouté les deux points de Samir à la fin.
+
+Dis-moi si j'ai oublié quelque chose. Sinon, je l'envoie à tout le monde vendredi.
+
+Belle journée,
+Camille

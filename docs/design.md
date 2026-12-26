@@ -1,8 +1,8 @@
 # Behaviour of the main screen
 
 [`DESIGN.md`](../DESIGN.md) decides how the screen looks. `BRIEF.md` section 6 gives the intent. This
-page keeps the decisions about behaviour. The interface shows a `Report` (`web/src/report.ts`). In
-phase 1 the reports are made up (`web/src/examples.ts`).
+page keeps the decisions about behaviour. The interface shows a `Report` (`web/src/report.ts`), which the
+core writes. The reports of the examples are in git, so the page opens before the core has loaded.
 
 ## The truth between the lines
 
@@ -42,7 +42,33 @@ sheet. The reasons are in [ADR 0004](adr/0004-draw-the-scene-without-a-library.m
 - The watermark repeats the domain of the sender. It comes from the email, so hidden characters are
   shown and its length is capped.
 
-## Not in phase 1
+## Opening a file
 
-The envelope that opens when a file is dropped, the empty and error states, the technical details
-and the counter of requests. They need the core: phase 4.
+- The worker starts after the first paint. A file that arrives earlier waits for it.
+- While a file is read, the email before stays. It takes milliseconds, so only after 300 ms one line says
+  that the email is being read.
+- Then the focus goes to the title of the verdict, and the page scrolls to it if it is hidden.
+- Several files at once: the first is shown, and all go to the list. Files one after the other: the last
+  one wins.
+- The list of the session holds 20 emails, in memory only. A file that is not in the list is counted in
+  the line under the button.
+- The line under the button says one thing at a time: reading, then a browser that cannot, then files
+  left out, then no network, then the promise about privacy.
+
+## When there is no email to show
+
+A failure takes the place of the verdict: a title, the name of the file, one sentence, one thing to do. It
+has no sign, because it says nothing about an email. The paper is empty and the envelope is closed.
+
+The core reads any bytes, so the worker decides first what is an email (`web/src/worker/refusal.ts`): the
+file must start with lines like `Name: value`, and one name must be a header that mail programs write. A
+file that ends in `.msg` and starts like an Outlook file gets its own message.
+
+## Weak clues only
+
+At the level `nothing` with a list that is not empty, "Nothing suspicious found" would be wrong. The title
+is "Not enough clues", with the same ring.
+
+## Not done yet
+
+The technical details and the counter of requests.

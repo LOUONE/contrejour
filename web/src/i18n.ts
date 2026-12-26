@@ -1,4 +1,5 @@
 import type { Finding, Level, Secret, Strength } from './report.ts';
+import type { FailureReason } from './worker/messages.ts';
 
 export type Language = 'fr' | 'en';
 
@@ -8,8 +9,12 @@ const NBSP = '\u00a0';
 const showsAName = ({ shown, host }: { shown: string; host: string }) =>
   shown !== '' && !shown.includes(host);
 
+/** In the place of the verdict, when there is no email to show. */
+type FailureTexts = { title: string; why: string; act: string };
+
 /** The French texts. The English ones must have the same shape. */
 const fr = {
+  code: 'fr' as Language,
   lead: 'Regarde à travers un email avant de lui faire confiance.',
   language: 'Langue',
   examples: "Emails d'exemple",
@@ -30,17 +35,84 @@ const fr = {
   openFile: 'Ouvrir un email (.eml)',
   dropHere: 'Dépose-le ici',
   privacy: `ou dépose-le n'importe où sur la page. Il reste sur ton appareil${NBSP}: une fois la page ouverte, coupe le wifi, ça marche pareil.`,
-  notYet: "Cette maquette ne lit pas encore tes fichiers. L'analyse arrive avec le noyau Rust.",
+  /** In the place of the button when the browser cannot run the core. */
+  cannotOpen: 'Lecture impossible ici',
+  cannotRead: "Ton navigateur ne peut pas lancer l'analyse. Les exemples marchent toujours.",
+  reading: "Lecture de l'email en cours.",
+  offline: 'Tu es hors ligne. Tout marche quand même.',
+  skipped: (count: number) =>
+    count > 1
+      ? `${count} fichiers n'ont pas été ajoutés à la liste.`
+      : "Un fichier n'a pas été ajouté à la liste.",
+  session: 'Tes emails de cette session',
+  sessionNote: "Cette liste disparaît quand tu fermes la page. Rien n'est enregistré.",
+  /** For screen readers, in the place of the sign. */
+  level: {
+    alert: 'alerte',
+    doubt: 'doute',
+    nothing: 'rien trouvé',
+  } satisfies Record<Level, string>,
   sentFrom: 'écrit depuis',
   leadsTo: 'mène à',
   wouldNotify: 'préviendrait',
+  replyGoesTo: 'ta réponse partirait ici',
+  /** `value` is an extension. */
+  really: (extension: string) => ({ label: 'en fait un programme', value: `.${extension}` }),
+  noName: 'Expéditeur sans nom',
+  noSender: 'Expéditeur inconnu',
+  noSubject: 'Sans objet',
+  noFileName: 'Fichier sans nom',
+  empty: 'Cet email est vide.',
+  onlyImages: 'Cet email ne contient que des images.',
+  onlyFiles: 'Cet email ne contient que des fichiers joints.',
+  cut: "Cet email est trop long. La suite n'est pas affichée.",
   title: {
     alert: 'Ne clique pas.',
     doubt: "Vérifie avant d'agir.",
     nothing: 'Rien de suspect trouvé.',
   } satisfies Record<Level, string>,
   nothingWhy: 'Ça ne prouve pas que cet email est sûr.',
+  /** When the level is `nothing` and the list is not empty. */
+  fewClues: {
+    title: "Pas assez d'indices.",
+    why: (count: number): string =>
+      count > 1
+        ? 'Quelques détails à regarder, sans plus. Ça ne prouve pas que cet email est sûr.'
+        : 'Un détail à regarder, sans plus. Ça ne prouve pas que cet email est sûr.',
+  },
   nothingAct: "Si la demande te surprend, appelle la personne avant d'agir.",
+  failure: {
+    'not-an-email': {
+      title: "Ce n'est pas un email.",
+      why: "Ce fichier n'a ni expéditeur, ni objet, ni date.",
+      act: "Enregistre l'email au format .eml, puis ouvre-le ici.",
+    },
+    'outlook-format': {
+      title: "C'est un fichier Outlook.",
+      why: 'Le format .msg est propre à Outlook. Ici, il faut un fichier .eml.',
+      act: "Dans Outlook, enregistre l'email au format .eml, puis ouvre-le ici.",
+    },
+    'too-large': {
+      title: 'Ce fichier est trop gros.',
+      why: `La limite est de 25${NBSP}Mo.`,
+      act: "Enregistre l'email sans ses pièces jointes, puis ouvre-le ici.",
+    },
+    timeout: {
+      title: "L'analyse est trop longue.",
+      why: `Elle a été arrêtée après 5${NBSP}secondes, sans résultat.`,
+      act: "Essaie encore une fois. D'ici là, ne clique sur rien dans cet email.",
+    },
+    unreadable: {
+      title: 'Ce fichier ne se lit pas.',
+      why: 'Il est peut-être abîmé, ou il a changé de place.',
+      act: "Enregistre l'email à nouveau, puis ouvre-le ici.",
+    },
+    'wasm-unavailable': {
+      title: 'Ce navigateur ne peut pas lire cet email.',
+      why: "Il bloque WebAssembly, et l'analyse en a besoin.",
+      act: 'Ouvre cette page dans un autre navigateur. Ici, les exemples marchent toujours.',
+    },
+  } satisfies Record<FailureReason, FailureTexts>,
   secret: {
     password: 'ton mot de passe',
     card: 'les données de ta carte',
@@ -152,6 +224,7 @@ const fr = {
 export type Strings = typeof fr;
 
 const en: Strings = {
+  code: 'en',
   lead: 'Look through an email before you trust it.',
   language: 'Language',
   examples: 'Example emails',
@@ -172,17 +245,76 @@ const en: Strings = {
   dropHere: 'Drop it here',
   privacy:
     'or drop it anywhere on the page. It stays on your device: once the page is open, turn the wifi off, it still works.',
-  notYet: 'This mockup does not read your files yet. The analysis comes with the Rust core.',
+  cannotOpen: 'Cannot read emails here',
+  cannotRead: 'Your browser cannot run the analysis. The examples still work.',
+  reading: 'Reading the email.',
+  offline: 'You are offline. Everything still works.',
+  skipped: (count) =>
+    count > 1
+      ? `${count} files were not added to the list.`
+      : 'One file was not added to the list.',
+  session: 'Your emails in this session',
+  sessionNote: 'This list goes away when you close the page. Nothing is saved.',
+  level: { alert: 'alert', doubt: 'doubt', nothing: 'nothing found' },
   sentFrom: 'sent from',
   leadsTo: 'leads to',
   wouldNotify: 'would notify',
+  replyGoesTo: 'your reply would go here',
+  really: (extension) => ({ label: 'really a program', value: `(.${extension})` }),
+  noName: 'Sender without a name',
+  noSender: 'Unknown sender',
+  noSubject: 'No subject',
+  noFileName: 'File without a name',
+  empty: 'This email is empty.',
+  onlyImages: 'This email only contains images.',
+  onlyFiles: 'This email only contains attached files.',
+  cut: 'This email is too long. The rest is not shown.',
   title: {
     alert: "Don't click.",
     doubt: 'Check before you act.',
     nothing: 'Nothing suspicious found.',
   },
   nothingWhy: 'This does not prove the email is safe.',
+  fewClues: {
+    title: 'Not enough clues.',
+    why: (count) =>
+      count > 1
+        ? 'A few small things to look at, nothing more. This does not prove the email is safe.'
+        : 'Something small to look at, nothing more. This does not prove the email is safe.',
+  },
   nothingAct: 'If the request surprises you, call the person before you act.',
+  failure: {
+    'not-an-email': {
+      title: 'This is not an email.',
+      why: 'This file has no sender, no subject and no date.',
+      act: 'Save the email as an .eml file, then open it here.',
+    },
+    'outlook-format': {
+      title: 'This is an Outlook file.',
+      why: 'The .msg format belongs to Outlook. This page needs an .eml file.',
+      act: 'In Outlook, save the email as an .eml file, then open it here.',
+    },
+    'too-large': {
+      title: 'This file is too large.',
+      why: `The limit is 25${NBSP}MB.`,
+      act: 'Save the email without its attached files, then open it here.',
+    },
+    timeout: {
+      title: 'The analysis took too long.',
+      why: `It was stopped after 5${NBSP}seconds, without a result.`,
+      act: 'Try once more. Until then, do not click anything in this email.',
+    },
+    unreadable: {
+      title: 'This file cannot be read.',
+      why: 'It may be damaged, or it was moved.',
+      act: 'Save the email again, then open it here.',
+    },
+    'wasm-unavailable': {
+      title: 'This browser cannot read this email.',
+      why: 'It blocks WebAssembly, and the analysis needs it.',
+      act: 'Open this page in another browser. The examples still work here.',
+    },
+  },
   secret: {
     password: 'your password',
     card: 'your card details',

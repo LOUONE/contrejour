@@ -19,3 +19,13 @@ const marker = (character: string) =>
 export function visible(text: string): string {
   return text.replace(EITHER, (character, harmless?: string) => harmless ?? marker(character));
 }
+
+const START = 20;
+const END = 12;
+
+/** The name of a file, cut in the middle: its end holds the extension. */
+export function shortName(name: string): string {
+  const characters = [...visible(name)];
+  if (characters.length <= START + END + 1) return characters.join('');
+  return `${characters.slice(0, START).join('')}\u2026${characters.slice(-END).join('')}`;
+}

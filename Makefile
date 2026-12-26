@@ -10,7 +10,7 @@ WASM_IN := target/wasm32-unknown-unknown/release/contrejour_wasm.wasm
 WASM_DIR := web/src/generated
 WASM_OUT := $(WASM_DIR)/contrejour_wasm_bg.wasm
 
-.PHONY: parity-raw measure-core coverage help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web build-prototype setup-e2e e2e e2e-screen e2e-network shots serve serve-lan size text check
+.PHONY: parity-raw measure-core coverage help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web examples setup-e2e e2e e2e-screen e2e-network shots serve serve-lan size text check
 
 help:
 	@echo "contrejour, available targets:"
@@ -23,12 +23,13 @@ help:
 	@echo "  measure-core  Count the levels and the evidence on the same emails, and write docs/reports/core.md"
 	@echo "  coverage  Count the lines of the core that its tests run (needs rustup component add llvm-tools)"
 	@echo "  setup-e2e  Download the three test browsers into web/node_modules"
-	@echo "  e2e      Build, test the main screen, then try to send data out of the prototype, in three browsers"
+	@echo "  examples  Run the core on the example emails, and write their reports"
+	@echo "  e2e      Build, test the main screen, then try to send data out of it, in three browsers"
 	@echo "  e2e-screen, e2e-network  Only one half of e2e"
 	@echo "  shots    Build, then write captures of the main screen to web/shots"
 	@echo "  serve    Build, then serve the site on this machine only"
 	@echo "  serve-lan  The same, open to the local network, to test on a phone"
-	@echo "  size     Print the raw, gzip and brotli size of the WASM and of the two web builds"
+	@echo "  size     Print the raw, gzip and brotli size of the WASM and of the web build"
 	@echo "  text     Fail on long dashes in tracked files"
 	@echo "  check    Everything CI runs"
 
@@ -65,7 +66,7 @@ measure-core:
 coverage:
 	python3 scripts/coverage_core.py
 
-size: build-web build-prototype
+size: build-web
 	@echo "WASM alone"
 	@printf "raw     %8d bytes\n" $$(wc -c < $(WASM_OUT))
 	@printf "gzip    %8d bytes\n" $$(gzip -9 -n -c $(WASM_OUT) | wc -c)
@@ -91,12 +92,12 @@ lint-web: wasm
 build-web: wasm
 	cd web && npm run build
 
-# The page of phase 0. The network test drives it. It is not deployed.
-build-prototype: wasm
-	cd web && npm run build:prototype
+# To run again when the core or the model changes. A test compares.
+examples: wasm
+	cd web && npm run examples
 
 # Some tests read the built files.
-test-web: build-web build-prototype
+test-web: build-web
 	cd web && npm test
 
 # Browsers stay in web/node_modules: the shared cache of Playwright belongs to other projects too.
@@ -107,15 +108,15 @@ setup-e2e:
 	cd web && npm run setup:e2e
 
 # Not part of check: it takes more than a minute. It writes docs/reports/zero-network.md.
-e2e: build-web build-prototype
+e2e: build-web
 	cd web && npm run e2e
 
 # CI runs the two halves on two machines. The browsers draw this screen without a graphics card there,
 # so it also asks for fewer of them at the same time.
 e2e-screen: build-web
-	cd web && npm run e2e -- screen scene $(if $(WORKERS),--workers=$(WORKERS))
+	cd web && npm run e2e -- screen scene open $(if $(WORKERS),--workers=$(WORKERS))
 
-e2e-network: build-prototype
+e2e-network: build-web
 	cd web && npm run e2e -- zero-network
 
 shots: build-web

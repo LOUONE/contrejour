@@ -14,11 +14,16 @@ import {
   webkit,
 } from '@playwright/test';
 import { startServer } from '../server/serve.ts';
+import { type Language, translations } from '../src/i18n.ts';
+import { emails, example, notEmails, plain, weakClues } from './files.ts';
+import { dropFiles, openFile, pretendWorker } from './screen.ts';
 
 const SHOTS = resolve(import.meta.dirname, '../shots');
 const PARALLEL_PAGES = 3;
 /** The sunrise, then the water. */
 const SETTLED_MS = 6_000;
+/** Without motion there is only the paper to draw again. */
+const STILL_MS = 1_500;
 /** Early in the sunrise. */
 const NIGHT_MS = 60;
 
@@ -29,7 +34,7 @@ type Screen = { size: Size; lang: string; email: string; moment: Moment; name: s
 const DEVICES: Record<Size, BrowserContextOptions> = {
   1440: { viewport: { width: 1440, height: 900 } },
   900: { viewport: { width: 900, height: 900 } },
-  390: { viewport: { width: 390, height: 760 }, deviceScaleFactor: 2, hasTouch: true },
+  390: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true },
 };
 
 function listScreens(): Screen[] {
@@ -47,6 +52,26 @@ function listScreens(): Screen[] {
   return screens;
 }
 
+type StateScreen = { size: Size; lang: Language; state: string; lit: boolean; name: string };
+
+function listStates(): StateScreen[] {
+  const sizes = ['1440', '390'] as const;
+  return sizes.flatMap((size) =>
+    Object.keys(STATES).flatMap((state) =>
+      (Object.keys(translations) as Language[]).flatMap((lang) =>
+        // The light changes what these two show.
+        (state === 'replyAndFiles' || state === 'nobody' ? [false, true] : [false]).map((lit) => ({
+          size,
+          lang,
+          state,
+          lit,
+          name: [size, lang, state, ...(lit ? ['lit'] : [])].join('-'),
+        })),
+      ),
+    ),
+  );
+}
+
 /** Takes the sun to the lower part of the sheet, which must be on the screen. */
 async function lowerTheSun(page: Page, touch: boolean): Promise<void> {
   const box = await page.getByTestId('sheet').boundingBox();
@@ -56,6 +81,88 @@ async function lowerTheSun(page: Page, touch: boolean): Promise<void> {
   if (touch) await page.touchscreen.tap(x, y);
   else await page.mouse.move(x, y, { steps: 3 });
   await page.waitForTimeout(3_500);
+}
+
+/** The states that come from a file, by name. Each one opens its file, or prepares its page before. */
+type State = { before?: (page: Page) => Promise<void>; open?: (page: Page) => Promise<void> };
+const failing = (reason: 'too-large' | 'timeout' | 'unreadable' | 'wasm-unavailable'): State => ({
+  before: (page) => pretendWorker(page, { type: 'failed', reason }),
+  open: (page) => openFile(page, plain('Hello')),
+});
+const STATES: Record<string, State> = {
+  file: { open: (page) => openFile(page, example('paypal.fr')) },
+  list: {
+    async open(page) {
+      const many = Array.from({ length: 17 }, (_, i) => plain(`Compte rendu ${i + 1}`));
+      await dropFiles(page, [
+        ...many,
+        emails.longSubject,
+        example('newsletter.fr'),
+        example('paypal.fr'),
+      ]);
+    },
+  },
+  ...Object.fromEntries(
+    Object.entries(emails).map(([name, file]) => [
+      name,
+      { open: (page: Page) => openFile(page, file) },
+    ]),
+  ),
+  weakClues: {
+    before: (page) =>
+      pretendWorker(page, { type: 'done', report: weakClues(1), ms: 1, requests: 0 }),
+    open: (page) => openFile(page, plain('Hello')),
+  },
+  notAnEmail: {
+    open: (page) =>
+      openFile(page, { name: `${'facture-de-janvier-'.repeat(5)}.pdf`, content: '%PDF' }),
+  },
+  outlook: {
+    async open(page) {
+      const file = notEmails.find(({ reason }) => reason === 'outlook-format');
+      if (file) await openFile(page, file);
+    },
+  },
+  tooLarge: failing('too-large'),
+  timeout: failing('timeout'),
+  unreadable: failing('unreadable'),
+  noCore: failing('wasm-unavailable'),
+  reading: {
+    before: (page) => pretendWorker(page, null),
+    open: (page) => openFile(page, plain('Hello')),
+  },
+  offline: {
+    async open(page) {
+      // Before that, the page still needs the network for its worker.
+      await page.locator('html[data-engine="ready"]').waitFor();
+      await page.context().setOffline(true);
+    },
+  },
+};
+
+/** One capture of the top of the page for each state, and one of its end. */
+async function captureState(browser: Browser, port: number, screen: StateScreen): Promise<string> {
+  const { size, lang, state, lit, name } = screen;
+  const context = await browser.newContext({ ...DEVICES[size], reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await STATES[state]?.before?.(page);
+  await page.goto(`http://127.0.0.1:${port}/?${new URLSearchParams({ lang })}`);
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await STATES[state]?.open?.(page);
+  await page.waitForTimeout(STILL_MS);
+  if (lit) await page.keyboard.press('l');
+  if (lit) await page.waitForTimeout(500);
+  const title = await page.getByTestId('verdict').getByRole('heading').textContent();
+  await page.screenshot({ path: join(SHOTS, `${name}.png`) });
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  const window = page.viewportSize()?.height ?? 0;
+  for (let part = 2, top = window; top < height; part++, top += window) {
+    await page.evaluate((to) => scrollTo(0, to), top);
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: join(SHOTS, `${name}-${part}.png`) });
+  }
+  await context.close();
+  return `${name.padEnd(30)} height: ${height}, title: ${title}`;
 }
 
 /** Returns one line about the layout. */
@@ -109,10 +216,12 @@ async function capture(browser: Browser, port: number, screen: Screen): Promise<
 }
 
 const filters = process.argv.slice(2);
-const screens = listScreens().filter(
-  ({ name }) => filters.length === 0 || filters.some((filter) => name.includes(filter)),
-);
-if (screens.length === 0) throw new Error(`No capture has a name with ${filters.join(' or ')}`);
+const isWanted = ({ name }: { name: string }) =>
+  filters.length === 0 || filters.some((filter) => name.includes(filter));
+const screens = listScreens().filter(isWanted);
+const stateScreens = listStates().filter(isWanted);
+if (screens.length + stateScreens.length === 0)
+  throw new Error(`No capture has a name with ${filters.join(' or ')}`);
 
 if (filters.length === 0) rmSync(SHOTS, { recursive: true, force: true });
 mkdirSync(SHOTS, { recursive: true });
@@ -123,9 +232,12 @@ const site = await startServer({ port: 0 });
 const browserType = { chromium, firefox, webkit }[process.env.BROWSER ?? 'webkit'] ?? webkit;
 const browser = await browserType.launch();
 try {
-  const queue = screens.values();
+  const queue = [
+    ...screens.map((screen) => () => capture(browser, site.port, screen)),
+    ...stateScreens.map((screen) => () => captureState(browser, site.port, screen)),
+  ].values();
   const work = async () => {
-    for (const screen of queue) print(await capture(browser, site.port, screen));
+    for (const take of queue) print(await take());
   };
   await Promise.all(Array.from({ length: PARALLEL_PAGES }, work));
 } finally {

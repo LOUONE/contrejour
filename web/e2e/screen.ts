@@ -2,6 +2,9 @@
 
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 import { type RunningServer, startServer } from '../server/serve.ts';
+import { examples } from '../src/examples.ts';
+import type { Language } from '../src/i18n.ts';
+import type { WorkerResponse } from '../src/worker/messages.ts';
 
 export { expect };
 
@@ -62,9 +65,15 @@ export const test = base.extend<Fixtures>({
 });
 
 export const light = (page: Page) => page.getByTestId('light');
+/** The main evidence of an example: its sun rests there. */
+export const mainOf = (email: 'paypal' | 'newsletter', lang: Language = 'fr') =>
+  examples[lang][email].main ?? '';
+/** The rank of a kind of evidence in the list. */
+export const rankOf = (kind: string) =>
+  examples.fr.paypal.evidence.findIndex(({ finding }) => finding.kind === kind);
 export const evidence = (page: Page) => page.getByTestId('evidence').getByRole('button');
 /** What the sun aims at, on the front sheet. */
-export const spot = (page: Page, id: string) => page.locator(`.front [data-spot="${id}"]`);
+export const spot = (page: Page, id: string) => page.locator(`.front [data-spot="${id}"]`).first();
 
 export async function centre(locator: Locator) {
   const box = await locator.boundingBox();
@@ -89,3 +98,53 @@ export const expectLightOn = (page: Page, target: Locator) =>
 
 /** Moves the sun without a wait. The colours are the same. */
 export const withoutMotion = (page: Page) => page.emulateMedia({ reducedMotion: 'reduce' });
+
+export type TestFile = { name: string; content: string | Uint8Array };
+
+/** Chooses files with the button. */
+export async function openFile(page: Page, { name, content }: TestFile): Promise<void> {
+  await expect(page.locator('html')).toHaveAttribute('data-engine', /./, ARRIVES);
+  await page.locator('input[type="file"]').setInputFiles({
+    name,
+    mimeType: 'application/octet-stream',
+    buffer: Buffer.from(content),
+  });
+}
+
+/** Drops files on the page, all at once. */
+export async function dropFiles(page: Page, files: TestFile[]): Promise<void> {
+  await expect(page.locator('html')).toHaveAttribute('data-engine', /./, ARRIVES);
+  const list = files.map(({ name, content }) => ({
+    name,
+    base64: Buffer.from(content).toString('base64'),
+  }));
+  const dataTransfer = await page.evaluateHandle((given) => {
+    const data = new DataTransfer();
+    for (const { name, base64 } of given) {
+      data.items.add(new File([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))], name));
+    }
+    return data;
+  }, list);
+  await page.dispatchEvent('body', 'dragover', { dataTransfer });
+  await page.dispatchEvent('body', 'drop', { dataTransfer });
+}
+
+/** The texts that go over the right edge. overflow-x: clip hides them, so scrollWidth is not enough. */
+export const textsOutside = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('h1, h2, p, code, button:not(.handle)')]
+      .filter((element) => !element.closest('.lit, .for-screen-readers'))
+      .filter((element) => element.getBoundingClientRect().right > innerWidth)
+      .map((element) => element.textContent),
+  );
+
+/** A worker that answers what we want, for the states that no file can cause. */
+export async function pretendWorker(page: Page, answer: WorkerResponse | null): Promise<void> {
+  const reply = answer ? `postMessage(${JSON.stringify(answer)})` : '';
+  await page.route('**/assets/worker-*.js', (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: `onmessage = () => { ${reply} };\npostMessage({ type: 'ready', initMs: 1 });`,
+    }),
+  );
+}

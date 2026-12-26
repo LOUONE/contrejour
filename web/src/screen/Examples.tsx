@@ -3,7 +3,8 @@ import type { Strings } from '../i18n.ts';
 import { EMAILS } from './options.ts';
 
 type Props = {
-  email: ExampleName;
+  /** Null when a file is on the sheet. */
+  email: ExampleName | null;
   strings: Strings;
   onEmail: (email: ExampleName) => void;
 };

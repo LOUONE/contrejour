@@ -1,0 +1,66 @@
+/* A list on the paper of the envelope, so its signs take the inks of the paper. */
+
+.session {
+  margin-top: 22px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.session h2 {
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.session li {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.session ul {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.session button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+}
+
+.session button:focus-visible {
+  outline-color: var(--link);
+}
+
+.session-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session [aria-pressed="true"] .session-name {
+  font-weight: 700;
+}
+
+.session p {
+  margin-top: 8px;
+}
+
+.session .sign {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--ink);
+}
+
+.session .sign[data-level="alert"] {
+  color: var(--truth-strong);
+}
+
+.session .sign[data-level="doubt"] {
+  color: var(--truth-weak);
+}
+
+.session .sign-bar {
+  fill: var(--paper-edge);
+}
