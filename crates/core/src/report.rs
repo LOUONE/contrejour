@@ -102,14 +102,32 @@ impl Finding {
     #[must_use]
     pub fn strength(&self) -> Strength {
         match self {
+            // The reader already sees where the link goes, so nothing is hidden.
+            Self::LinkToIp { shown, host } if shows_address(shown, host) => Strength::Weak,
             Self::BrandMismatch { .. }
             | Self::LinkToIp { .. }
             | Self::LinkWithDecoy { .. }
             | Self::DisguisedFile { .. } => Strength::Strong,
-            // `LinkElsewhere` and `UnverifiedSender` stay weak until they are measured.
+            // `LinkElsewhere` was measured on 3% of legitimate mail: newsletters count the clicks.
+            // `UnverifiedSender` never fired there, but that mail is older than DMARC.
             _ => Strength::Weak,
         }
     }
+}
+
+/// Whether a text shows this very address: `1.2.3.4` is not in `1.2.3.45`, nor in `1.2.3.4.example`.
+/// The same address written as one large number does not count, because nobody can read it.
+fn shows_address(text: &str, address: &str) -> bool {
+    let goes_on = |c: char| c.is_alphanumeric() || c == '-';
+    text.match_indices(address).any(|(start, found)| {
+        let before = text.get(..start).unwrap_or("");
+        let after = text.get(start + found.len()..).unwrap_or("");
+        // A full stop may end a sentence. Before a letter, it continues the name of a host.
+        let next = after.trim_start_matches('.');
+        !before.ends_with(|c| goes_on(c) || c == '.')
+            && !after.starts_with(goes_on)
+            && (next.len() == after.len() || !next.starts_with(goes_on))
+    })
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -194,4 +212,47 @@ pub struct Report {
     /// Missing when the model does not know the features of this core.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub details: Option<Details>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_link_that_shows_its_address_is_weak() {
+        let strength = |shown: &str, host: &str| {
+            Finding::LinkToIp {
+                shown: shown.to_owned(),
+                host: host.to_owned(),
+            }
+            .strength()
+        };
+        for (shown, host) in [
+            ("198.51.100.23", "198.51.100.23"),
+            ("http://198.51.100.23:8080/login", "198.51.100.23"),
+            ("Open 198.51.100.23.", "198.51.100.23"),
+            ("not 198.51.100.234 but 198.51.100.23", "198.51.100.23"),
+            ("http://[2001:db8::1]/", "[2001:db8::1]"),
+        ] {
+            assert_eq!(strength(shown, host), Strength::Weak, "{shown}");
+        }
+        for shown in [
+            "",
+            "Log in",
+            "bank.example",
+            "198.51.100.234",
+            "1198.51.100.23",
+            "9.198.51.100.23",
+            "198.51.100.23.example",
+            "198.51.100.23-bank.example",
+            "http://3325256727/",
+            "198.51.100\u{200b}.23",
+        ] {
+            assert_eq!(
+                strength(shown, "198.51.100.23"),
+                Strength::Strong,
+                "{shown}"
+            );
+        }
+    }
 }

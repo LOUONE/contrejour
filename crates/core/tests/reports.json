@@ -2150,12 +2150,12 @@
     }
   },
   "long-body-cut": {
-    "level": "doubt",
+    "level": "nothing",
     "main": "link-to-ip-1",
     "evidence": [
       {
         "id": "link-to-ip-1",
-        "strength": "strong",
+        "strength": "weak",
         "finding": {
           "kind": "link-to-ip",
           "shown": "http://198.51.100.9/login",

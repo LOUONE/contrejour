@@ -25,7 +25,8 @@ from mailguard.web.data import load_development
 
 REPORT = parity.ROOT / "docs/reports/core.md"
 
-# In the order of the list on the screen. A star marks a strong kind.
+# In the order of the list on the screen. A star marks a strong kind. `link-to-ip` is weak when the text
+# of the link shows the address: the last table of the report tells them apart.
 KINDS = (
     "brand-mismatch*",
     "link-to-ip*",
@@ -141,12 +142,12 @@ def score_and_evidence(groups: dict[str, list[Row]]) -> list[str]:
 
 
 def links_to_ip(groups: dict[str, list[Row]]) -> list[str]:
-    """Why an honest email may have one. These are the only reasons that the program counts."""
+    """An honest email may have one. An email can have links of both strengths."""
     questions: dict[str, Callable[[Row], bool]] = {
         "a link to an IP address": fires("link-to-ip"),
-        "its text already shows the numbers": lambda r: r["ip_shown"],
+        "strong: its text does not show the address": lambda r: r["ip_hidden"],
+        "weak: its text already shows it": lambda r: r["ip_shown"],
         "the address is private, like 192.168.x.x": lambda r: r["ip_private"],
-        "neither": lambda r: fires("link-to-ip")(r) and not r["ip_shown"] and not r["ip_private"],
     }
     lines = [
         (question, *(str(sum(map(test, rows))) for rows in groups.values()))

@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 use contrejour_core::analyse::report;
 use contrejour_core::email::{Attachment, Email, Header};
 use contrejour_core::model::Model;
-use contrejour_core::report::{Block, Finding, Level, Report};
+use contrejour_core::report::{Block, Finding, Level, Report, Strength};
 use serde_json::{Value, json};
 
 fn tests_folder() -> PathBuf {
@@ -196,6 +196,53 @@ fn each_passage_has_its_evidence() {
     let wording = passages(&found, "known-wording-1");
     assert!((1..=6).contains(&wording.len()), "{wording:?}");
     println!("{wording:?}");
+}
+
+/// The first piece of the list explains the verdict, so a weak link must not stand before a strong file.
+#[test]
+fn a_link_that_shows_its_address_comes_after_the_strong_facts() {
+    let shown = "<a href='http://198.51.100.23/a'>http://198.51.100.23/a</a>";
+    let hidden = "<a href='http://198.51.100.23/b'>Log in</a>";
+    let ids = |html: &str, attachments: Vec<Attachment>| {
+        let email = Email {
+            html_body: html.to_owned(),
+            attachments,
+            ..Email::default()
+        };
+        let found = report(&email, &toy_model(|_| {}), b"");
+        let ids: Vec<(String, Strength)> = found
+            .evidence
+            .into_iter()
+            .map(|it| (it.id, it.strength))
+            .collect();
+        (found.level, ids)
+    };
+    let strong = |id: &str| (id.to_owned(), Strength::Strong);
+    let weak = |id: &str| (id.to_owned(), Strength::Weak);
+    let file = every_kind().attachments;
+    assert_eq!(
+        ids(shown, vec![]),
+        (Level::Nothing, vec![weak("link-to-ip-1")])
+    );
+    assert_eq!(
+        ids(shown, file),
+        (
+            Level::Doubt,
+            vec![strong("disguised-file-1"), weak("link-to-ip-1")]
+        )
+    );
+    // One server, shown once and hidden once: one fact, and it is strong.
+    assert_eq!(
+        ids(&format!("{shown} {hidden}"), vec![]),
+        (Level::Doubt, vec![strong("link-to-ip-1")])
+    );
+    // Many visible addresses do not push a hidden one out of the list.
+    let many: Vec<String> = (1..10)
+        .map(|n| format!("<a href='//192.0.2.{n}'>192.0.2.{n}</a> "))
+        .collect();
+    let (level, found) = ids(&(many.concat() + hidden), vec![]);
+    assert_eq!((level, found.len()), (Level::Doubt, 5));
+    assert_eq!(found[0], strong("link-to-ip-1"));
 }
 
 /// Under the threshold, the words are not evidence, and a strong fact alone is a doubt.

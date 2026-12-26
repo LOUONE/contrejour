@@ -35,24 +35,24 @@ Left out, because mailguard could not score them: 0.
 | Rule | alert | doubt | nothing |
 | --- | --- | --- | --- |
 | model | 0 of 622 (0.00%) | 14 of 622 (2.25%) | 608 of 622 (97.75%) |
-| brief | 0 of 622 (0.00%) | 16 of 622 (2.57%) | 606 of 622 (97.43%) |
-| both | 0 of 622 (0.00%) | 11 of 622 (1.77%) | 611 of 622 (98.23%) |
+| brief | 0 of 622 (0.00%) | 14 of 622 (2.25%) | 608 of 622 (97.75%) |
+| both | 0 of 622 (0.00%) | 9 of 622 (1.45%) | 613 of 622 (98.55%) |
 
 ### phishing, validation
 
 | Rule | alert | doubt | nothing |
 | --- | --- | --- | --- |
 | model | 1184 of 1206 (98.18%) | 11 of 1206 (0.91%) | 11 of 1206 (0.91%) |
-| brief | 376 of 1206 (31.18%) | 820 of 1206 (67.99%) | 10 of 1206 (0.83%) |
-| both | 376 of 1206 (31.18%) | 302 of 1206 (25.04%) | 528 of 1206 (43.78%) |
+| brief | 372 of 1206 (30.85%) | 824 of 1206 (68.33%) | 10 of 1206 (0.83%) |
+| both | 372 of 1206 (30.85%) | 306 of 1206 (25.37%) | 528 of 1206 (43.78%) |
 
 ### spam, validation
 
 | Rule | alert | doubt | nothing |
 | --- | --- | --- | --- |
 | model | 11 of 285 (3.86%) | 7 of 285 (2.46%) | 267 of 285 (93.68%) |
-| brief | 3 of 285 (1.05%) | 73 of 285 (25.61%) | 209 of 285 (73.33%) |
-| both | 3 of 285 (1.05%) | 59 of 285 (20.70%) | 223 of 285 (78.25%) |
+| brief | 3 of 285 (1.05%) | 53 of 285 (18.60%) | 229 of 285 (80.35%) |
+| both | 3 of 285 (1.05%) | 39 of 285 (13.68%) | 243 of 285 (85.26%) |
 
 ### personal probe, made up
 
@@ -67,8 +67,8 @@ Left out, because mailguard could not score them: 0.
 | Rule | alert | doubt | nothing |
 | --- | --- | --- | --- |
 | model | 36 of 41 (87.80%) | 3 of 41 (7.32%) | 2 of 41 (4.88%) |
-| brief | 6 of 41 (14.63%) | 33 of 41 (80.49%) | 2 of 41 (4.88%) |
-| both | 6 of 41 (14.63%) | 2 of 41 (4.88%) | 33 of 41 (80.49%) |
+| brief | 5 of 41 (12.20%) | 34 of 41 (82.93%) | 2 of 41 (4.88%) |
+| both | 5 of 41 (12.20%) | 3 of 41 (7.32%) | 33 of 41 (80.49%) |
 
 ## The score and the evidence
 
@@ -79,8 +79,8 @@ Left out, because mailguard could not score them: 0.
 | score over 0.1% | 0 of 622 (0.00%) | 1184 of 1206 (98.18%) | 11 of 285 (3.86%) | 115 of 300 (38.33%) | 36 of 41 (87.80%) |
 | over 1%, and no evidence that counts | 5 of 622 (0.80%) | 518 of 1206 (42.95%) | 14 of 285 (4.91%) | 193 of 300 (64.33%) | 31 of 41 (75.61%) |
 | over 1%, and no evidence at all | 3 of 622 (0.48%) | 62 of 1206 (5.14%) | 4 of 285 (1.40%) | 135 of 300 (45.00%) | 22 of 41 (53.66%) |
-| under 1%, and a strong piece | 2 of 622 (0.32%) | 1 of 1206 (0.08%) | 58 of 285 (20.35%) | 0 of 300 (0.00%) | 0 of 41 (0.00%) |
-| at least one strong piece | 2 of 622 (0.32%) | 377 of 1206 (31.26%) | 61 of 285 (21.40%) | 0 of 300 (0.00%) | 6 of 41 (14.63%) |
+| under 1%, and a strong piece | 0 of 622 (0.00%) | 1 of 1206 (0.08%) | 38 of 285 (13.33%) | 0 of 300 (0.00%) | 0 of 41 (0.00%) |
+| at least one strong piece | 0 of 622 (0.00%) | 373 of 1206 (30.93%) | 41 of 285 (14.39%) | 0 of 300 (0.00%) | 5 of 41 (12.20%) |
 
 ## Emails where each kind fires at least once
 
@@ -103,6 +103,6 @@ Left out, because mailguard could not score them: 0.
 | Emails with | ham, validation | phishing, validation | spam, validation | personal probe, made up | golden, made up |
 | --- | --- | --- | --- | --- | --- |
 | a link to an IP address | 2 | 269 | 59 | 0 | 4 |
-| its text already shows the numbers | 2 | 5 | 21 | 0 | 1 |
+| strong: its text does not show the address | 0 | 264 | 39 | 0 | 3 |
+| weak: its text already shows it | 2 | 5 | 21 | 0 | 1 |
 | the address is private, like 192.168.x.x | 0 | 0 | 0 | 0 | 0 |
-| neither | 0 | 264 | 38 | 0 | 3 |

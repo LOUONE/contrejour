@@ -36,15 +36,16 @@ pub fn answer(model: &Model, raw: &[u8]) -> Result<Value, UnknownFeature> {
         },
         "kinds": kinds,
         "strong": strong,
-        "ip_shown": any_link_to_ip(&evidence, |shown, host| shown.contains(host)),
+        "ip_shown": any_link_to_ip(&evidence, |piece, _| piece.strength == Strength::Weak),
+        "ip_hidden": any_link_to_ip(&evidence, |piece, _| piece.strength == Strength::Strong),
         "ip_private": any_link_to_ip(&evidence, |_, host| is_private(host)),
     }))
 }
 
-/// Whether a link to an IP address passes the test, which receives its text and its host.
-fn any_link_to_ip(evidence: &[Evidence], test: impl Fn(&str, &str) -> bool) -> bool {
+/// Whether a link to an IP address passes the test, which receives the evidence and its host.
+fn any_link_to_ip(evidence: &[Evidence], test: impl Fn(&Evidence, &str) -> bool) -> bool {
     evidence.iter().any(|piece| match &piece.finding {
-        Finding::LinkToIp { shown, host } => test(shown, host),
+        Finding::LinkToIp { host, .. } => test(piece, host),
         _ => false,
     })
 }
