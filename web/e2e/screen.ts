@@ -11,14 +11,22 @@ export { expect };
  */
 export const ARRIVES = { timeout: 15_000 };
 
-/** The pages that take a capture. Playwright then adds an empty stylesheet in WebKit, and our CSP
- * refuses it: this message is about the test, not about the page. */
-const capturing = new Set<Page>();
+/**
+ * For each capture, Playwright adds an empty stylesheet in WebKit, and our CSP refuses it. This message
+ * is about the test, not about the page. It can arrive late, so each capture excuses one message.
+ */
+const excused = new WeakMap<Page, number>();
 export async function capture(page: Page): Promise<string> {
-  capturing.add(page);
-  const picture = await page.screenshot({ caret: 'initial' });
-  capturing.delete(page);
-  return picture.toString('base64');
+  const isWebKit = page.context().browser()?.browserType().name() === 'webkit';
+  if (isWebKit) excused.set(page, (excused.get(page) ?? 0) + 1);
+  return (await page.screenshot({ caret: 'initial' })).toString('base64');
+}
+
+function isExcused(page: Page, message: string): boolean {
+  const left = excused.get(page) ?? 0;
+  if (left === 0 || !message.startsWith('Refused to apply a stylesheet')) return false;
+  excused.set(page, left - 1);
+  return true;
 }
 
 type Fixtures = {
@@ -40,8 +48,8 @@ export const test = base.extend<Fixtures>({
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('console', (message) => {
-      const fromCapture = capturing.has(page) && message.text().startsWith('Refused to apply a');
-      if (message.type() === 'error' && !fromCapture) errors.push(message.text());
+      if (message.type() !== 'error' || isExcused(page, message.text())) return;
+      errors.push(message.text());
     });
     await use(async (query = '') => {
       // The page takes the first `lang`, so the one of the query wins.
