@@ -1,0 +1,18 @@
+[
+[[null, null], false],
+[[null, ""], false],
+[[null, "a.example"], false],
+[[null, "b.example"], false],
+[["", null], false],
+[["", ""], false],
+[["", "a.example"], true],
+[["", "b.example"], true],
+[["a.example", null], false],
+[["a.example", ""], true],
+[["a.example", "a.example"], false],
+[["a.example", "b.example"], true],
+[["b.example", null], false],
+[["b.example", ""], true],
+[["b.example", "a.example"], true],
+[["b.example", "b.example"], false]
+]

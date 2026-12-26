@@ -1,0 +1,137 @@
+{
+ "name": "mailing-list",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "Camille <camille@example.org>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "Re: [dev] release plan"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<golden@example.org>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "List-Id",
+    "value": "<dev.lists.example.org>"
+   },
+   {
+    "name": "Return-Path",
+    "value": "<dev-bounces@lists.example>"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/plain; charset=utf-8"
+   },
+   {
+    "name": "Content-Transfer-Encoding",
+    "value": "8bit"
+   }
+  ],
+  "message_id": "<golden@example.org>",
+  "subject": "Re: [dev] release plan",
+  "from_name": "Camille",
+  "from_address": "camille@example.org",
+  "reply_to": null,
+  "return_path": "dev-bounces@lists.example",
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "On Monday, Bob wrote:\n> Shall we ship the release on Friday?\n\nYes, the patch is merged. I will update the list.\n_______________\ndev mailing list\n",
+  "html_body": "",
+  "urls": [],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": "On Monday, Bob wrote:\n> Shall we ship the release on Friday?\n\nYes, the patch is merged. I will update the list.\n_______________\ndev mailing list\n",
+ "features": {
+  "structured": {
+   "headers__hdr_return_path_mismatch": 1.0,
+   "lexicon__body_uppercase_ratio": 0.07291666666666667,
+   "lexicon__subject_uppercase_ratio": 0.0625
+  },
+  "text": {
+   "43": 0.5426367521286011,
+   "46": 0.8399674892425537,
+   "63": 0.28351548314094543,
+   "64": 0.4317972660064697,
+   "67": 0.1988506019115448,
+   "78": 0.42168259620666504,
+   "83": 0.2724159061908722,
+   "85": 0.31318312883377075,
+   "87": 0.42168259620666504,
+   "89": 0.34602418541908264,
+   "91": 0.21440443396568298
+  }
+ },
+ "margin": -2.9219018128812384,
+ "score": 0.049134692841878935,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": -0.41853774803253246,
+   "headers__hdr_reply_to_mismatch": -0.28882715228765016,
+   "urls__url_count": -0.2823519562612673,
+   "urls__url_distinct_domains": -0.24602968739745398,
+   "urls__url_ip_hosts": -0.2308923716391938,
+   "urls__url_max_host_entropy": 0.005098867821434001,
+   "urls__url_keyword_hits": -0.05208823682336815,
+   "urls__url_anchor_mismatches": -0.0313536770903447,
+   "lexicon__body_urgency_cues": 0.0017078397575548204,
+   "lexicon__body_credential_cues": 0.0025527047306371543,
+   "lexicon__body_uppercase_ratio": -0.027907940225625205,
+   "lexicon__subject_uppercase_ratio": -0.0007886425637738809
+  },
+  "text": {
+   "38": -0.010318107062236405,
+   "39": -0.006566576721387674,
+   "44": -0.0011146901432965625,
+   "45": -0.026694854941718364,
+   "46": -0.0001616837402203265,
+   "50": -0.050176164353957046,
+   "51": 0.0060716776567755005,
+   "53": 0.0007597761926590543,
+   "54": -0.005586945740899636,
+   "55": -0.0028878994840791806,
+   "57": -0.002753052971355347,
+   "58": 0.011095747779153398,
+   "59": -0.0008110271012025548,
+   "61": -0.03243586616004692,
+   "63": -0.0002636733317286666,
+   "67": 0.002363746564137195,
+   "68": -0.0003447077252636895,
+   "70": -0.01158198188479933,
+   "71": 0.011599848403591784,
+   "72": -0.0038951607248735444,
+   "73": -0.00015279596395431793,
+   "74": -0.00036692233806074855,
+   "76": 0.004311956596752385,
+   "78": 3.434973900583411e-05,
+   "82": -0.004775972839340941,
+   "83": 0.0006462304243909739,
+   "84": -0.0022257068395277173,
+   "86": -0.0014721222776207632,
+   "94": -0.0004206576731774594
+  }
+ },
+ "bias": -1.224360576207374
+}

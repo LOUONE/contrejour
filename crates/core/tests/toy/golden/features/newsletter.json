@@ -1,0 +1,147 @@
+{
+ "name": "newsletter",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "The Garden Letter <letter@news.example>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "What is new this month"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<golden@example.org>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "List-Unsubscribe",
+    "value": "<https://click.news.example/u/8f3a9c2e>"
+   },
+   {
+    "name": "Return-Path",
+    "value": "<bounce-77@mailer.example>"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/html; charset=utf-8"
+   },
+   {
+    "name": "Content-Transfer-Encoding",
+    "value": "8bit"
+   }
+  ],
+  "message_id": "<golden@example.org>",
+  "subject": "What is new this month",
+  "from_name": "The Garden Letter",
+  "from_address": "letter@news.example",
+  "reply_to": null,
+  "return_path": "bounce-77@mailer.example",
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "",
+  "html_body": "<h1>The garden letter</h1><p>Five plants for a shady balcony, and our workshop on Saturday.</p><p><a href=\"https://click.news.example/t/8f3a9c2e7d1b4a60\">Read more</a></p><p>You receive this letter because you subscribed. <a href=\"https://click.news.example/u/8f3a9c2e\">Unsubscribe</a></p>\n",
+  "urls": [
+   "https://click.news.example/t/8f3a9c2e7d1b4a60",
+   "https://click.news.example/u/8f3a9c2e"
+  ],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": "The garden letter Five plants for a shady balcony, and our workshop on Saturday. Read more You receive this letter because you subscribed. Unsubscribe",
+ "features": {
+  "structured": {
+   "headers__hdr_return_path_mismatch": 1.0,
+   "headers__hdr_message_id_domain_mismatch": 1.0,
+   "urls__url_count": 2.0,
+   "urls__url_distinct_domains": 1.0,
+   "urls__url_max_host_entropy": 3.5724312513221195,
+   "urls__url_max_subdomain_depth": 1.0,
+   "lexicon__body_uppercase_ratio": 0.04838709677419355,
+   "lexicon__subject_uppercase_ratio": 0.05555555555555555
+  },
+  "text": {
+   "46": 1.0,
+   "57": 0.3566102981567383,
+   "58": 0.19188065826892853,
+   "63": 0.23087206482887268,
+   "64": 0.2076728790998459,
+   "68": 0.2727528512477875,
+   "72": 0.3566102981567383,
+   "74": 0.2727528512477875,
+   "76": 0.19188065826892853,
+   "78": 0.16362440586090088,
+   "86": 0.4960714280605316,
+   "87": 0.16362440586090088,
+   "94": 0.3566102981567383
+  }
+ },
+ "margin": -1.1686090613201974,
+ "score": 0.25457971627344705,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": -0.4089037822232646,
+   "headers__hdr_reply_to_mismatch": -0.27456499493745445,
+   "urls__url_count": 0.504307486516669,
+   "urls__url_distinct_domains": 0.4470991884469302,
+   "urls__url_ip_hosts": -0.2143009434189562,
+   "urls__url_max_host_entropy": -0.024405330812827482,
+   "urls__url_keyword_hits": -0.051606142892080584,
+   "urls__url_anchor_mismatches": -0.03100715019873245,
+   "lexicon__body_urgency_cues": 0.0037171852958423437,
+   "lexicon__body_credential_cues": 0.0022757912527046117,
+   "lexicon__body_uppercase_ratio": -0.0217450208796232,
+   "lexicon__subject_uppercase_ratio": -0.0007886425637738809
+  },
+  "text": {
+   "38": -0.002660808215172125,
+   "39": -0.00543660347577429,
+   "44": -0.0011146901432965625,
+   "45": -0.017742774182993887,
+   "46": -0.0001616837402203265,
+   "50": -0.05790646954796574,
+   "51": 0.019049803786866867,
+   "53": 0.0005881164156231353,
+   "54": -0.0022200205732692863,
+   "55": -0.0028878994840791806,
+   "57": 0.06663383451071211,
+   "58": 0.033031470871269675,
+   "59": -0.007194495320285211,
+   "61": -0.030464184099346283,
+   "63": 0.006514871940592254,
+   "67": -0.004883488943205416,
+   "68": 0.00229805150175793,
+   "70": -0.011951807607540381,
+   "71": 0.023267369076086956,
+   "72": 0.054062328259599474,
+   "73": 0.002956262814542327,
+   "74": 0.00244614892040499,
+   "76": 0.05261473940512888,
+   "78": -0.0004515926680516902,
+   "82": -0.0034686506184893533,
+   "83": -0.00043082028292731596,
+   "84": -0.0009163592593077163,
+   "86": 0.009298837473234439,
+   "94": 0.002804384487849729
+  }
+ },
+ "bias": -1.224360576207374
+}

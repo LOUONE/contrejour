@@ -1,0 +1,127 @@
+{
+ "name": "attachment-double-extension",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "Accounts <accounts@supplier.example>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "Your documents"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<files@supplier.example>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "multipart/mixed; boundary=\"B\""
+   }
+  ],
+  "message_id": "<files@supplier.example>",
+  "subject": "Your documents",
+  "from_name": "Accounts",
+  "from_address": "accounts@supplier.example",
+  "reply_to": null,
+  "return_path": null,
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "See the invoice.",
+  "html_body": "",
+  "urls": [],
+  "attachments": [
+   {
+    "filename": "invoice.pdf.exe",
+    "content_type": "application/octet-stream",
+    "size": 11,
+    "sha256": "ce34c5fb17e3b414668149d51bee4a11dfd7b11a8f92fc7fb12246807f29d3e4",
+    "detected_type": "exe"
+   }
+  ],
+  "defects": []
+ },
+ "scrubbed_text": "See the invoice.",
+ "features": {
+  "structured": {
+   "attachments__att_count": 1.0,
+   "attachments__att_risky_extension": 1.0,
+   "attachments__att_double_extension": 1.0,
+   "lexicon__body_uppercase_ratio": 0.07692307692307693,
+   "lexicon__subject_uppercase_ratio": 0.07692307692307693
+  },
+  "text": {
+   "46": 1.0,
+   "78": 0.7071067690849304,
+   "87": 0.7071067690849304
+  }
+ },
+ "margin": -2.9219018128812384,
+ "score": 0.049134692841878935,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": -0.41853774803253246,
+   "headers__hdr_reply_to_mismatch": -0.279407244183031,
+   "urls__url_count": -0.2823519562612673,
+   "urls__url_distinct_domains": -0.24602968739745398,
+   "urls__url_ip_hosts": -0.23105337406451457,
+   "urls__url_max_host_entropy": 0.004671337574935034,
+   "urls__url_keyword_hits": -0.05208823682336815,
+   "urls__url_anchor_mismatches": -0.0313536770903447,
+   "lexicon__body_urgency_cues": 0.0017078397575548204,
+   "lexicon__body_credential_cues": 0.0022757912527046117,
+   "lexicon__body_uppercase_ratio": -0.027907940225625205,
+   "lexicon__subject_uppercase_ratio": -0.0007886425637738809
+  },
+  "text": {
+   "38": -0.00908005392959734,
+   "39": -0.006566576721387674,
+   "44": -0.0011146901432965625,
+   "45": -0.026616024770376803,
+   "46": -0.0001616837402203265,
+   "50": -0.050176164353957046,
+   "51": 0.0060716776567755005,
+   "53": 0.0007597761926590543,
+   "54": -0.005586945740899636,
+   "55": -0.0028878994840791806,
+   "57": -0.00335922980615424,
+   "58": 0.011095747779153398,
+   "59": -0.0008110271012025548,
+   "61": -0.03243586616004692,
+   "63": 0.0002636733317286666,
+   "67": -0.006351717816050556,
+   "68": -0.0003447077252636895,
+   "70": -0.01158198188479933,
+   "71": 0.011599848403591784,
+   "72": -0.0038951607248735444,
+   "73": -0.00015279596395431793,
+   "74": -0.00036692233806074855,
+   "76": 0.004311956596752385,
+   "78": 3.434973900583411e-05,
+   "82": -0.004775972839340941,
+   "83": -0.00043082028292731596,
+   "84": -0.0022257068395277173,
+   "86": -0.0014721222776207632,
+   "94": -0.0004206576731774594
+  }
+ },
+ "bias": -1.224360576207374
+}

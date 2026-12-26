@@ -1,0 +1,146 @@
+{
+ "name": "reply-to-elsewhere",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "\"The Director\" <director@example.org>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "Quick favour"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<golden@example.org>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "Reply-To",
+    "value": "office@mailbox.example"
+   },
+   {
+    "name": "Return-Path",
+    "value": "<bounce@sender.example>"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/plain; charset=utf-8"
+   },
+   {
+    "name": "Content-Transfer-Encoding",
+    "value": "8bit"
+   }
+  ],
+  "message_id": "<golden@example.org>",
+  "subject": "Quick favour",
+  "from_name": "The Director",
+  "from_address": "director@example.org",
+  "reply_to": "office@mailbox.example",
+  "return_path": "bounce@sender.example",
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "Are you at your desk? I need you to buy gift cards. Reply here only.\n",
+  "html_body": "",
+  "urls": [],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": "Are you at your desk? I need you to buy gift cards. Reply here only.\n",
+ "features": {
+  "structured": {
+   "headers__hdr_reply_to_present": 1.0,
+   "headers__hdr_reply_to_mismatch": 1.0,
+   "headers__hdr_return_path_mismatch": 1.0,
+   "lexicon__body_uppercase_ratio": 0.058823529411764705,
+   "lexicon__subject_uppercase_ratio": 0.09090909090909091
+  },
+  "text": {
+   "37": 0.7433511018753052,
+   "40": 0.6689014434814453,
+   "51": 0.1908234804868698,
+   "57": 0.3546455204486847,
+   "58": 0.1908234804868698,
+   "64": 0.2065286934375763,
+   "65": 0.1577601581811905,
+   "67": 0.1610356867313385,
+   "68": 0.3362075090408325,
+   "69": 0.19324438273906708,
+   "71": 0.1908234804868698,
+   "72": 0.3546455204486847,
+   "74": 0.3362075090408325,
+   "76": 0.1908234804868698,
+   "77": 0.19962267577648163,
+   "84": 0.2094593644142151,
+   "93": 0.1908234804868698,
+   "94": 0.3546455204486847
+  }
+ },
+ "margin": -0.5329194861612374,
+ "score": 0.4038057745536922,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": 0.7763706155304326,
+   "headers__hdr_reply_to_mismatch": 0.5138574056601991,
+   "urls__url_count": -0.2737706479040269,
+   "urls__url_distinct_domains": -0.23580859249441954,
+   "urls__url_ip_hosts": -0.20558340627060254,
+   "urls__url_max_host_entropy": 0.007482734465858065,
+   "urls__url_keyword_hits": -0.051606142892080584,
+   "urls__url_anchor_mismatches": -0.03100715019873245,
+   "lexicon__body_urgency_cues": 0.0049784464442369945,
+   "lexicon__body_credential_cues": 0.006033084364581224,
+   "lexicon__body_uppercase_ratio": -0.018139403019066903,
+   "lexicon__subject_uppercase_ratio": -0.0004471684639954996
+  },
+  "text": {
+   "38": -0.0020813730400373476,
+   "39": -0.004078358979280261,
+   "44": -0.0006320408029001128,
+   "45": -0.017742774182993887,
+   "46": 9.167634754760778e-05,
+   "50": -0.04172153030458208,
+   "51": 0.11803793389755375,
+   "53": 0.0006024607110178571,
+   "54": -0.003986514022847086,
+   "55": -0.0010219119167292597,
+   "57": 0.0523324682632169,
+   "58": 0.07017583469490597,
+   "59": -0.007208028337331554,
+   "61": -0.02956120792759928,
+   "63": 0.006514871940592254,
+   "67": -0.026240035560192464,
+   "68": 0.00229805150175793,
+   "70": -0.012549367138600075,
+   "71": 0.02169338086090974,
+   "72": 0.04932639119724831,
+   "73": 0.000420442424377599,
+   "74": 0.0013869916558997366,
+   "76": 0.0327462751518443,
+   "78": 6.895302162025611e-05,
+   "82": -0.001781907507279371,
+   "83": -0.00043082028292731596,
+   "84": -0.0023704169988366993,
+   "86": -0.008012514330451645,
+   "94": 0.002804384487849729
+  }
+ },
+ "bias": -1.224360576207374
+}

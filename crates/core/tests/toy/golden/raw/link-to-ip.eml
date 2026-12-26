@@ -1,0 +1,10 @@
+From: "Your Bank" <alert@bank-login.example>
+To: louise@example.org
+Subject: Account alert
+Message-ID: <golden@example.org>
+Date: Thu, 29 Oct 2026 10:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+<p>Your account is suspended. Please verify your password within 24 hours at <a href="http://198.51.100.23/bank/login.php">www.bank.example</a></p>

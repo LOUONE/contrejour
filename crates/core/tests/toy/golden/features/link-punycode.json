@@ -1,0 +1,140 @@
+{
+ "name": "link-punycode",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "Camille <camille@example.org>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "Account alert"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<golden@example.org>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/plain; charset=utf-8"
+   },
+   {
+    "name": "Content-Transfer-Encoding",
+    "value": "8bit"
+   }
+  ],
+  "message_id": "<golden@example.org>",
+  "subject": "Account alert",
+  "from_name": "Camille",
+  "from_address": "camille@example.org",
+  "reply_to": null,
+  "return_path": null,
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "Your account is suspended. Please verify your password within 24 hours at https://xn--bnk-ela.example/login and http://bánk.example/\n",
+  "html_body": "",
+  "urls": [
+   "https://xn--bnk-ela.example/login",
+   "http://bánk.example/"
+  ],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": "Your account is suspended. Please verify your password within 0 hours at  urladdress  and  urladdress \n",
+ "features": {
+  "structured": {
+   "urls__url_count": 2.0,
+   "urls__url_distinct_domains": 1.0,
+   "urls__url_max_host_entropy": 3.4182958340544896,
+   "urls__url_punycode_hosts": 1.0,
+   "urls__url_keyword_hits": 1.0,
+   "lexicon__body_urgency_cues": 2.0,
+   "lexicon__body_credential_cues": 4.0,
+   "lexicon__body_uppercase_ratio": 0.0196078431372549,
+   "lexicon__subject_credential_cues": 1.0,
+   "lexicon__subject_uppercase_ratio": 0.08333333333333333
+  },
+  "text": {
+   "37": 0.7993845343589783,
+   "40": 0.4248436987400055,
+   "49": 0.4248436987400055,
+   "51": 0.3653903603553772,
+   "58": 0.45289191603660583,
+   "65": 0.17841356992721558,
+   "68": 0.306761234998703,
+   "71": 0.3653903603553772,
+   "74": 0.306761234998703,
+   "76": 0.3653903603553772,
+   "92": 0.20202025771141052,
+   "93": 0.3653903603553772
+  }
+ },
+ "margin": -1.1488284622743534,
+ "score": 0.25864397233676567,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": -0.3766069172887977,
+   "headers__hdr_reply_to_mismatch": -0.23205773711094843,
+   "urls__url_count": 0.4660059177919837,
+   "urls__url_distinct_domains": 0.44089446260382137,
+   "urls__url_ip_hosts": -0.19178531067459686,
+   "urls__url_max_host_entropy": -0.01948963956160987,
+   "urls__url_keyword_hits": 0.09878803535466373,
+   "urls__url_anchor_mismatches": -0.026744953253175864,
+   "lexicon__body_urgency_cues": -0.011502022274830838,
+   "lexicon__body_credential_cues": -0.009370905158195464,
+   "lexicon__body_uppercase_ratio": -0.023896365842264965,
+   "lexicon__subject_uppercase_ratio": -0.0007886425637738809
+  },
+  "text": {
+   "38": -0.00526468122621282,
+   "39": -0.0036409501186078995,
+   "44": -0.0011146901432965625,
+   "45": -0.022599740900776738,
+   "46": 0.00016168374022032647,
+   "50": -0.043991701079067844,
+   "51": 0.09615887425111032,
+   "53": 0.0005881164156231353,
+   "54": -0.0037279960466511794,
+   "55": -0.0028878994840791806,
+   "57": -0.0023693511781012135,
+   "58": -0.0070619407862585575,
+   "59": -0.0006829335324128316,
+   "61": -0.024941285804941676,
+   "63": 0.0002636733317286666,
+   "67": -0.003891487131082367,
+   "68": 0.00229805150175793,
+   "70": -0.009024800329992725,
+   "71": -0.02996950738763136,
+   "72": -0.0027922352501709865,
+   "73": 0.0023070314578101047,
+   "74": 0.00244614892040499,
+   "76": 0.027132677497511946,
+   "78": 0.0001567364230873307,
+   "82": -0.00269594565256618,
+   "83": -0.00043082028292731596,
+   "84": -0.0009163592593077163,
+   "86": -0.0011839587970550816,
+   "94": -0.0002385172373686626
+  }
+ },
+ "bias": -1.224360576207374
+}

@@ -1,0 +1,125 @@
+{
+ "name": "emoji-and-symbols",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "Camille <camille@example.org>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "Party"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<golden@example.org>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/plain; charset=utf-8"
+   },
+   {
+    "name": "Content-Transfer-Encoding",
+    "value": "8bit"
+   }
+  ],
+  "message_id": "<golden@example.org>",
+  "subject": "Party",
+  "from_name": "Camille",
+  "from_address": "camille@example.org",
+  "reply_to": null,
+  "return_path": null,
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "See you at 8 🎉🍾! 100% sure → yes ✓\n",
+  "html_body": "",
+  "urls": [],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": "See you at 0 🎉🍾! 0% sure → yes ✓\n",
+ "features": {
+  "structured": {
+   "lexicon__body_uppercase_ratio": 0.06666666666666667,
+   "lexicon__body_exclamation_ratio": 0.04,
+   "lexicon__subject_uppercase_ratio": 0.2
+  },
+  "text": {
+   "40": 1.0,
+   "57": 0.45944786071777344,
+   "65": 0.34604597091674805,
+   "68": 0.3514080047607422,
+   "72": 0.45944786071777344,
+   "74": 0.3514080047607422,
+   "94": 0.45944786071777344
+  }
+ },
+ "margin": -2.7611439053056976,
+ "score": 0.057885788680599515,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": -0.41810534888346584,
+   "headers__hdr_reply_to_mismatch": -0.278183030906018,
+   "urls__url_count": -0.27618908102802453,
+   "urls__url_distinct_domains": -0.24509585706944895,
+   "urls__url_ip_hosts": -0.2181993556842188,
+   "urls__url_max_host_entropy": 0.004671337574935034,
+   "urls__url_keyword_hits": -0.051606142892080584,
+   "urls__url_anchor_mismatches": -0.030958625453315694,
+   "lexicon__body_urgency_cues": 0.0017078397575548204,
+   "lexicon__body_credential_cues": 0.0022757912527046117,
+   "lexicon__body_uppercase_ratio": -0.03239379245567548,
+   "lexicon__subject_uppercase_ratio": 0.0030515612193071895
+  },
+  "text": {
+   "38": -0.003253742093915886,
+   "39": -0.007617945565773044,
+   "44": -0.0011146901432965625,
+   "45": -0.017742774182993887,
+   "46": 0.00016168374022032647,
+   "50": -0.06391489500682078,
+   "51": 0.007253288214147001,
+   "53": 0.0007597761926590543,
+   "54": -0.004078970267517743,
+   "55": -0.0028878994840791806,
+   "57": 0.06663383451071211,
+   "58": 0.011095747779153398,
+   "59": -0.007322588889074935,
+   "61": -0.03934543031740569,
+   "63": 0.006514871940592254,
+   "67": -0.006351717816050556,
+   "68": 0.00229805150175793,
+   "70": -0.015137873362617675,
+   "71": 0.011599848403591784,
+   "72": 0.07009415869406453,
+   "73": 0.0004964353927779046,
+   "74": 0.00244614892040499,
+   "76": 0.004311956596752385,
+   "78": 0.0001567364230873307,
+   "82": -0.004775972839340941,
+   "83": -0.00043082028292731596,
+   "84": -0.0022257068395277173,
+   "86": -0.008184520237006287,
+   "94": 0.002804384487849729
+  }
+ },
+ "bias": -1.224360576207374
+}

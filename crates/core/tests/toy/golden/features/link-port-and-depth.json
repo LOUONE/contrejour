@@ -1,0 +1,126 @@
+{
+ "name": "link-port-and-depth",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "Camille <camille@example.org>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "Portal"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<golden@example.org>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/plain; charset=utf-8"
+   },
+   {
+    "name": "Content-Transfer-Encoding",
+    "value": "8bit"
+   }
+  ],
+  "message_id": "<golden@example.org>",
+  "subject": "Portal",
+  "from_name": "Camille",
+  "from_address": "camille@example.org",
+  "reply_to": null,
+  "return_path": null,
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "Open http://a.b.c.d.portal.example:8081/secure/update?id=1 today.\n",
+  "html_body": "",
+  "urls": [
+   "http://a.b.c.d.portal.example:8081/secure/update?id=1"
+  ],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": "Open  urladdress  today.\n",
+ "features": {
+  "structured": {
+   "urls__url_count": 1.0,
+   "urls__url_distinct_domains": 1.0,
+   "urls__url_max_host_entropy": 3.4428621651554665,
+   "urls__url_max_subdomain_depth": 4.0,
+   "urls__url_nonstandard_ports": 1.0,
+   "urls__url_keyword_hits": 1.0,
+   "lexicon__body_uppercase_ratio": 0.022727272727272728,
+   "lexicon__subject_uppercase_ratio": 0.16666666666666666
+  },
+  "text": {
+   "69": 1.0
+  }
+ },
+ "margin": -1.1947003852850013,
+ "score": 0.24928352106098267,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": -0.4180707786089661,
+   "headers__hdr_reply_to_mismatch": -0.27434048975919195,
+   "urls__url_count": 0.5248033282486819,
+   "urls__url_distinct_domains": 0.46660802782275734,
+   "urls__url_ip_hosts": -0.22762674323541945,
+   "urls__url_max_host_entropy": -0.024405330812827482,
+   "urls__url_keyword_hits": 0.09878803535466373,
+   "urls__url_anchor_mismatches": -0.0313536770903447,
+   "lexicon__body_urgency_cues": 0.0037171852958423437,
+   "lexicon__body_credential_cues": 0.0022757912527046117,
+   "lexicon__body_uppercase_ratio": -0.02745657685114394,
+   "lexicon__subject_uppercase_ratio": 0.0030515612193071895
+  },
+  "text": {
+   "38": -0.006866618951305228,
+   "39": -0.004584879426957741,
+   "44": -0.0011146901432965625,
+   "45": -0.026616024770376803,
+   "46": 0.00016168374022032647,
+   "50": -0.03934637333864695,
+   "51": 0.01838874191111545,
+   "53": 0.0005881164156231353,
+   "54": -0.0037279960466511794,
+   "55": -0.0028878994840791806,
+   "57": -0.00335922980615424,
+   "58": 0.01818684847216243,
+   "59": -0.0006829335324128316,
+   "61": -0.0260731740510099,
+   "63": 0.0002636733317286666,
+   "67": -0.004883488943205416,
+   "68": -0.0003447077252636895,
+   "70": -0.009139327966198998,
+   "71": 0.023267369076086956,
+   "72": -0.00301654049514766,
+   "73": 0.0023070314578101047,
+   "74": -0.00036692233806074855,
+   "76": 0.009833700899391323,
+   "78": 0.0001567364230873307,
+   "82": -0.003703581045489981,
+   "83": -0.00043082028292731596,
+   "84": -0.0009163592593077163,
+   "86": -0.0011839587970550816,
+   "94": -0.0002385172373686626
+  }
+ },
+ "bias": -1.224360576207374
+}
