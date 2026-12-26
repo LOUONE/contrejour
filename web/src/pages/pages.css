@@ -222,11 +222,7 @@
     margin: 0;
   }
 
-  /* There is room for three columns of the same width. */
-  .leaf table {
-    table-layout: fixed;
-  }
-
+  /* Three columns of about the same width. A long word still makes its column wider. */
   .leaf thead th {
     width: 20%;
     font-size: 14px;
