@@ -133,7 +133,7 @@ def safe_python_side(raw: bytes) -> dict[str, Any]:
 
 
 def rust_side(
-    cli: Path, artifact: Path, raws: Sequence[bytes], python: Sequence[dict[str, Any]]
+    cli: Path, artifact: Path, raws: Sequence[bytes], python: Sequence[dict[str, Any]], *mode: str
 ) -> list[dict[str, Any]]:
     requests = []
     for raw, expected in zip(raws, python, strict=True):
@@ -141,7 +141,7 @@ def rust_side(
         values = [known.get(name, 0.0) for name in FROM_PYTHON]
         requests.append(struct.pack("<Idd", len(raw), *values) + raw)
     done = subprocess.run(
-        [cli, artifact], input=b"".join(requests), capture_output=True, check=False
+        [cli, artifact, *mode], input=b"".join(requests), capture_output=True, check=False
     )
     if done.returncode != 0:
         # The program writes the place of a panic and nothing else. Check it all the same.

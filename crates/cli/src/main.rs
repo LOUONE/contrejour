@@ -14,11 +14,13 @@
 //!
 //! These two are not written yet. When they are there, the two numbers can go away.
 //!
-//! On the standard output, one line of JSON for each email, in the same order.
+//! On the standard output, one line of JSON for each email, in the same order. With a second argument,
+//! `levels`, the line has the levels and the evidence instead: see `levels.rs`.
 
 #![forbid(unsafe_code)]
 
 mod fields;
+mod levels;
 
 use std::error::Error;
 use std::io::{self, BufWriter, Read, Write};
@@ -50,10 +52,18 @@ fn main() -> Result<(), Box<dyn Error>> {
         &std::fs::read(folder.join("model.json"))?,
         &std::fs::read(folder.join("vocab.bin"))?,
     )?;
+    let wants_levels = std::env::args_os()
+        .nth(2)
+        .is_some_and(|mode| mode == "levels");
     let mut input = io::stdin().lock();
     let mut output = BufWriter::new(io::stdout().lock());
     while let Some(request) = read_request(&mut input)? {
-        writeln!(output, "{}", answer(&model, &request)?)?;
+        let line = if wants_levels {
+            levels::answer(&model, &request)?
+        } else {
+            answer(&model, &request)?
+        };
+        writeln!(output, "{line}")?;
     }
     output.flush()?;
     Ok(())
