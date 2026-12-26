@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import type { Analyser } from '../analyser.ts';
 import type { ExampleName } from '../examples.ts';
+import { useRequests } from '../requests.ts';
 import { firstState, MAX_OPENED, reduce } from '../state.ts';
 
 /** A file is read in a few milliseconds. Only a slower one deserves a message. */
@@ -10,6 +11,7 @@ const SLOW_MS = 300;
 export function useEmails(first: ExampleName, analyser: Promise<Analyser>) {
   const [state, dispatch] = useReducer(reduce, first, firstState);
   const lastId = useRef(0);
+  const { since: requestsSince, add: addRequests } = useRequests();
 
   useEffect(() => {
     let isHere = true;
@@ -30,6 +32,7 @@ export function useEmails(first: ExampleName, analyser: Promise<Analyser>) {
     async (files: readonly File[]) => {
       const kept = files.slice(0, MAX_OPENED).map((file) => ({ file, id: ++lastId.current }));
       if (!kept[0]) return;
+      const openedAt = performance.now();
       dispatch({ type: 'reading', id: kept[0].id, skipped: files.length - kept.length });
       const ready = await analyser;
       // The core can still be on its way on a slow network. The time limit is for the analysis only.
@@ -37,11 +40,13 @@ export function useEmails(first: ExampleName, analyser: Promise<Analyser>) {
       for (const { file, id } of kept) {
         const result = await ready.analyse(file);
         if (result.type === 'done') {
-          dispatch({ type: 'read', email: { id, name: file.name, report: result.report } });
+          const { report, ms, requests } = result;
+          addRequests(requests);
+          dispatch({ type: 'read', email: { id, name: file.name, report, ms, openedAt } });
         } else dispatch({ type: 'failed', id, file: file.name, reason: result.reason });
       }
     },
-    [analyser],
+    [analyser, addRequests],
   );
 
   const isReading = state.view.step === 'reading';
@@ -55,5 +60,5 @@ export function useEmails(first: ExampleName, analyser: Promise<Analyser>) {
     };
   }, [isReading]);
 
-  return { state, dispatch, open, isSlow };
+  return { state, dispatch, open, isSlow, requestsSince };
 }

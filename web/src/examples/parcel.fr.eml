@@ -1,0 +1,39 @@
+Return-Path: <avis@suivi-livraison.example>
+Received: from mail.suivi-livraison.example (mail.suivi-livraison.example [198.51.100.87])
+	by mx.maison.example with ESMTP id 6Wm3c75H; Thu, 14 Jan 2027 16:20:11 +0100
+Authentication-Results: mx.maison.example; spf=pass smtp.mailfrom=suivi-livraison.example; dkim=none; dmarc=none
+Date: Thu, 14 Jan 2027 16:20:08 +0100
+From: Suivi Colis <avis@suivi-livraison.example>
+To: dominique@maison.example
+Subject: =?utf-8?Q?Votre_colis_attend_au_d=C3=A9p=C3=B4t?=
+Message-ID: <20270114152008.a81f@suivi-livraison.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Bonjour,
+
+Votre colis n'a pas pu être livré aujourd'hui. Choisissez un nouveau créneau et réglez 1,90 € de frais sous 48 heures, sinon il sera renvoyé.
+
+www.suivi-livraison.example/creneau
+
+Le service livraison
+
+--b1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+<!doctype html>
+<html lang="fr">
+<body>
+<p>Bonjour,</p>
+<p>Votre colis n'a pas pu être livré aujourd'hui. Choisissez un nouveau créneau et réglez 1,90 € de frais <b>sous 48 heures</b>, sinon il sera renvoyé.</p>
+<p><a href="https://r.paiement-colis.example/a81f">www.suivi-livraison.example/creneau</a></p>
+<p>Le service livraison</p>
+</body>
+</html>
+
+--b1--

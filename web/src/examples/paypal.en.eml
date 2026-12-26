@@ -3,7 +3,7 @@ Received: from mail.secure-paypal.example (mail.secure-paypal.example [198.51.10
 	by mx.home.example with ESMTP id 4Tz8k21Q; Thu, 14 Jan 2027 08:42:09 +0100
 Authentication-Results: mx.home.example; spf=pass smtp.mailfrom=secure-paypal.example; dkim=none; dmarc=none
 Date: Thu, 14 Jan 2027 08:42:07 +0100
-From: "PayPal Customer Service" <alerte@secure-paypal.example>
+From: "PayPal Customer Service" <alert@secure-paypal.example>
 To: robin@home.example
 Subject: Your account is limited
 Message-ID: <20270114074207.8f3a9c2e@secure-paypal.example>

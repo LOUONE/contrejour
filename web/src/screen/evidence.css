@@ -55,8 +55,21 @@
   pointer-events: none;
 }
 
+/* Tighter, so that the details and the links still fit in 1440 x 900. */
 @media (width >= 900px) {
   .evidence {
     margin-top: 0;
+  }
+
+  .evidence h2 {
+    margin-bottom: 4px;
+  }
+
+  .evidence button {
+    padding-block: 8px 7px;
+  }
+
+  .evidence .sign {
+    top: 10px;
   }
 }

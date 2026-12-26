@@ -7,8 +7,16 @@ import type { FailureReason } from './worker/messages.ts';
 /** The list of the session stops here. Opening many files at once stops here too. */
 export const MAX_OPENED = 20;
 
-/** `name` is the name of the file. It comes from the disk of the reader, or from an attacker. */
-export type OpenedEmail = { id: number; name: string; report: Report };
+export type OpenedEmail = {
+  id: number;
+  /** The name of the file. It comes from the disk of the reader, or from an attacker. */
+  name: string;
+  report: Report;
+  /** How long the core took, in milliseconds. */
+  ms: number;
+  /** When the reader gave the file, with the clock of performance.now(). */
+  openedAt: number;
+};
 
 export type Shown = {
   step: 'shown';

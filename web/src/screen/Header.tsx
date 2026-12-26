@@ -2,7 +2,13 @@ import type { Language, Strings } from '../i18n.ts';
 import './header.css';
 import { LANGUAGES } from './options.ts';
 
-type Props = { lang: Language; strings: Strings; onLanguage: (lang: Language) => void };
+type Props = {
+  lang: Language;
+  strings: Strings;
+  /** The two pages have their own title, so the name is the main heading of the first screen only. */
+  isHeading: boolean;
+  onLanguage: (lang: Language) => void;
+};
 
 /** A square sheet over a round sun, lighter where they overlap. index.html has the same drawing. */
 function Mark() {
@@ -15,13 +21,14 @@ function Mark() {
   );
 }
 
-export function Header({ lang, strings, onLanguage }: Props) {
+export function Header({ lang, strings, isHeading, onLanguage }: Props) {
+  const Name = isHeading ? 'h1' : 'p';
   return (
     <header className="header">
-      <h1>
+      <Name className="brand">
         <Mark />
         Contrejour
-      </h1>
+      </Name>
       <p className="lead">{strings.lead}</p>
       <fieldset className="languages">
         <legend className="for-screen-readers">{strings.language}</legend>

@@ -157,6 +157,138 @@
         ]
       }
     },
+    "parcel": {
+      "level": "doubt",
+      "main": "link-elsewhere-1",
+      "evidence": [
+        {
+          "id": "link-elsewhere-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "link-elsewhere",
+            "shown": "suivi-livraison.example",
+            "host": "r.paiement-colis.example"
+          }
+        },
+        {
+          "id": "deadline-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "deadline",
+            "hours": 48
+          }
+        }
+      ],
+      "sheet": {
+        "from": {
+          "name": "Suivi Colis",
+          "host": "suivi-livraison.example"
+        },
+        "subject": "Votre colis attend au dépôt",
+        "date": "2027-01-14T16:20:08+01:00",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Bonjour,"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Votre colis n'a pas pu être livré aujourd'hui. Choisissez un nouveau créneau et réglez 1,90 € de frais "
+              },
+              {
+                "text": "sous 48 heures",
+                "evidence": "deadline-1"
+              },
+              {
+                "text": ", sinon il sera renvoyé."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "www.suivi-livraison.example/creneau",
+                "leadsTo": "r.paiement-colis.example",
+                "evidence": "link-elsewhere-1"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Le service livraison"
+              }
+            ]
+          }
+        ]
+      },
+      "fingerprint": "c5d210db42e4d9a048df3af9231bc8da",
+      "details": {
+        "score": 0.973744,
+        "margin": 4.87363,
+        "contributions": [
+          {
+            "feature": "urls__url_max_host_entropy",
+            "value": 1.479362
+          },
+          {
+            "feature": "text:link",
+            "value": -1.327908
+          },
+          {
+            "feature": "urls__url_anchor_mismatches",
+            "value": 1.096837
+          },
+          {
+            "feature": "lexicon__body_credential_cues",
+            "value": -0.546013
+          },
+          {
+            "feature": "urls__url_keyword_hits",
+            "value": -0.492232
+          },
+          {
+            "feature": "text:letters",
+            "term": "de",
+            "value": 0.477068
+          },
+          {
+            "feature": "lexicon__subject_credential_cues",
+            "value": -0.476657
+          },
+          {
+            "feature": "headers__hdr_return_path_mismatch",
+            "value": 0.379609
+          },
+          {
+            "feature": "text:letters",
+            "term": "Ch",
+            "value": -0.149321
+          },
+          {
+            "feature": "attachments__att_count",
+            "value": -0.13546
+          },
+          {
+            "feature": "text:letters",
+            "term": "ra",
+            "value": 0.114826
+          },
+          {
+            "feature": "lexicon__body_uppercase_ratio",
+            "value": -0.114536
+          }
+        ]
+      }
+    },
     "colleague": {
       "level": "nothing",
       "main": null,
@@ -263,129 +395,6 @@
           }
         ]
       }
-    },
-    "newsletter": {
-      "level": "doubt",
-      "main": "link-elsewhere-1",
-      "evidence": [
-        {
-          "id": "link-elsewhere-1",
-          "strength": "weak",
-          "finding": {
-            "kind": "link-elsewhere",
-            "shown": "velo.example",
-            "host": "suivi.courrier.example"
-          }
-        },
-        {
-          "id": "remote-image-1",
-          "strength": "weak",
-          "finding": {
-            "kind": "remote-image",
-            "host": "pixel.courrier.example"
-          }
-        }
-      ],
-      "sheet": {
-        "from": {
-          "name": "La Gazette du vélo",
-          "host": "velo.example"
-        },
-        "subject": "Cinq cols à grimper ce printemps",
-        "date": "2027-01-14T07:00:12+01:00",
-        "blocks": [
-          {
-            "type": "image",
-            "host": "pixel.courrier.example",
-            "evidence": "remote-image-1"
-          },
-          {
-            "type": "paragraph",
-            "segments": [
-              {
-                "text": "La neige fond et les routes rouvrent. On a choisi cinq cols faciles d'accès en train, avec la carte et le dénivelé de chacun."
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "segments": [
-              {
-                "text": "www.velo.example/cols",
-                "leadsTo": "suivi.courrier.example",
-                "evidence": "link-elsewhere-1"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "segments": [
-              {
-                "text": "Bonne route,\nL'équipe de la Gazette"
-              }
-            ]
-          }
-        ]
-      },
-      "fingerprint": "65a566f6bbea38988a74f66d58959051",
-      "details": {
-        "score": 0.306784,
-        "margin": -1.136633,
-        "contributions": [
-          {
-            "feature": "urls__url_anchor_mismatches",
-            "value": 1.372796
-          },
-          {
-            "feature": "text:link",
-            "value": -1.29871
-          },
-          {
-            "feature": "headers__hdr_return_path_mismatch",
-            "value": -0.892595
-          },
-          {
-            "feature": "text:letters",
-            "term": "de",
-            "value": 0.686626
-          },
-          {
-            "feature": "lexicon__body_credential_cues",
-            "value": -0.652884
-          },
-          {
-            "feature": "lexicon__subject_credential_cues",
-            "value": -0.624
-          },
-          {
-            "feature": "urls__url_max_host_entropy",
-            "value": -0.612685
-          },
-          {
-            "feature": "urls__url_keyword_hits",
-            "value": -0.554343
-          },
-          {
-            "feature": "text:letters",
-            "term": "ent",
-            "value": 0.341131
-          },
-          {
-            "feature": "text:letters",
-            "term": "a",
-            "value": -0.2481
-          },
-          {
-            "feature": "text:letters",
-            "term": "te",
-            "value": 0.230317
-          },
-          {
-            "feature": "headers__hdr_message_id_domain_mismatch",
-            "value": -0.149033
-          }
-        ]
-      }
     }
   },
   "en": {
@@ -399,7 +408,7 @@
           "finding": {
             "kind": "brand-mismatch",
             "brand": "PayPal",
-            "address": "alerte@secure-paypal.example"
+            "address": "alert@secure-paypal.example"
           }
         },
         {
@@ -511,7 +520,7 @@
           }
         ]
       },
-      "fingerprint": "89794604c0f372e32308ff56b609f16d",
+      "fingerprint": "7f5926503323f005ecdd693420a42d3e",
       "details": {
         "score": 0.999928,
         "margin": 12.920543,
@@ -570,6 +579,140 @@
             "feature": "text:letters",
             "term": "noti",
             "value": 0.224814
+          }
+        ]
+      }
+    },
+    "parcel": {
+      "level": "doubt",
+      "main": "link-elsewhere-1",
+      "evidence": [
+        {
+          "id": "link-elsewhere-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "link-elsewhere",
+            "shown": "suivi-livraison.example",
+            "host": "r.paiement-colis.example"
+          }
+        },
+        {
+          "id": "deadline-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "deadline",
+            "hours": 48
+          }
+        }
+      ],
+      "sheet": {
+        "from": {
+          "name": "Parcel Tracking",
+          "host": "suivi-livraison.example"
+        },
+        "subject": "Your parcel is waiting at the depot",
+        "date": "2027-01-14T16:20:08+01:00",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Hello,"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "Your parcel could not be delivered today. Please choose a new time slot and pay the £1.90 fee "
+              },
+              {
+                "text": "within 48 hours",
+                "evidence": "deadline-1"
+              },
+              {
+                "text": ", or it will be sent back."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "www.suivi-livraison.example/creneau",
+                "leadsTo": "r.paiement-colis.example",
+                "evidence": "link-elsewhere-1"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "segments": [
+              {
+                "text": "The delivery team"
+              }
+            ]
+          }
+        ]
+      },
+      "fingerprint": "c8f547788c77d133080e5058a6d6bb68",
+      "details": {
+        "score": 0.970464,
+        "margin": 4.709308,
+        "contributions": [
+          {
+            "feature": "urls__url_max_host_entropy",
+            "value": 1.37116
+          },
+          {
+            "feature": "urls__url_anchor_mismatches",
+            "value": 0.972688
+          },
+          {
+            "feature": "text:link",
+            "value": -0.943386
+          },
+          {
+            "feature": "lexicon__body_credential_cues",
+            "value": -0.55375
+          },
+          {
+            "feature": "lexicon__subject_credential_cues",
+            "value": -0.488123
+          },
+          {
+            "feature": "urls__url_keyword_hits",
+            "value": -0.484974
+          },
+          {
+            "feature": "text:letters",
+            "term": "de",
+            "value": 0.372634
+          },
+          {
+            "feature": "text:letters",
+            "term": "a",
+            "value": -0.323244
+          },
+          {
+            "feature": "text:letters",
+            "term": "pay",
+            "value": 0.320724
+          },
+          {
+            "feature": "headers__hdr_return_path_mismatch",
+            "value": 0.266337
+          },
+          {
+            "feature": "text:letters",
+            "term": "me",
+            "value": -0.264082
+          },
+          {
+            "feature": "text:letters",
+            "term": "team",
+            "value": 0.262012
           }
         ]
       }
@@ -677,130 +820,6 @@
             "feature": "text:letters",
             "term": "ev",
             "value": -0.210371
-          }
-        ]
-      }
-    },
-    "newsletter": {
-      "level": "nothing",
-      "main": "link-elsewhere-1",
-      "evidence": [
-        {
-          "id": "link-elsewhere-1",
-          "strength": "weak",
-          "finding": {
-            "kind": "link-elsewhere",
-            "shown": "velo.example",
-            "host": "suivi.courrier.example"
-          }
-        },
-        {
-          "id": "remote-image-1",
-          "strength": "weak",
-          "finding": {
-            "kind": "remote-image",
-            "host": "pixel.courrier.example"
-          }
-        }
-      ],
-      "sheet": {
-        "from": {
-          "name": "The Bike Gazette",
-          "host": "velo.example"
-        },
-        "subject": "Five passes to climb this spring",
-        "date": "2027-01-14T07:00:12+01:00",
-        "blocks": [
-          {
-            "type": "image",
-            "host": "pixel.courrier.example",
-            "evidence": "remote-image-1"
-          },
-          {
-            "type": "paragraph",
-            "segments": [
-              {
-                "text": "The snow is melting and the roads are open again. We picked five passes you can reach by train, with a map and the climb for each."
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "segments": [
-              {
-                "text": "www.velo.example/cols",
-                "leadsTo": "suivi.courrier.example",
-                "evidence": "link-elsewhere-1"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "segments": [
-              {
-                "text": "Enjoy the ride,\nThe Gazette team"
-              }
-            ]
-          }
-        ]
-      },
-      "fingerprint": "9f4ca59d588904e05b2c6d6fa0a6162e",
-      "details": {
-        "score": 0.112374,
-        "margin": -2.835188,
-        "contributions": [
-          {
-            "feature": "urls__url_anchor_mismatches",
-            "value": 1.358777
-          },
-          {
-            "feature": "text:link",
-            "value": -1.146466
-          },
-          {
-            "feature": "headers__hdr_return_path_mismatch",
-            "value": -0.777143
-          },
-          {
-            "feature": "lexicon__body_credential_cues",
-            "value": -0.667064
-          },
-          {
-            "feature": "text:letters",
-            "term": "ch",
-            "value": -0.590935
-          },
-          {
-            "feature": "urls__url_keyword_hits",
-            "value": -0.590085
-          },
-          {
-            "feature": "lexicon__subject_credential_cues",
-            "value": -0.586763
-          },
-          {
-            "feature": "text:letters",
-            "term": "team",
-            "value": 0.483873
-          },
-          {
-            "feature": "urls__url_max_host_entropy",
-            "value": -0.452002
-          },
-          {
-            "feature": "text:letters",
-            "term": "a",
-            "value": -0.186844
-          },
-          {
-            "feature": "text:letters",
-            "term": "The",
-            "value": -0.179997
-          },
-          {
-            "feature": "text:letters",
-            "term": "tea",
-            "value": 0.151838
           }
         ]
       }

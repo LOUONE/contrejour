@@ -24,6 +24,7 @@ words stay in place while the hole travels.
 - Choosing a piece of evidence, by click or keyboard, moves the sun to its passage. Choosing a
   passage marks its evidence in the list.
 - `L` or the button lights the whole sheet.
+- The handle stays above the light button. A sheet is never shorter than 300 px, so there is room.
 - The sunrise plays once. A pointer, a touch, a key or the wheel finishes it at once.
 
 ## The scene
@@ -53,7 +54,7 @@ sheet. The reasons are in [ADR 0004](adr/0004-draw-the-scene-without-a-library.m
 - The list of the session holds 20 emails, in memory only. A file that is not in the list is counted in
   the line under the button.
 - The line under the button says one thing at a time: reading, then a browser that cannot, then files
-  left out, then no network, then the promise about privacy.
+  left out, then no network, then the counter of requests or the promise about privacy.
 
 ## When there is no email to show
 
@@ -69,6 +70,33 @@ file that ends in `.msg` and starts like an Outlook file gets its own message.
 At the level `nothing` with a list that is not empty, "Nothing suspicious found" would be wrong. The title
 is "Not enough clues", with the same ring.
 
-## Not done yet
+## The two pages
 
-The technical details and the counter of requests.
+`#eml` says how to get an .eml file, and `#method` what the program does and misses. They are views of one
+page, so nothing loads. Any other hash is the main screen.
+
+- The main screen is hidden, not removed. Coming back finds the same email, the same list, the same
+  scroll position, and the focus on the link that was used.
+- On arrival, the focus goes to the title, the page starts at the top, and the title of the document
+  changes. The key `L` does nothing there.
+- A file dropped on one of the pages opens on the main screen.
+- Their texts are in `web/src/pages`, one file per language. The results come from
+  [`core.json`](reports/core.json) at build time.
+- Their links leave the site, in the same tab, without a referrer. A link of an email is still never a
+  link here.
+
+## The technical details
+
+The score, the two thresholds, and the six features that weighed the most. A feature can weigh because
+something is missing, so its name says what is looked at, never what was found. An example was read at
+build time, so it has no reading time, and the page says so.
+
+## The counter of requests
+
+Once a file of the reader is shown, the promise about privacy gives way to a measure: the time of the
+analysis, and the number of requests since the file was given. The page counts everything that the browser
+reports to it, and adds what the worker reports about itself. `data:` and `blob:` URLs are not requests
+over the network.
+
+It is a witness, not a guard: code that wanted to hide could also change the counter. The policy of the
+page is the guard, and [zero-network.md](reports/zero-network.md) has the proof.

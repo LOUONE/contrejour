@@ -6,6 +6,7 @@ import {
   easeOut,
   feather,
   HORIZON,
+  onlyHeader,
   type TextBoxes,
   textBands,
   WATER_SETTLES,
@@ -36,6 +37,8 @@ const ALL_LIT_MS = 700;
 const LONGEST_WAIT_MS = 1500;
 /** Above two pixels per CSS pixel, a phone works more and the eye sees no difference. */
 const MAX_PIXEL_RATIO = 2;
+/** Behind one of the two pages, the sun does not move. Shares of the page, then of the window. */
+const PAGE_SUN = { x: 0.22, y: 0.45 };
 /** The boat sails in the margin beside the sheet, when there is one. */
 const ROOM_FOR_BOAT = 90;
 /** The page counts as scrolling for this long after each scroll event. */
@@ -55,6 +58,8 @@ type Layout = {
   bands: number[];
   feather: number[];
   wide: boolean;
+  /** The sheet is hidden, because one of the two pages is open. */
+  isPage: boolean;
   /** The blank margin at the bottom of the sheet, which holds the watermark. */
   markHeight: number;
 };
@@ -180,10 +185,12 @@ export class Scene {
 
   #draw(sun: Sun, drawWorld: boolean): void {
     this.#layout ??= this.#measure();
-    const { width, height, sheet, bands, feather, wide, markHeight } = this.#layout;
+    const { width, height, sheet, bands, feather, wide, isPage, markHeight } = this.#layout;
     if (!width || !height || !sheet.width || !sheet.height) return;
     const ratio = Math.min(devicePixelRatio, MAX_PIXEL_RATIO);
-    const light = { x: sheet.x + sun.light.x, y: sheet.y + sun.light.y };
+    const light = isPage
+      ? { x: sheet.x + sheet.width * PAGE_SUN.x, y: height * PAGE_SUN.y }
+      : { x: sheet.x + sun.light.x, y: sheet.y + sun.light.y };
     const shared = {
       uWindow: [width, height],
       uHorizon: height * HORIZON,
@@ -209,7 +216,7 @@ export class Scene {
       this.#worldDrawn = true;
     }
 
-    if (sheet.bottom < 0 || sheet.top > height) return;
+    if (isPage || sheet.bottom < 0 || sheet.top > height) return;
     this.#updateMark(sheet.width, markHeight);
     this.#paper.draw(sheet.width, sheet.height, ratio, {
       ...shared,
@@ -223,6 +230,7 @@ export class Scene {
 
   #measure(): Layout {
     const { world, sheet } = this.#parts;
+    const page = document.querySelector('.leaf');
     const wide = wideScreen.matches;
     const print = sheet.querySelector('.print');
     const boxes: TextBoxes = {
@@ -232,13 +240,15 @@ export class Scene {
       examples: boxOf('.examples'),
       findings: boxOf('.findings'),
     };
+    const texts = page ? onlyHeader(boxes) : boxes;
     return {
       width: world.clientWidth,
       height: world.clientHeight,
-      sheet: sheet.getBoundingClientRect(),
-      bands: textBands(boxes, wide),
-      feather: feather(boxes, wide),
+      sheet: (page ?? sheet).getBoundingClientRect(),
+      bands: textBands(texts, wide),
+      feather: feather(texts, wide),
       wide,
+      isPage: page !== null,
       markHeight: print ? Number.parseFloat(getComputedStyle(print).paddingBottom) : 1,
     };
   }

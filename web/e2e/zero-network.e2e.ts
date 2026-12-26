@@ -36,8 +36,8 @@ async function useNormally(browserType: BrowserType, offline: boolean): Promise<
 
   await browser.setOffline(offline);
   const subject = page.locator('.front .subject');
-  await page.getByRole('button', { name: fr.exampleNames.newsletter }).click();
-  await expect(subject).toHaveText('Cinq cols à grimper ce printemps');
+  await page.getByRole('button', { name: fr.exampleNames.parcel }).click();
+  await expect(subject).toHaveText('Votre colis attend au dépôt');
   await page.locator('input[type="file"]').setInputFiles({
     name: 'test.eml',
     mimeType: 'message/rfc822',

@@ -36,7 +36,7 @@ export function Letter({ report, strings, selected, onSelect, parts }: Props) {
     report ? (
       <Sheet report={report} strings={strings} passages={{ ...passages, lit }} />
     ) : (
-      <div className="print blank" />
+      <div className="print" />
     );
 
   return (

@@ -17,6 +17,8 @@ const email = (id: number): OpenedEmail => ({
   id,
   name: `${id}.eml`,
   report: examples.en.colleague,
+  ms: 6,
+  openedAt: 0,
 });
 const reading = (id: number, skipped = 0): Action => ({ type: 'reading', id, skipped });
 const read = (id: number): Action => ({ type: 'read', email: email(id) });
@@ -62,10 +64,10 @@ describe('reduce', () => {
   });
 
   it('does not take the screen back from an example', () => {
-    const state = run([reading(1), { type: 'show-example', name: 'newsletter' }, read(1)]);
+    const state = run([reading(1), { type: 'show-example', name: 'parcel' }, read(1)]);
     expect(state.view).toEqual({
       step: 'shown',
-      source: { kind: 'example', name: 'newsletter' },
+      source: { kind: 'example', name: 'parcel' },
     });
     expect(ids(state)).toEqual([1]);
   });

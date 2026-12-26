@@ -5,6 +5,13 @@ export type Language = 'fr' | 'en';
 
 const NBSP = '\u00a0';
 
+/** A time in milliseconds. The clock of a browser is not precise enough to say more under 1. */
+const durationIn = (ms: number, lessThan: string) =>
+  ms < 1 ? `${lessThan} 1${NBSP}ms` : `${Math.round(ms)}${NBSP}ms`;
+
+/** A decimal number in French. */
+const comma = (value: number, digits: number) => value.toFixed(digits).replace('.', ',');
+
 /** A link can show nothing (a picture), or already show the numbers it leads to. */
 const showsAName = ({ shown, host }: { shown: string; host: string }) =>
   shown !== '' && !shown.includes(host);
@@ -20,8 +27,8 @@ const fr = {
   examples: "Emails d'exemple",
   exampleNames: {
     paypal: 'Le faux PayPal',
+    parcel: 'Le colis',
     colleague: 'Le collègue',
-    newsletter: 'La newsletter',
   },
   holdToLight: 'Mettre à contrejour',
   layFlat: 'Reposer à plat',
@@ -35,6 +42,16 @@ const fr = {
   openFile: 'Ouvrir un email (.eml)',
   dropHere: 'Dépose-le ici',
   privacy: `ou dépose-le n'importe où sur la page. Il reste sur ton appareil${NBSP}: une fois la page ouverte, coupe le wifi, ça marche pareil.`,
+  whereIsTheFile: `Où trouver ce fichier${NBSP}?`,
+  links: {
+    eml: 'Trouver le fichier .eml',
+    method: 'Méthode et limites',
+    source: 'Code source',
+  },
+  /** In the place of the promise about privacy, once a file is shown. */
+  readHere: (ms: number, requests: number) =>
+    `Lu sur ton appareil en ${durationIn(ms, 'moins de')}. Requêtes réseau depuis${NBSP}: ${requests}.`,
+  openYours: 'Ouvrir le tien',
   /** In the place of the button when the browser cannot run the core. */
   cannotOpen: 'Lecture impossible ici',
   cannotRead: "Ton navigateur ne peut pas lancer l'analyse. Les exemples marchent toujours.",
@@ -113,6 +130,76 @@ const fr = {
       act: 'Ouvre cette page dans un autre navigateur. Ici, les exemples marchent toujours.',
     },
   } satisfies Record<FailureReason, FailureTexts>,
+  details: {
+    title: 'Détails techniques',
+    score: (score: number, low: number, high: number) =>
+      `Score du modèle${NBSP}: ${comma(score, 3)}. Seuils${NBSP}: ${comma(low, 3)} et ${comma(high, 3)}.`,
+    neverEnough: 'Ce score ne suffit jamais à donner un avertissement.',
+    weights: 'Ce qui a pesé le plus',
+    away: 'éloigne du phishing',
+    towards: 'pousse vers le phishing',
+    /** For screen readers: the length of a bar. */
+    weight: (value: number) => `poids ${comma(value, 2)}`,
+    readIn: (ms: number) => `Lu en ${durationIn(ms, 'moins de')} sur cet appareil.`,
+    readAtBuild: 'Exemple lu par le même programme quand la page a été construite.',
+    /**
+     * Every feature of the model. The value can be zero, and "no link" weighs too, so a name says what is
+     * looked at, never what was found. The model only knows English words of urgency and of accounts.
+     */
+    features: {
+      headers__hdr_from_missing: "Présence d'une adresse d'expéditeur",
+      headers__hdr_reply_to_present: "Présence d'une adresse de réponse",
+      headers__hdr_reply_to_mismatch: "Adresse de réponse, comparée à l'expéditeur",
+      headers__hdr_return_path_mismatch: "Adresse de retour des erreurs, comparée à l'expéditeur",
+      headers__hdr_display_name_has_address: "Présence d'une adresse email dans le nom affiché",
+      headers__hdr_display_name_domain_mismatch:
+        "Site cité dans le nom affiché, comparé à l'expéditeur",
+      headers__hdr_display_name_brand_mismatch:
+        "Marque citée dans le nom affiché, comparée à l'expéditeur",
+      headers__hdr_message_id_missing: "Présence d'un identifiant de message",
+      headers__hdr_message_id_domain_mismatch:
+        "Domaine de l'identifiant du message, comparé à l'expéditeur",
+      headers__hdr_date_missing: "Présence d'une date",
+      attachments__att_count: 'Nombre de fichiers joints',
+      attachments__att_risky_extension:
+        'Nombre de fichiers joints qui peuvent lancer un programme ou ouvrir une page',
+      attachments__att_archive: "Nombre d'archives jointes, comme .zip",
+      attachments__att_double_extension:
+        'Nombre de fichiers joints à double extension, comme .pdf.exe',
+      attachments__att_type_mismatch:
+        'Nombre de fichiers joints dont le contenu contredit le nom ou le type',
+      urls__url_count: 'Nombre de liens',
+      urls__url_distinct_domains: 'Nombre de domaines différents dans les liens',
+      urls__url_ip_hosts: 'Nombre de liens vers une suite de nombres',
+      urls__url_max_host_entropy: "À quel point les noms de sites des liens ont l'air aléatoires",
+      urls__url_max_subdomain_depth: 'Nombre de sous-domaines dans les liens',
+      urls__url_punycode_hosts:
+        "Nombre de liens vers un nom avec des accents ou des lettres d'un autre alphabet",
+      urls__url_userinfo: 'Nombre de liens avec un @ devant le nom du site',
+      urls__url_shorteners: 'Nombre de liens raccourcis',
+      urls__url_suspicious_tlds:
+        'Nombre de liens vers une fin de domaine que le phishing utilise souvent, comme .top',
+      urls__url_nonstandard_ports: 'Nombre de liens avec un port inhabituel',
+      urls__url_keyword_hits: 'Nombre de liens avec un mot comme login ou verify',
+      urls__url_anchor_mismatches: "Nombre de liens qui affichent le nom d'un autre site",
+      lexicon__body_urgency_cues: "Expressions d'urgence en anglais, dans le texte",
+      lexicon__body_credential_cues:
+        'Mots anglais sur les comptes et les mots de passe, dans le texte',
+      lexicon__body_uppercase_ratio: 'Part de majuscules dans le texte',
+      lexicon__body_exclamation_ratio: "Part de points d'exclamation dans le texte",
+      lexicon__subject_urgency_cues: "Expressions d'urgence en anglais, dans l'objet",
+      lexicon__subject_credential_cues:
+        "Mots anglais sur les comptes et les mots de passe, dans l'objet",
+      lexicon__subject_uppercase_ratio: "Part de majuscules dans l'objet",
+      lexicon__subject_exclamation_ratio: "Part de points d'exclamation dans l'objet",
+      lexicon__body_empty: "Présence d'un texte",
+      'text:word': 'Mots',
+      'text:letters': 'Lettres',
+      'text:link': 'Liens dans le texte',
+      'text:address': 'Adresses email dans le texte',
+      'text:number': 'Nombres dans le texte',
+    },
+  },
   secret: {
     password: 'ton mot de passe',
     card: 'les données de ta carte',
@@ -230,8 +317,8 @@ const en: Strings = {
   examples: 'Example emails',
   exampleNames: {
     paypal: 'Fake PayPal',
+    parcel: 'The parcel',
     colleague: 'Colleague',
-    newsletter: 'Newsletter',
   },
   holdToLight: 'Hold it to the light',
   layFlat: 'Lay it flat',
@@ -245,6 +332,15 @@ const en: Strings = {
   dropHere: 'Drop it here',
   privacy:
     'or drop it anywhere on the page. It stays on your device: once the page is open, turn the wifi off, it still works.',
+  whereIsTheFile: 'Where do I find this file?',
+  links: {
+    eml: 'Get the .eml file',
+    method: 'Method and limits',
+    source: 'Source code',
+  },
+  readHere: (ms, requests) =>
+    `Read on your device in ${durationIn(ms, 'less than')}. Network requests since: ${requests}.`,
+  openYours: 'Open yours',
   cannotOpen: 'Cannot read emails here',
   cannotRead: 'Your browser cannot run the analysis. The examples still work.',
   reading: 'Reading the email.',
@@ -313,6 +409,70 @@ const en: Strings = {
       title: 'This browser cannot read this email.',
       why: 'It blocks WebAssembly, and the analysis needs it.',
       act: 'Open this page in another browser. The examples still work here.',
+    },
+  },
+  details: {
+    title: 'Technical details',
+    score: (score, low, high) =>
+      `Model score: ${score.toFixed(3)}. Thresholds: ${low.toFixed(3)} and ${high.toFixed(3)}.`,
+    neverEnough: 'This score is never enough to raise a warning.',
+    weights: 'What weighed the most',
+    away: 'away from phishing',
+    towards: 'towards phishing',
+    weight: (value) => `weight ${value.toFixed(2)}`,
+    readIn: (ms) => `Read in ${durationIn(ms, 'less than')} on this device.`,
+    readAtBuild: 'Example read by the same program when the page was built.',
+    features: {
+      headers__hdr_from_missing: 'Whether there is a sender address',
+      headers__hdr_reply_to_present: 'Whether there is a reply address',
+      headers__hdr_reply_to_mismatch: 'Reply address, compared with the sender',
+      headers__hdr_return_path_mismatch: 'Return address for errors, compared with the sender',
+      headers__hdr_display_name_has_address: 'Whether the display name has an email address',
+      headers__hdr_display_name_domain_mismatch:
+        'Site named in the display name, compared with the sender',
+      headers__hdr_display_name_brand_mismatch:
+        'Brand named in the display name, compared with the sender',
+      headers__hdr_message_id_missing: 'Whether there is a message identifier',
+      headers__hdr_message_id_domain_mismatch:
+        'Domain of the message identifier, compared with the sender',
+      headers__hdr_date_missing: 'Whether there is a date',
+      attachments__att_count: 'Number of attached files',
+      attachments__att_risky_extension:
+        'Number of attached files that can run a program or open a page',
+      attachments__att_archive: 'Number of attached archives, such as .zip',
+      attachments__att_double_extension:
+        'Number of attached files with a double extension, such as .pdf.exe',
+      attachments__att_type_mismatch:
+        'Number of attached files whose content contradicts the name or the type',
+      urls__url_count: 'Number of links',
+      urls__url_distinct_domains: 'Number of different domains in the links',
+      urls__url_ip_hosts: 'Number of links to a string of numbers',
+      urls__url_max_host_entropy: 'How random the site names in the links look',
+      urls__url_max_subdomain_depth: 'Number of subdomains in the links',
+      urls__url_punycode_hosts:
+        'Number of links to a name with accents or letters of another alphabet',
+      urls__url_userinfo: 'Number of links with an @ before the site name',
+      urls__url_shorteners: 'Number of shortened links',
+      urls__url_suspicious_tlds:
+        'Number of links to a domain ending that phishing often uses, such as .top',
+      urls__url_nonstandard_ports: 'Number of links with an unusual port',
+      urls__url_keyword_hits: 'Number of links with a word such as login or verify',
+      urls__url_anchor_mismatches: 'Number of links that show the name of another site',
+      lexicon__body_urgency_cues: 'Urgent phrases in English, in the text',
+      lexicon__body_credential_cues: 'English words about accounts and passwords, in the text',
+      lexicon__body_uppercase_ratio: 'Share of capital letters in the text',
+      lexicon__body_exclamation_ratio: 'Share of exclamation marks in the text',
+      lexicon__subject_urgency_cues: 'Urgent phrases in English, in the subject',
+      lexicon__subject_credential_cues:
+        'English words about accounts and passwords, in the subject',
+      lexicon__subject_uppercase_ratio: 'Share of capital letters in the subject',
+      lexicon__subject_exclamation_ratio: 'Share of exclamation marks in the subject',
+      lexicon__body_empty: 'Whether there is a text',
+      'text:word': 'Words',
+      'text:letters': 'Letters',
+      'text:link': 'Links in the text',
+      'text:address': 'Email addresses in the text',
+      'text:number': 'Numbers in the text',
     },
   },
   secret: {

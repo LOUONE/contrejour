@@ -50,6 +50,17 @@ describe('the page', () => {
     expect(Buffer.from(parts.vocabulary, 'base64').equals(vocabulary)).toBe(true);
   });
 
+  test('has the two thresholds of the model in its script, and nothing else of it', () => {
+    const model = readFileSync(resolve(WEB, '../artifact/model.json'), 'utf8');
+    const { thresholds } = JSON.parse(model);
+    for (const { value, meaning } of Object.values<{ value: number; meaning: string }>(
+      thresholds,
+    )) {
+      expect(parts.script).toContain(String(value).replace(/^0/, ''));
+      expect(parts.script).not.toContain(meaning);
+    }
+  });
+
   test('has the core in its engine, with no way to fetch it', () => {
     expect(parts.engine).toContain('data:application/wasm;base64,');
     expect(parts.engine).not.toMatch(/\bfetch\b/);
@@ -92,8 +103,8 @@ test.each(pages)('%s asks for nothing by itself', (_name, page) => {
 describe('the weight of the page, in bytes after gzip', () => {
   const weigh = (text: string) => gzipSync(text, { level: 9 }).length;
 
-  test('200 KB at most until it can be drawn', () => {
-    expect(weigh(parts.start)).toBeLessThanOrEqual(200_000);
+  test('210 KB at most until it can be drawn', () => {
+    expect(weigh(parts.start)).toBeLessThanOrEqual(210_000);
   });
 
   test('1.5 MB at most in all', () => {

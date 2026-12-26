@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { translations } from '../i18n.ts';
 import type { Block, Report } from '../report.ts';
+import { Details } from './Details.tsx';
 import { EvidenceList } from './EvidenceList.tsx';
 import { Session } from './Session.tsx';
 import { Sheet } from './Sheet.tsx';
@@ -32,6 +33,14 @@ const hostile: Report = {
       finding: { kind: 'disguised-file', name: HTML, shown: 'pdf', real: ATTRIBUTE },
     },
   ],
+  details: {
+    score: 0.997,
+    margin: 5,
+    contributions: [
+      { feature: 'text:word', term: HTML, value: 2 },
+      { feature: 'text:letters', term: `${ATTRIBUTE}\u202E`, value: -1 },
+    ],
+  },
   sheet: {
     from: { name: HTML, host: ATTRIBUTE, evidence: 'sender' },
     replyTo: { address: ATTRIBUTE, evidence: 'reply' },
@@ -75,9 +84,11 @@ const parts = {
   session: renderToStaticMarkup(
     createElement(Session, {
       opened: [
-        { id: 1, name: ATTRIBUTE, report: hostile },
+        { id: 1, name: ATTRIBUTE, report: hostile, ms: 1, openedAt: 0 },
         {
           id: 2,
+          ms: 1,
+          openedAt: 0,
           name: ATTRIBUTE,
           report: { ...hostile, sheet: { ...hostile.sheet, subject: '' } },
         },
@@ -87,6 +98,9 @@ const parts = {
       onShow: nothing,
     }),
   ),
+  details: hostile.details
+    ? renderToStaticMarkup(createElement(Details, { details: hostile.details, strings, ms: 6 }))
+    : '',
   evidence: renderToStaticMarkup(
     createElement(EvidenceList, {
       report: hostile,
@@ -98,7 +112,11 @@ const parts = {
   ),
 };
 
-describe.each(Object.entries(parts))('a hostile email in the %s', (_name, markup) => {
+/** The only link among these parts is ours, and leads to one of our pages. */
+const OUR_LINK = '<a href="#eml">Get the .eml file</a>';
+
+describe.each(Object.entries(parts))('a hostile email in the %s', (_name, whole) => {
+  const markup = whole.replace(OUR_LINK, '');
   const tags = markup.match(/<[^>]*>/g)?.join('') ?? '';
 
   it('stays text', () => {
@@ -109,6 +127,19 @@ describe.each(Object.entries(parts))('a hostile email in the %s', (_name, markup
   it('never gets into a tag', () => {
     expect(tags).not.toMatch(/ (style|href|src|on\w+)=/);
     expect(tags).not.toContain('alert(1)');
+  });
+});
+
+describe('the technical details', () => {
+  it('show hidden characters, and give each weight to a screen reader', () => {
+    expect(parts.details).toContain('[U+202E]');
+    expect(parts.details).toContain(', towards phishing, weight 2.00');
+    expect(parts.details).toContain(', away from phishing, weight 1.00');
+  });
+
+  it('draw a bar on the side where it pushes', () => {
+    expect(parts.details).toContain('<rect x="0" width="100"');
+    expect(parts.details).toContain('<rect x="-50" width="50"');
   });
 });
 

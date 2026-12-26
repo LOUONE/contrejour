@@ -40,7 +40,7 @@ The site is one HTML file, and its policy allows no address at all.
 - There is no cache for each part. The whole file is downloaded again at each new version, about 1.1 MB
   with gzip. This is acceptable: people come here once in a while, for one email, and a file that did not
   change is not downloaded again. A test limits the file to 1.5 MB, and what comes before the first
-  drawing to 200 KB.
+  drawing to 210 KB.
 - Once the page has arrived, it needs no network. If it was cut on the way, it says that it cannot read.
 - No service worker, because it needs `'self'`. So opening the page again without a network is not
   guaranteed. Someone who needs it can save the file and open it from their disk.

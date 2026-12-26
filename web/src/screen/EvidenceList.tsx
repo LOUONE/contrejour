@@ -1,5 +1,6 @@
 import type { Strings } from '../i18n.ts';
 import type { Report } from '../report.ts';
+import { Address } from './Address.tsx';
 import './evidence.css';
 import { Sign } from './Sign.tsx';
 import { visible } from './visible.ts';
@@ -35,7 +36,7 @@ export function EvidenceList({ report, strings, selected, onSelect, onFocus }: P
                   <Sign level={strength === 'strong' ? 'alert' : 'doubt'} />
                   <span className="for-screen-readers">{strings.strength[strength]}, </span>
                   <span className="evidence-text">{visible(text)}</span>{' '}
-                  {value && <code>{visible(value)}</code>}
+                  {value && <Address>{value}</Address>}
                 </button>
               </li>
             );

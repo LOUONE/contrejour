@@ -34,7 +34,8 @@ export function stepTowards(from: Point, goal: Point, share: number): Point {
 
 /**
  * Moves the handle to the other side of the light when it would leave the space between min and
- * max. It keeps its side when both fit, so it does not jump back and forth, and when none fits.
+ * max. It keeps its side when both fit, so it does not jump back and forth. When none fits, as on a
+ * very short sheet, it takes the side where it goes out the least.
  */
 export function handleSide(
   side: Side,
@@ -44,10 +45,11 @@ export function handleSide(
   min: number,
   max: number,
 ): Side {
-  const fits = (candidate: Side) => {
+  /** How far the handle goes out, 0 when it fits. */
+  const outside = (candidate: Side) => {
     const centre = light + candidate * reach;
-    return centre - half >= min && centre + half <= max;
+    return Math.max(min - (centre - half), centre + half - max, 0);
   };
   const other: Side = side === 1 ? -1 : 1;
-  return !fits(side) && fits(other) ? other : side;
+  return outside(other) < outside(side) ? other : side;
 }

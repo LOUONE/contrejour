@@ -66,7 +66,17 @@ const withoutWebGL = (page: Page) =>
     } as typeof getContext;
   });
 
-const TEXTS = ['.header', '.verdict h2', '.why', '.act', '.examples', '.evidence', '.calculated'];
+const TEXTS = [
+  '.header',
+  '.verdict h2',
+  '.why',
+  '.act',
+  '.examples',
+  '.evidence',
+  '.technical',
+  '.calculated',
+  '.links',
+];
 
 /**
  * The highest relative luminance (WCAG 2) of the pixels behind the texts that are on the screen. The
@@ -180,6 +190,39 @@ for (const [name, width, height] of [
   }
 }
 
+for (const width of [390, 1440]) {
+  test(`behind a page, the sun is up and the header stays readable: ${width} px`, async ({
+    page,
+    open,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await withoutMotion(page);
+    // The page opens here, so the sheet of the email never had a size.
+    await open('', '#method');
+    await page.waitForTimeout(500);
+    expect(await brightestBehindTexts(page)).toBeLessThanOrEqual(0.11);
+    // Beside the page, on the horizon: the dawn, or the painted sky.
+    const leaf = await page.getByTestId('page').boundingBox();
+    expect(leaf?.x).toBeGreaterThan(0);
+    const picture = await capture(page);
+    const brightest = await page.evaluate(
+      async ([data, width]) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${data}`;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        const pen = canvas.getContext('2d');
+        if (!pen) throw new Error('No 2D canvas');
+        pen.drawImage(image, 0, -380);
+        const { data: rgba } = pen.getImageData(0, 0, width, 60);
+        return Math.max(...rgba.filter((_, i) => i % 4 === 0));
+      },
+      [picture, Math.floor(leaf?.x ?? 0)] as const,
+    );
+    expect(brightest).toBeGreaterThan((await scene(page)) === 'webgl' ? 120 : 20);
+  });
+}
+
 test('the lake shows between the sheet and the envelope', async ({ page, open }) => {
   await withoutMotion(page);
   await open();
@@ -272,8 +315,8 @@ const seenSun = (page: Page) =>
 test('the sun rises once', async ({ page, open }) => {
   await recordSun(page);
   await open();
-  await page.getByRole('button', { name: 'La newsletter' }).click();
-  await expectLightOn(page, spot(page, mainOf('newsletter')));
+  await page.getByRole('button', { name: 'Le colis' }).click();
+  await expectLightOn(page, spot(page, mainOf('parcel')));
   expect(await seenSun(page)).toEqual(['rising', 'up']);
 });
 

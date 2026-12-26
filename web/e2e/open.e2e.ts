@@ -1,4 +1,3 @@
-import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { TIMEOUT_MS } from '../src/analyser.ts';
 import { examples } from '../src/examples.ts';
@@ -12,8 +11,10 @@ import {
   evidence,
   expect,
   expectLightOn,
+  expectNoViolation,
   openFile,
   pretendWorker,
+  readHere,
   spot,
   test,
   textsOutside,
@@ -46,15 +47,6 @@ async function expectFailure(
   await expect(page.locator('.front')).toHaveText('');
   await expect(page.getByTestId('evidence')).toHaveCount(0);
   await expect(envelopePattern(page)).toHaveCount(0);
-}
-
-async function expectNoViolation(page: Page, state: string): Promise<void> {
-  await page.evaluate(() =>
-    Promise.all(document.getAnimations().map(({ finished }) => finished)).then(() => undefined),
-  );
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  const found = violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)]);
-  expect(found, state).toEqual([]);
 }
 
 test('a chosen file is shown, and takes the focus', async ({ page, open }) => {
@@ -104,7 +96,7 @@ test('several files: the first is shown, and all are in the list', async ({ page
   await expect(session(page).locator('.session-name')).toHaveText(['Three', 'Two', 'One']);
   await expect(subject(page)).toHaveText('One');
   await expect(session(page).nth(2)).toHaveAttribute('aria-pressed', 'true');
-  await expect(status(page)).toHaveText(fr.privacy);
+  await expect(status(page)).toHaveText(readHere(0));
 
   await dropFiles(page, [plain('Four'), { name: 'photo.png', content: 'no' }]);
   await expect(status(page)).toHaveText(fr.skipped(1));
@@ -136,14 +128,14 @@ test('two files, one after the other: the last one stays', async ({ page, open }
 
 test('the list shows an email again, without its file', async ({ page, open }) => {
   await open();
-  await openFile(page, example('newsletter.fr'));
+  await openFile(page, example('parcel.fr'));
   await openFile(page, { name: 'without-a-subject.eml', content: 'From: a@b.example\n\nHello' });
   await expect(session(page).first()).toContainText('without-a-subject.eml');
   await page.getByRole('button', { name: fr.exampleNames.paypal }).click();
   await expect(page.getByTestId('session').locator('[aria-pressed="true"]')).toHaveCount(0);
 
   await session(page).nth(1).click();
-  await expect(subject(page)).toHaveText(examples.fr.newsletter.sheet.subject);
+  await expect(subject(page)).toHaveText(examples.fr.parcel.sheet.subject);
   await expect(title(page)).toBeFocused();
   await expect(title(page)).toBeInViewport({ ratio: 1 });
   await expect(session(page)).toHaveCount(2);
@@ -221,8 +213,8 @@ test('a browser that cannot run the core', async ({ page, open }) => {
   await expect(subject(page)).toHaveText(examples.fr.paypal.sheet.subject);
   await dropFiles(page, [plain('Hello')]);
   await expectFailure(page, 'wasm-unavailable', 'Hello.eml');
-  await page.getByRole('button', { name: fr.exampleNames.newsletter }).click();
-  await expect(subject(page)).toHaveText(examples.fr.newsletter.sheet.subject);
+  await page.getByRole('button', { name: fr.exampleNames.parcel }).click();
+  await expect(subject(page)).toHaveText(examples.fr.parcel.sheet.subject);
 });
 
 test('a quick file does not say that it is being read', async ({ page, open }) => {
@@ -296,7 +288,7 @@ test('without a network, the page says so and still reads', async ({ page, open,
   await openFile(page, plain('Offline'));
   await expect(subject(page)).toHaveText('Offline');
   await context.setOffline(false);
-  await expect(status(page)).toHaveText(fr.privacy);
+  await expect(status(page)).toHaveText(readHere(0));
 });
 
 test('everything works with the keyboard', async ({ page, open, browserName }) => {
