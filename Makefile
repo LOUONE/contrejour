@@ -10,7 +10,7 @@ WASM_IN := target/wasm32-unknown-unknown/release/contrejour_wasm.wasm
 WASM_DIR := web/src/generated
 WASM_OUT := $(WASM_DIR)/contrejour_wasm_bg.wasm
 
-.PHONY: parity-raw measure-core coverage help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web examples setup-e2e e2e e2e-screen e2e-network shots share-image serve serve-lan size text check
+.PHONY: parity-raw measure-core coverage help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web examples setup-e2e e2e e2e-screen e2e-network shots share-image demo serve serve-lan size text check
 
 help:
 	@echo "contrejour, available targets:"
@@ -29,6 +29,7 @@ help:
 	@echo "  build-web  Build the site in web/dist, and the same for the host in .vercel/output"
 	@echo "  shots    Build, then write captures of the main screen to web/shots"
 	@echo "  share-image  Build, then write web/public/og.jpg, the image that goes with a link"
+	@echo "  demo     Build, then record docs/demo/contrejour.webp, the animation of the README (needs img2webp)"
 	@echo "  serve    Build, then serve the site on this machine only"
 	@echo "  serve-lan  The same, open to the local network, to test on a phone"
 	@echo "  size     Print the raw, gzip and brotli size of the WASM and of each part of the page"
@@ -104,7 +105,7 @@ test-web: build-web
 
 # Browsers stay in web/node_modules: the shared cache of Playwright belongs to other projects too.
 # `make setup` deletes web/node_modules, so run setup-e2e again after it.
-setup-e2e e2e e2e-screen e2e-network shots share-image: export PLAYWRIGHT_BROWSERS_PATH := 0
+setup-e2e e2e e2e-screen e2e-network shots share-image demo: export PLAYWRIGHT_BROWSERS_PATH := 0
 
 setup-e2e:
 	cd web && npm run setup:e2e
@@ -126,6 +127,9 @@ shots: build-web
 
 share-image: build-web
 	cd web && npm run --silent share-image
+
+demo: build-web
+	cd web && npm run --silent demo
 
 serve: build-web
 	cd web && npm run --silent serve
