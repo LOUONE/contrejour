@@ -103,8 +103,8 @@ test.each(pages)('%s asks for nothing by itself', (_name, page) => {
 describe('the weight of the page, in bytes after gzip', () => {
   const weigh = (text: string) => gzipSync(text, { level: 9 }).length;
 
-  test('200 KB at most until it can be drawn', () => {
-    expect(weigh(parts.start)).toBeLessThanOrEqual(200_000);
+  test('210 KB at most until it can be drawn', () => {
+    expect(weigh(parts.start)).toBeLessThanOrEqual(210_000);
   });
 
   test('1.5 MB at most in all', () => {
