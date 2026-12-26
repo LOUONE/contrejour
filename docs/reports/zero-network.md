@@ -9,10 +9,10 @@ headers. Its Content Security Policy (CSP) is the list of what the browser lets 
 
 ```
 default-src 'none';
-script-src 'sha256-8039mm4kFhXcDnaBOVOaCQbAk+7YR1+DR0lqSYTRABI=' 'wasm-unsafe-eval';
+script-src 'sha256-hDMyAgvubVto4iJ0TaFci+qoUcaMCa6yoVWCFAEmajo=' 'wasm-unsafe-eval';
 worker-src blob:;
 font-src data:;
-style-src 'sha256-4L7wKZBb/YKcWt0EosZCbVOrSZJUmorkc/cLdhm6HJo=';
+style-src 'sha256-9zTHTIEawrDtmmr+osSb8UxEJoEYWHwvKuYjpQDhOUQ=';
 img-src data:;
 connect-src 'none';
 form-action 'none';
@@ -171,4 +171,4 @@ In bytes:
 
 | Raw | gzip | brotli |
 | --- | --- | --- |
-| 2648605 | 1072377 | 905836 |
+| 2678332 | 1081565 | 912639 |
