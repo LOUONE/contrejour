@@ -2,7 +2,7 @@
 
 use crate::chars::{is_alpha, is_space, is_word};
 use crate::email::Email;
-use crate::scrub::first_chars_of_body;
+use crate::scrub::first_chars;
 
 /// One regex of mailguard, written as a list of parts. Each part is a list of choices, and an empty
 /// choice makes the part optional: `log ?in` is `[["log"], [" ", ""], ["in"]]`.
@@ -69,16 +69,20 @@ const CREDENTIALS: [Cue; 12] = [
 /// The features with their names, in the order of the model.
 #[must_use]
 pub fn features(email: &Email) -> Vec<(&'static str, f64)> {
-    let body = first_chars_of_body(email);
-    let subject = &email.subject;
+    features_of(&email.subject, first_chars(&email.body_text()))
+}
+
+/// The same, for a caller that already has the first characters of the body.
+#[must_use]
+pub fn features_of(subject: &str, body: &str) -> Vec<(&'static str, f64)> {
     vec![
-        ("lexicon__body_urgency_cues", cue_count(&body, &URGENCY)),
+        ("lexicon__body_urgency_cues", cue_count(body, &URGENCY)),
         (
             "lexicon__body_credential_cues",
-            cue_count(&body, &CREDENTIALS),
+            cue_count(body, &CREDENTIALS),
         ),
-        ("lexicon__body_uppercase_ratio", uppercase_ratio(&body)),
-        ("lexicon__body_exclamation_ratio", exclamation_ratio(&body)),
+        ("lexicon__body_uppercase_ratio", uppercase_ratio(body)),
+        ("lexicon__body_exclamation_ratio", exclamation_ratio(body)),
         (
             "lexicon__subject_urgency_cues",
             cue_count(subject, &URGENCY),

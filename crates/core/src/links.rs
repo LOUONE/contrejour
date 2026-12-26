@@ -70,12 +70,12 @@ fn after_scheme(text: &str) -> Option<&str> {
     after_literal(after_literal(rest, "s").unwrap_or(rest), "://")
 }
 
-fn is_in_url(c: char) -> bool {
+pub(crate) fn is_in_url(c: char) -> bool {
     !is_space(c) && !matches!(c, '<' | '>' | '"' | '\'' | '`')
 }
 
 /// Punctuation at the end belongs to the sentence, not to the URL.
-fn clean(url: &str) -> &str {
+pub(crate) fn clean(url: &str) -> &str {
     url.trim_matches(is_space)
         .trim_end_matches(['.', ',', ';', ':', '!', '?', ')', ']', '}', '\'', '"'])
 }

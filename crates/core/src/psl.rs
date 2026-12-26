@@ -43,6 +43,14 @@ pub fn registrable_domain(host: &str) -> Option<String> {
     }
 }
 
+/// Whether the last label of `host` is a top level domain of the list: `com` is, `pdf` is not.
+#[must_use]
+pub fn has_known_top_level(host: &str) -> bool {
+    let ascii = to_ascii(&casefold(host));
+    let last = ascii.rsplit('.').next().unwrap_or("");
+    children_of("").is_some_and(|all| find(all, ' ', last, |label| label).is_some())
+}
+
 /// How many labels at the end of `name` form the public suffix. An unknown top level domain is one.
 fn suffix_length(name: &str) -> usize {
     let labels = name.split('.').count();
@@ -124,7 +132,7 @@ pub(crate) fn casefold(text: &str) -> String {
 }
 
 /// Each label in its ASCII form. Like mailguard, a label that IDNA refuses stays as it is.
-fn to_ascii(name: &str) -> String {
+pub(crate) fn to_ascii(name: &str) -> String {
     if name.is_ascii() {
         return name.to_string();
     }

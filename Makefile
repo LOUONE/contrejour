@@ -4,11 +4,13 @@ SHELL := /usr/bin/env bash
 
 # Must match the version of wasm-bindgen in Cargo.toml.
 WASM_BINDGEN := 0.2.130
+# The Python project, next to this one.
+MAILGUARD ?= ../mailguard
 WASM_IN := target/wasm32-unknown-unknown/release/contrejour_wasm.wasm
 WASM_DIR := web/src/generated
 WASM_OUT := $(WASM_DIR)/contrejour_wasm_bg.wasm
 
-.PHONY: to-write parity help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web build-prototype setup-e2e e2e e2e-screen e2e-network shots serve serve-lan size text check
+.PHONY: to-write parity parity-raw measure-core help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web build-prototype setup-e2e e2e e2e-screen e2e-network shots serve serve-lan size text check
 
 help:
 	@echo "contrejour, available targets:"
@@ -19,6 +21,8 @@ help:
 	@echo "  test     Run all tests"
 	@echo \"  to-write  Run the tests of the three functions left to write"
 	@echo "  parity   Compare Rust and Python with the real model, in artifact/ (not in git)"
+	@echo "  parity-raw  Compare them on the raw validation emails of mailguard, and print totals"
+	@echo "  measure-core  Count the levels and the evidence on the same emails, and write docs/reports/core.md"
 	@echo "  setup-e2e  Download the three test browsers into web/node_modules"
 	@echo "  e2e      Build, test the main screen, then try to send data out of the prototype, in three browsers"
 	@echo "  e2e-screen, e2e-network  Only one half of e2e"
@@ -56,6 +60,16 @@ to-write:
 # The same tests as `make test`, on the real model instead of the toy one.
 parity:
 	CONTREJOUR_ARTIFACT=$(CURDIR)/artifact cargo test --locked --release -p contrejour-core
+
+# Totals only, on the validation rows of mailguard. It reads real emails, so they are on one machine only.
+# To count the Asian charsets too: make parity-raw FEATURES=contrejour-core/asian-charsets
+parity-raw:
+	cargo build --locked --release -p contrejour-cli --features "$(FEATURES)"
+	cd $(MAILGUARD) && MAILGUARD_DATA_DIR=$(HOME)/mailguard-data uv run python $(CURDIR)/scripts/parity_raw.py
+
+measure-core:
+	cargo build --locked --release -p contrejour-cli --features "$(FEATURES)"
+	cd $(MAILGUARD) && MAILGUARD_DATA_DIR=$(HOME)/mailguard-data uv run python $(CURDIR)/scripts/measure_core.py
 
 size: build-web build-prototype
 	@echo "WASM alone"
