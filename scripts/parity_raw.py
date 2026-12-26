@@ -22,7 +22,7 @@ import subprocess
 import sys
 import time
 from collections import Counter
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from email import policy
 from email.message import Message
 from email.parser import BytesParser
@@ -50,11 +50,15 @@ TOLERANCE = 1e-6
 ROUNDING = 1e-9
 
 MODEL: reader.WebReader
+ADD_CONTRIBUTIONS: Callable[..., None]
 
 
 def start_worker(artifact: Path) -> None:
     global MODEL
     MODEL = reader.load(artifact)
+    # The second way to add the margin needs it.
+    global ADD_CONTRIBUTIONS
+    ADD_CONTRIBUTIONS = reader.add_contributions
     # `predict` also explains the score, which takes nearly all the time and is not compared here.
     reader.add_contributions = lambda tree, features, out: None
 
@@ -106,15 +110,31 @@ def structured_features(email: Email) -> dict[str, float]:
     return {name: named[name] for name in MODEL.structured}
 
 
+def verdict_from_contributions(result: reader.Result) -> dict[str, bool]:
+    """The verdict of Python when the margin is the bias plus the contributions.
+
+    Rust adds them too, but `shap.rs` writes the formulas in another way, so its last digits differ
+    from these ones as well.
+    """
+    contributions: dict[int, float] = {}
+    for tree in MODEL.trees:
+        ADD_CONTRIBUTIONS(tree, result.features, contributions)
+    margin = result.bias + reader.sum_in_order([v for _, v in sorted(contributions.items())])
+    score = reader.calibrate(MODEL.calibration, reader.sigmoid(margin))
+    return {name: score > value for name, value in MODEL.thresholds.items()}
+
+
 def python_side(raw: bytes) -> dict[str, Any]:
     email = parse_email(raw)
     scrubbed = scrubbed_text(email)
     structured = structured_features(email)
     result = MODEL.predict(structured, scrubbed)
-    return {
+    row = {"score": result.score, "flagged": result.flagged}
+    # Slow, so only where the last digits decide.
+    second = verdict_from_contributions(result) if is_on_threshold(row) else result.flagged
+    return row | {
         "margin": result.margin,
-        "score": result.score,
-        "flagged": result.flagged,
+        "changes": second != result.flagged,
         "structured": structured,
         "fields": field_hashes(email, scrubbed),
         "failed": any(d.startswith("ParserFailure") for d in email.defects),
@@ -266,6 +286,8 @@ def report(
     print(f"equal verdicts at the 0.1% threshold: {percent(equal['01pct'], rows)}")
     clear = percent(elsewhere["equal"], elsewhere["all"])
     print(f"both verdicts equal, without the scores equal to a threshold: {clear}")
+    changes = percent(sum(p["changes"] for _, p, _ in both), rows - elsewhere["all"])
+    print(f"on a threshold, Python disagrees with itself when it adds the contributions: {changes}")
     print(f"rows with every field equal: {percent(rows - different_rows, rows)}")
     gaps = [(abs(p["score"] - r["score"]), abs(p["margin"] - r["margin"])) for _, p, r in both]
     same_score = sum(gap[0] <= TOLERANCE for gap in gaps)

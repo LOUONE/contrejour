@@ -5,6 +5,7 @@
 
 use std::borrow::Cow;
 
+use super::charset::Charsets;
 use super::{Unreadable, params};
 use crate::chars::is_space;
 
@@ -65,23 +66,23 @@ impl<'a> Part<'a> {
             .is_some_and(|value| params::first_word(value) == "attachment")
     }
 
-    pub fn charset(&self) -> Result<Option<String>, Unreadable> {
+    pub fn charset(&self, charsets: Charsets) -> Result<Option<String>, Unreadable> {
         let value = self.header("content-type");
-        value.map_or(Ok(None), params::charset)
+        value.map_or(Ok(None), |value| params::charset(value, charsets))
     }
 
-    fn boundary(&self) -> Result<Option<Boundary>, Unreadable> {
+    fn boundary(&self, charsets: Charsets) -> Result<Option<Boundary>, Unreadable> {
         let value = self
             .header("content-type")
             .and_then(|value| params::get(value, "boundary"));
         let Some(value) = value else {
             return Ok(None);
         };
-        let text = value.collapse()?;
+        let text = value.collapse(charsets)?;
         Ok(Some(Boundary::new(text.trim_end_matches(is_space))))
     }
 
-    pub fn filename(&self) -> Result<Option<String>, Unreadable> {
+    pub fn filename(&self, charsets: Charsets) -> Result<Option<String>, Unreadable> {
         let disposition = self.header("content-disposition");
         let name = match disposition.and_then(|value| params::get(value, "filename")) {
             Some(name) => Some(name),
@@ -89,14 +90,15 @@ impl<'a> Part<'a> {
                 .header("content-type")
                 .and_then(|value| params::get(value, "name")),
         };
-        let name = name.map(params::Value::collapse).transpose()?;
+        let name = name.map(|name| name.collapse(charsets)).transpose()?;
         Ok(name.map(|name| super::strip(&name).to_owned()))
     }
 }
 
 /// The parts of a message, itself first.
-pub(super) fn split(raw: &[u8]) -> Result<Vec<Part<'_>>, Unreadable> {
+pub(super) fn split(raw: &[u8], charsets: Charsets) -> Result<Vec<Part<'_>>, Unreadable> {
     let mut splitter = Splitter {
+        charsets,
         rest: raw,
         pushed_back: None,
         stops: Vec::new(),
@@ -160,6 +162,7 @@ struct Line<'a> {
 }
 
 struct Splitter<'a> {
+    charsets: Charsets,
     rest: &'a [u8],
     /// A line that is read again before `rest`.
     pushed_back: Option<&'a [u8]>,
@@ -230,7 +233,7 @@ impl<'a> Splitter<'a> {
                 self.read_message(&content_type, depth + 1)?;
                 None
             }
-            Some("multipart") => match part.boundary()? {
+            Some("multipart") => match part.boundary(self.charsets)? {
                 Some(boundary) => self.read_multipart(number, &boundary, &content_type, depth)?,
                 None => Some(self.read_all()),
             },

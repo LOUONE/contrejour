@@ -29,7 +29,7 @@ use std::path::Path;
 use contrejour_core::email::Email;
 use contrejour_core::html::read_html;
 use contrejour_core::model::Model;
-use contrejour_core::parse::parse_email;
+use contrejour_core::parse::parse_email_with;
 use contrejour_core::scrub::scrubbed_text;
 use contrejour_core::{attachments, headers, lexicon, urls};
 use serde_json::{Value, json};
@@ -106,7 +106,7 @@ fn read_f64(input: &mut impl Read) -> io::Result<f64> {
 }
 
 fn answer(model: &Model, request: &Request) -> Result<Value, Box<dyn Error>> {
-    let email = parse_email(&request.raw);
+    let email = parse_email_with(&request.raw, decode_asian);
     let structured = structured_features(&email, &request.from_python);
     let text = scrubbed_text(&email);
     let result = model.explain(&structured, &text)?;
@@ -121,6 +121,13 @@ fn answer(model: &Model, request: &Request) -> Result<Value, Box<dyn Error>> {
         "structured": structured,
         "fields": fields::hashes(&email, &text),
     }))
+}
+
+/// What the `TextDecoder` of a browser does: both follow the WHATWG Encoding Standard.
+fn decode_asian(label: &str, bytes: &[u8], strict: bool) -> Option<String> {
+    let encoding = encoding_rs::Encoding::for_label(label.as_bytes())?;
+    let (text, is_broken) = encoding.decode_without_bom_handling(bytes);
+    (!(strict && is_broken)).then(|| text.into_owned())
 }
 
 /// Every structured feature, with the values of Python in place of the ones that are not written yet.

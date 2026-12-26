@@ -4,6 +4,7 @@
 
 - `traps.json`: one email per trap, chosen by hand, with a name.
 - `charsets.json`: one email per charset, with one header for each byte above 127.
+- `asian.json`: Chinese, Japanese and Korean charsets.
 - `differences.json`: where Rust does not follow Python, on purpose.
 - `random.json`: emails built from pieces that matter, always the same ones.
 
@@ -78,6 +79,8 @@ SUBJECTS = [
     b"=?utf-8-sig?b?77u/YQ==?=", b"=?utf-8?b?77u/YQ==?=", b"=?UTF 8?q?=C3=A9?=", b"=?latin.1?q?=E9?=",
     b"=?-iso--8859--1-?q?=E9?=", b"=?iso-8859-8-i?q?=E0?=", b"=?cp819?q?=E9?=",
 ]
+# Found later. Not in `SUBJECTS`, because that would change every case of `random.json`.
+LATER_SUBJECTS = [b"=?latin.1?q?=C3=A9?=", b"=?iso-8859.1?q?=C3=A9?="]
 SENDERS = [
     b"", b"alice@example.org", b"<alice@example.org>", b"Alice <alice@example.org>", b"ALICE@EXAMPLE.ORG",
     b'"Alice, A." <alice@example.org>', b"Alice, A. <alice@example.org>", b"Alice", b'"Alice"', b"alice@",
@@ -213,6 +216,8 @@ def traps() -> dict[str, bytes]:
     cases = structures()
     for i, value in enumerate(SUBJECTS):
         cases[f"subject-{i}"] = subject(value)
+    for i, value in enumerate(LATER_SUBJECTS):
+        cases[f"later-subject-{i}"] = subject(value)
     for i, value in enumerate(SENDERS):
         cases[f"sender-{i}"] = sender(value)
     for i, value in enumerate(DATES):
@@ -238,18 +243,35 @@ CHARSETS = (  # noqa: SIM905
 ).split()
 
 
-def known_differences() -> dict[str, bytes]:
-    """Rust does not follow Python here. `parse_parity.rs` gives the reason for each one."""
+def asian() -> dict[str, bytes]:
+    """Chinese, Japanese and Korean charsets. Rust borrows their tables from the caller."""
     text = "\u4f60\u597d \u3053\u3093 \uc548\ub155"
-    asian = {"gb2312": text[:2], "big5": text[:2], "shift_jis": text[3:5], "euc-jp": text[3:5], "iso-2022-jp": text[3:5], "euc-kr": text[6:]}
+    letters_of = {"gb2312": text[:2], "big5": text[:2], "shift_jis": text[3:5], "euc-jp": text[3:5], "iso-2022-jp": text[3:5], "euc-kr": text[6:]}
     cases = {
         f"asian-{name}": body(b"Content-Type: text/plain; charset=" + name.encode() + b"\n", letters.encode(name))
-        for name, letters in asian.items()
+        for name, letters in letters_of.items()
     }
-    nested = b"".join(b'Content-Type: multipart/mixed; boundary="b%d"\n\n--b%d\n' % (i, i) for i in range(150))
+    half = "\u4f60".encode("gbk")
     return cases | {
+        "gbk-letter-not-in-gb2312": subject(b"=?gb2312?b?" + b64("\u9555".encode("gbk")) + b"?="),
+        "gbk": subject(b"=?gbk?b?" + b64("\u9555".encode("gbk")) + b"?="),
+        "cut-between-two-words": subject(b"=?gbk?q?=%02X?= =?gbk?q?=%02X?=" % (half[0], half[1])),
+        "broken": subject(b"=?gbk?q?a=C4?="),
+        "broken-name": attached(b"filename*=gbk''a%C4%E3%FF.pdf"),
+        "name": attached(b"filename*=big5''%A7A.pdf"),
+        "japanese-marks": body(b"Content-Type: text/plain; charset=iso-2022-jp\n", b"\x1b(B\x1b$B$3\x1b(B\x1b$B$s\x1b(B.\n"),
+        "two-lines": subject(b"=?iso-2022-jp?b?" + b64("\u3053".encode("iso-2022-jp")) + b"?=\n =?iso-2022-jp?b?" + b64("\u3093".encode("iso-2022-jp")) + b"?="),
+    }
+
+
+def known_differences() -> dict[str, bytes]:
+    """Rust does not follow Python here. `parse_parity.rs` gives the reason for each one."""
+    nested = b"".join(b'Content-Type: multipart/mixed; boundary="b%d"\n\n--b%d\n' % (i, i) for i in range(150))
+    return {
         "rare-cp437": body(b"Content-Type: text/plain; charset=cp437\n", b"caf\x82"),
         "rare-utf-32": body(b"Content-Type: text/plain; charset=utf-32\n", "caf\u00e9".encode("utf-32")),
+        "asian-rare-letter": subject(b"=?shift_jis?b?" + b64(b"\x81\x91") + b"?="),
+        "asian-korean-in-pieces": subject(b"=?euc-kr?b?" + b64("\uac02".encode("euc-kr")) + b"?="),
         "name-in-broken-utf-7": attached(b"filename*=utf-7''+!Ok-"),
         "deeper-than-100": HEAD + nested + b"\nbottom\n",
     }
@@ -333,6 +355,7 @@ def main() -> None:
     rng = random.Random(20261226)
     write("traps.json", traps())
     write("charsets.json", charsets())
+    write("asian.json", asian())
     write("differences.json", known_differences())
     write("random.json", {f"random-{i}": random_mail(rng) for i in range(RANDOM_CASES)})
 
