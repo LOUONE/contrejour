@@ -187,6 +187,8 @@ Meaning always has a shape as well as a colour:
 - **Sunrise**, once, when the page opens. From blue night to dawn, the light crosses the sheet and
   stops on the main evidence. Any gesture finishes it at once.
 - **The sun follows** the pointer with a short delay, like something heavy.
+- **On a phone, a small sun** is the handle of the light. It mixes with the ink under it, so it never hides
+  a word.
 - **The lake moves only when the sun moves**, and settles three seconds later. At rest the page draws
   nothing at all, which is also good for the battery.
 - With `prefers-reduced-motion`: no sunrise, no ripples, the sun is simply where it should be.
