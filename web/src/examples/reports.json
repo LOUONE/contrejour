@@ -408,7 +408,7 @@
           "finding": {
             "kind": "brand-mismatch",
             "brand": "PayPal",
-            "address": "alerte@secure-paypal.example"
+            "address": "alert@secure-paypal.example"
           }
         },
         {
@@ -520,7 +520,7 @@
           }
         ]
       },
-      "fingerprint": "89794604c0f372e32308ff56b609f16d",
+      "fingerprint": "7f5926503323f005ecdd693420a42d3e",
       "details": {
         "score": 0.999928,
         "margin": 12.920543,
