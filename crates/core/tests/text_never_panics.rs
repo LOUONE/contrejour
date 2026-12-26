@@ -180,6 +180,9 @@ fn long_hostile_texts_are_fast() {
 /// 100 KB hide a loop that only compares or searches bytes, because the processor does it very fast.
 /// `strip_suffix` once per attribute was such a loop: 2 MB took most of a minute, and now takes a
 /// fraction of a second.
+///
+/// The test compares two lengths, so the speed of the machine does not matter. A text 8 times longer
+/// takes about 8 times longer. With a loop inside a loop, it takes 64 times longer.
 #[test]
 fn many_small_steps_in_a_longer_text() {
     for (start, piece) in [
@@ -188,9 +191,14 @@ fn many_small_steps_in_a_longer_text() {
         ("", "www.a "),
         ("", "&amp;"),
     ] {
-        let text = start.to_owned() + &piece.repeat(2_000_000 / piece.len());
-        let clock = Instant::now();
-        let _ = urls_in_html(&text);
-        assert!(clock.elapsed() < Duration::from_secs(8), "{piece:?}");
+        let time = |length: usize| {
+            let text = start.to_owned() + &piece.repeat(length / piece.len());
+            let clock = Instant::now();
+            let _ = urls_in_html(&text);
+            clock.elapsed()
+        };
+        let short = time(250_000);
+        let long = time(2_000_000);
+        assert!(long < short * 24, "{piece:?}: {short:?}, then {long:?}");
     }
 }

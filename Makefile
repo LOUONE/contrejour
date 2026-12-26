@@ -10,7 +10,7 @@ WASM_IN := target/wasm32-unknown-unknown/release/contrejour_wasm.wasm
 WASM_DIR := web/src/generated
 WASM_OUT := $(WASM_DIR)/contrejour_wasm_bg.wasm
 
-.PHONY: to-write parity parity-raw measure-core help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web build-prototype setup-e2e e2e e2e-screen e2e-network shots serve serve-lan size text check
+.PHONY: to-write parity parity-raw measure-core coverage help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web build-prototype setup-e2e e2e e2e-screen e2e-network shots serve serve-lan size text check
 
 help:
 	@echo "contrejour, available targets:"
@@ -23,6 +23,7 @@ help:
 	@echo "  parity   Compare Rust and Python with the real model, in artifact/ (not in git)"
 	@echo "  parity-raw  Compare them on the raw validation emails of mailguard, and print totals"
 	@echo "  measure-core  Count the levels and the evidence on the same emails, and write docs/reports/core.md"
+	@echo "  coverage  Count the lines of the core that its tests run (needs rustup component add llvm-tools)"
 	@echo "  setup-e2e  Download the three test browsers into web/node_modules"
 	@echo "  e2e      Build, test the main screen, then try to send data out of the prototype, in three browsers"
 	@echo "  e2e-screen, e2e-network  Only one half of e2e"
@@ -69,6 +70,9 @@ parity-raw:
 measure-core:
 	cargo build --locked --release -p contrejour-cli --features "$(FEATURES)"
 	cd $(MAILGUARD) && MAILGUARD_DATA_DIR=$(HOME)/mailguard-data uv run python $(CURDIR)/scripts/measure_core.py
+
+coverage:
+	python3 scripts/coverage_core.py
 
 size: build-web build-prototype
 	@echo "WASM alone"
