@@ -2,11 +2,12 @@
 
     cd ../mailguard && uv run python ../contrejour/scripts/make_address_vectors.py
 
-One file per function, one `[input, output]` per line. The traps chosen by hand come first, then random
-texts built from pieces that matter, always the same ones. Nothing here comes from a real email.
+One file per function, one `[input, output]` per line. The traps chosen by hand come first, then
+random texts built from pieces that matter, always the same ones. Nothing here comes from a real
+email.
 
-`shannon_entropy` and `brand_mismatch` are missing on purpose: they are not written yet, and they have their
-own tests.
+`shannon_entropy` and `brand_mismatch` are missing on purpose: they are not written yet, and they have
+their own tests.
 """
 
 from __future__ import annotations
@@ -275,8 +276,19 @@ def address_vectors(maker: Maker) -> None:
     hosts = HOSTS + folding_hosts() + suffix_hosts(maker) + maker.texts(HOST_PIECES, 2000, 9)
     write("registrable_domain", psl.registrable_domain, hosts)
 
-    targets = ["https://paypal.com/x", "http://evil.example", "http://192.0.2.1", "mailto:a@b.example"]
-    texts = [*NAMES, "www.paypal.com", "192.0.2.1", "Go to https://PAYPAL.com/login", "evil.example"]
+    targets = [
+        "https://paypal.com/x",
+        "http://evil.example",
+        "http://192.0.2.1",
+        "mailto:a@b.example",
+    ]
+    texts = [
+        *NAMES,
+        "www.paypal.com",
+        "192.0.2.1",
+        "Go to https://PAYPAL.com/login",
+        "evil.example",
+    ]
     pairs = [(target, text) for target in targets for text in texts]
     pairs += [(maker.pick(URLS), maker.pick(texts)) for _ in range(400)]
     write(
@@ -296,14 +308,25 @@ def address_vectors(maker: Maker) -> None:
 
 def header_vectors(maker: Maker) -> None:
     known = [address for address in ADDRESSES if address is not None]
-    write("domain_of", headers.domain_of, known + maker.texts([*HOST_PIECES, "@", ">", " "], 500, 7))
+    write(
+        "domain_of", headers.domain_of, known + maker.texts([*HOST_PIECES, "@", ">", " "], 500, 7)
+    )
     domains = [None, "", "a.example", "b.example"]
     write("differs", headers.differs, [(one, other) for one in domains for other in domains])
     names = NAMES + maker.texts(NAME_PIECES, 1500, 10)
     write("display_name_domains", headers.display_name_domains, names)
     write("brands_in", headers.brands_in, names)
 
-    ids = [None, "", "<a@b.example>", "a@c.example", "<>", "<a>", "< a@mail.b.example >", "<b.example>"]
+    ids = [
+        None,
+        "",
+        "<a@b.example>",
+        "a@c.example",
+        "<>",
+        "<a>",
+        "< a@mail.b.example >",
+        "<b.example>",
+    ]
     fields = {
         "from_name": [None, *names],
         "from_address": ADDRESSES,
@@ -339,7 +362,19 @@ def file_vectors(maker: Maker) -> None:
     groups = [[maker.pick(files) for _ in range(maker.random.randint(0, 6))] for _ in range(300)]
     write("attachment_features", attachment_features, groups)
 
-    pieces = [b" ", b"\n", b"\xef", b"\xbb", b"\xbf", b"<", b"<html", b"<BODY", b"MZ", b"PK", b"\x03\x04"]
+    pieces = [
+        b" ",
+        b"\n",
+        b"\xef",
+        b"\xbb",
+        b"\xbf",
+        b"<",
+        b"<html",
+        b"<BODY",
+        b"MZ",
+        b"PK",
+        b"\x03\x04",
+    ]
     mixed = [
         b"".join(maker.random.choices(pieces, k=maker.random.randint(1, 6))) for _ in range(300)
     ]
