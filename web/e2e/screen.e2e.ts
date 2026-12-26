@@ -1,83 +1,28 @@
 import AxeBuilder from '@axe-core/playwright';
-import { test as base, expect, type Locator, type Page } from '@playwright/test';
-import { type RunningServer, startServer } from '../server/serve.ts';
+import type { Page } from '@playwright/test';
 import { translations } from '../src/i18n.ts';
+import {
+  ARRIVES,
+  centre,
+  evidence,
+  expect,
+  expectLightOn,
+  light,
+  spot,
+  test,
+  withoutMotion,
+} from './screen.ts';
 
 // The main screen, as it is deployed: web/dist, with the headers of vercel.json.
 
 const { fr } = translations;
 
-/**
- * These tests check where the light goes, not how fast. On the machine of the CI, which has no
- * graphics card, a WebKit that has just started can need 3 seconds for its very first frame.
- */
-const ARRIVES = { timeout: 15_000 };
-
-type Fixtures = {
-  site: RunningServer;
-  /** Opens the screen, in French unless the query says otherwise. Waits until the lamp is on. */
-  open: (query?: string) => Promise<void>;
-};
-
-const test = base.extend<Fixtures>({
-  // Playwright needs the braces, even empty.
-  // biome-ignore lint/correctness/noEmptyPattern: see above.
-  site: async ({}, use) => {
-    const site = await startServer({ port: 0 });
-    await use(site);
-    await site.close();
-  },
-  open: async ({ page, site }, use) => {
-    // A violation of the CSP is a console error too.
-    const errors: string[] = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (message) => {
-      if (message.type() === 'error') errors.push(message.text());
-    });
-    await use(async (query = '') => {
-      // The page takes the first `lang`, so the one of the query wins.
-      await page.goto(`http://127.0.0.1:${site.port}/?${query}&lang=fr`);
-      if (!query.includes('torch')) {
-        await expect(page.locator('html')).toHaveAttribute('data-room', 'night');
-      }
-      await page.evaluate(() => document.fonts.ready.then(() => undefined));
-    });
-    expect(errors).toEqual([]);
-  },
-});
-
-const light = (page: Page) => page.getByTestId('light');
-const evidence = (page: Page) => page.getByTestId('evidence').getByRole('button');
-/** What the lamp aims at, on the front sheet. */
-const spot = (page: Page, id: string) => page.locator(`.front [data-spot="${id}"]`);
-
-async function centre(locator: Locator) {
-  const box = await locator.boundingBox();
-  if (!box) throw new Error('This element is not on the page');
-  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-}
-
-/** Waits for the end of the movement. Reads both places at once, as the page may be scrolling. */
-const expectLightOn = (page: Page, target: Locator) =>
-  expect(async () => {
-    const distance = await target.evaluate(
-      (element, hole) => {
-        const from = element.getBoundingClientRect();
-        const to = hole?.getBoundingClientRect() ?? new DOMRect();
-        const x = from.x + from.width / 2 - to.x - to.width / 2;
-        return Math.hypot(x, from.y + from.height / 2 - to.y - to.height / 2);
-      },
-      await light(page).elementHandle(),
-    );
-    expect(distance).toBeLessThan(2);
-  }).toPass(ARRIVES);
-
-for (const query of ['lamp=torch', 'lamp=room', 'light=all']) {
+for (const query of ['lang=fr', 'lang=en', 'light=all']) {
   for (const email of ['paypal', 'colleague', 'newsletter']) {
     test(`axe finds nothing: ${query}, ${email}`, async ({ page, open }) => {
-      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await withoutMotion(page);
       await open(`${query}&email=${email}`);
-      // The room and the lamp still fade.
+      // The truths still fade in.
       await page.evaluate(() =>
         Promise.all(document.getAnimations().map(({ finished }) => finished)).then(() => undefined),
       );
@@ -109,21 +54,19 @@ test('nothing leaves while someone uses the page', async ({ page, site, open }) 
 });
 
 test('the key L lights everything, and not with Ctrl', async ({ page, open }) => {
-  await open('lamp=torch');
+  await open();
   const html = page.locator('html');
-  await expect(html).toHaveAttribute('data-room', 'day');
+  await expect(html).toHaveAttribute('data-light', 'lamp');
   await page.keyboard.press('l');
   await expect(html).toHaveAttribute('data-light', 'all');
-  await expect(html).toHaveAttribute('data-room', 'night');
   await expect(page.getByRole('button', { name: fr.layFlat })).toBeVisible();
   await page.keyboard.press('Alt+l');
   await expect(html).toHaveAttribute('data-light', 'all');
   await page.keyboard.press('l');
   await expect(html).toHaveAttribute('data-light', 'lamp');
-  await expect(html).toHaveAttribute('data-room', 'day');
 });
 
-test('the lamp rests on the main evidence, then goes where you click', async ({ page, open }) => {
+test('the sun rests on the main evidence, then goes where you click', async ({ page, open }) => {
   await open();
   await expectLightOn(page, spot(page, 'sender'));
   await evidence(page).nth(1).click();
@@ -132,7 +75,7 @@ test('the lamp rests on the main evidence, then goes where you click', async ({ 
   await expectLightOn(page, spot(page, 'deadline'));
 });
 
-test('without evidence, the lamp rests on the sender', async ({ page, open }) => {
+test('without evidence, the sun rests on the sender', async ({ page, open }) => {
   await open('email=colleague');
   await expectLightOn(page, page.locator('.front .truth'));
   await expect(page.getByText(fr.noEvidence)).toBeVisible();
@@ -174,7 +117,7 @@ test('everything works with the keyboard', async ({ page, open, browserName }) =
   await expect(link).toHaveAttribute('aria-pressed', 'true');
   await expectLightOn(page, spot(page, 'link'));
 
-  await page.getByRole('button', { name: fr.moveLamp }).focus();
+  await page.getByRole('button', { name: fr.moveSun }).focus();
   const before = await centre(light(page));
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowDown');
@@ -189,8 +132,8 @@ test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 760 }, hasTouch: true });
 
   test('the handle takes the light to the far corner', async ({ page, open, browserName }) => {
-    await open('lamp=torch');
-    const handle = page.getByRole('button', { name: fr.moveLamp });
+    await open();
+    const handle = page.getByRole('button', { name: fr.moveSun });
     await expectLightOn(page, spot(page, 'sender'));
     const from = await centre(handle);
     const sheet = await page.getByTestId('sheet').boundingBox();
@@ -247,12 +190,14 @@ test.describe('on a phone', () => {
     }).toPass(ARRIVES);
   });
 
-  test('the verdict and the truth of the link need no scrolling', async ({ page, open }) => {
-    await open();
-    const bar = await page.getByTestId('trial-bar').boundingBox();
-    const truth = await spot(page, 'link').boundingBox();
-    if (!bar || !truth) throw new Error('Missing');
-    expect(truth.y + truth.height - bar.height).toBeLessThan(760);
+  test('the verdict and the first truth need no scrolling', async ({ page, open }) => {
+    for (const lang of ['fr', 'en']) {
+      await open(`lang=${lang}`);
+      const truth = await spot(page, 'sender').boundingBox();
+      const button = await page.locator('.light-button').boundingBox();
+      if (!truth || !button) throw new Error('Missing');
+      expect(truth.y + truth.height).toBeLessThan(button.y);
+    }
   });
 
   test('a choice in the list brings its passage into view', async ({ page, open }) => {
@@ -263,39 +208,75 @@ test.describe('on a phone', () => {
   });
 });
 
-for (const width of [320, 390, 900, 1100]) {
-  test(`nothing overflows at ${width} px`, async ({ page, open }) => {
-    await page.setViewportSize({ width, height: 760 });
-    // The room is then dark at once, which saves time.
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const query of ['fonts=press', 'fonts=legible&lang=en', 'fonts=postal&email=newsletter']) {
-      await open(query);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-      // overflow-x: clip would hide a text that is too wide, so look at the texts too.
-      const outside = await page.evaluate(() =>
-        [...document.querySelectorAll('h1, h2, p, code, button:not(.handle), label')]
-          .filter((element) => !element.closest('.lit, .for-screen-readers'))
-          .filter((element) => element.getBoundingClientRect().right > innerWidth)
-          .map((element) => element.textContent),
-      );
-      expect(outside).toEqual([]);
-    }
-  });
+/** The texts that go over the right edge. overflow-x: clip hides them, so scrollWidth is not enough. */
+const textsOutside = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('h1, h2, p, code, button:not(.handle)')]
+      .filter((element) => !element.closest('.lit, .for-screen-readers'))
+      .filter((element) => element.getBoundingClientRect().right > innerWidth)
+      .map((element) => element.textContent),
+  );
+
+for (const width of [320, 390, 900, 1024, 1200, 1280, 1440, 1920]) {
+  for (const lang of ['fr', 'en']) {
+    test(`everything fits in the width: ${width} px, ${lang}`, async ({ page, open }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await withoutMotion(page);
+      for (const email of ['paypal', 'colleague', 'newsletter']) {
+        await open(`lang=${lang}&email=${email}`);
+        await expect(page.locator('html')).toHaveAttribute('lang', lang);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        expect(await textsOutside(page)).toEqual([]);
+
+        const { title, column, word, sign, header } = await page.evaluate(() => {
+          const box = (selector: string) => {
+            const element = document.querySelector(selector);
+            if (!element) throw new Error(`No ${selector}`);
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            const { left, right, bottom } = range.getBoundingClientRect();
+            return { left, right, bottom };
+          };
+          return {
+            title: box('.verdict h2 > [aria-hidden]'),
+            column: document.querySelector('.verdict')?.getBoundingClientRect().right ?? 0,
+            word: box('.last-word'),
+            sign: document.querySelector('.last-word .sign')?.getBoundingClientRect().bottom ?? 0,
+            // On a smaller screen, the lead is one hidden pixel.
+            header: ['.header h1', '.lead', '.examples', '.languages']
+              .filter((selector) => (document.querySelector(selector)?.clientWidth ?? 0) > 1)
+              .map(box),
+          };
+        });
+        expect(title.right, 'the title stays in its column').toBeLessThanOrEqual(column);
+        expect(sign, 'the sign is on the line of the last word').toBeLessThan(word.bottom);
+        if (width < 900) continue;
+        for (const [i, { left }] of header.entries()) {
+          const before = header[i - 1];
+          if (before) expect(left, 'the header has no collision').toBeGreaterThan(before.right + 8);
+        }
+      }
+    });
+  }
 }
 
-for (const fonts of ['press', 'legible', 'postal']) {
-  test(`everything fits in 1440 x 900 with the fonts: ${fonts}`, async ({ page, open }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    for (const lang of ['fr', 'en'] as const) {
-      await open(`fonts=${fonts}&lang=${lang}`);
+test('everything fits in 1440 x 900, with room for the reflection', async ({ page, open }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await withoutMotion(page);
+  for (const lang of ['fr', 'en'] as const) {
+    for (const email of ['paypal', 'colleague', 'newsletter']) {
+      await open(`lang=${lang}&email=${email}`);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
-      for (const part of ['envelope', 'evidence']) {
-        const box = await page.getByTestId(part).boundingBox();
-        expect(box && box.y + box.height).toBeLessThanOrEqual(900);
-      }
+      const name = `${lang}, ${email}`;
+      expect(await page.evaluate(() => document.documentElement.scrollHeight), name).toBe(900);
+      const sheet = await page.getByTestId('sheet').boundingBox();
+      const envelope = await page.getByTestId('envelope').boundingBox();
+      if (!sheet || !envelope) throw new Error('Missing');
+      expect(envelope.y - sheet.y - sheet.height, name).toBeGreaterThanOrEqual(70);
+      expect(envelope.y + envelope.height, name).toBe(900);
     }
-  });
-}
+  }
+});
 
 test('a dropped file is not opened', async ({ page, open }) => {
   await open();
@@ -317,33 +298,31 @@ for (const [width, height] of [
   [1440, 900],
   [390, 760],
 ] as const) {
-  for (const lamp of ['torch', 'room']) {
-    test(`at rest, the light shows the whole truth: ${lamp}, ${width} px`, async ({
+  for (const lang of ['fr', 'en']) {
+    test(`at rest, the light shows the whole truth: ${width} px, ${lang}`, async ({
       page,
       open,
     }) => {
       await page.setViewportSize({ width, height });
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      for (const fonts of ['press', 'legible', 'postal']) {
-        for (const [email, main] of [
-          ['paypal', 'sender'],
-          ['newsletter', 'link'],
-        ] as const) {
-          await open(`lamp=${lamp}&fonts=${fonts}&email=${email}`);
-          await expectLightOn(page, spot(page, main));
-          const truth = await spot(page, main).boundingBox();
-          const disc = await light(page).evaluate((hole) => ({
-            radius: hole.getBoundingClientRect().width / 2,
-            clear: Number.parseFloat(getComputedStyle(hole).getPropertyValue('--clear')) / 100,
-          }));
-          if (!truth) throw new Error('No truth');
-          const { x, y } = await centre(light(page));
-          const farthest = Math.hypot(
-            Math.max(x - truth.x, truth.x + truth.width - x),
-            Math.max(y - truth.y, truth.y + truth.height - y),
-          );
-          expect(farthest, `${fonts}, ${email}`).toBeLessThanOrEqual(disc.radius * disc.clear);
-        }
+      await withoutMotion(page);
+      for (const [email, main] of [
+        ['paypal', 'sender'],
+        ['newsletter', 'link'],
+      ] as const) {
+        await open(`lang=${lang}&email=${email}`);
+        await expectLightOn(page, spot(page, main));
+        const truth = await spot(page, main).boundingBox();
+        const disc = await light(page).evaluate((hole) => ({
+          radius: hole.getBoundingClientRect().width / 2,
+          clear: Number.parseFloat(getComputedStyle(hole).getPropertyValue('--clear')) / 100,
+        }));
+        if (!truth) throw new Error('No truth');
+        const { x, y } = await centre(light(page));
+        const farthest = Math.hypot(
+          Math.max(x - truth.x, truth.x + truth.width - x),
+          Math.max(y - truth.y, truth.y + truth.height - y),
+        );
+        expect(farthest, email).toBeLessThanOrEqual(disc.radius * disc.clear);
       }
     });
   }
