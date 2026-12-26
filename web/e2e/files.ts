@@ -25,14 +25,17 @@ export const example = (name: string): TestFile => ({
   content: readFileSync(new URL(`../src/examples/${name}.eml`, import.meta.url)),
 });
 
-const attachment = (name: string) =>
+const PROGRAM = 'TVqQAAMAAAAEAAAA';
+const PDF = 'JVBERi0xLjcK';
+
+const attachment = (name: string, content: string) =>
   [
     '--b',
     `Content-Type: application/octet-stream; name="${name}"`,
     `Content-Disposition: attachment; filename="${name}"`,
     'Content-Transfer-Encoding: base64',
     '',
-    'TVqQAAMAAAAEAAAA',
+    content,
   ].join('\r\n');
 
 export const emails = {
@@ -71,8 +74,8 @@ export const emails = {
       'Hello,',
       '',
       'The invoice is attached.',
-      attachment('invoice.pdf.exe'),
-      attachment(`plan-of-the-garden-${'version-'.repeat(8)}final.pdf`),
+      attachment('invoice.pdf.exe', PROGRAM),
+      attachment(`plan-of-the-garden-${'version-'.repeat(8)}final.pdf`, PDF),
       '--b--',
       '',
     ].join('\r\n'),
