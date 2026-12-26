@@ -29,13 +29,6 @@
             "kind": "deadline",
             "hours": 24
           }
-        },
-        {
-          "id": "known-wording-1",
-          "strength": "weak",
-          "finding": {
-            "kind": "known-wording"
-          }
         }
       ],
       "sheet": {
@@ -59,28 +52,7 @@
             "type": "paragraph",
             "segments": [
               {
-                "text": "Nous avons remarqué une "
-              },
-              {
-                "text": "activité",
-                "evidence": "known-wording-1"
-              },
-              {
-                "text": " inhabituelle et "
-              },
-              {
-                "text": "limité",
-                "evidence": "known-wording-1"
-              },
-              {
-                "text": " l'accès à votre compte. "
-              },
-              {
-                "text": "Confirmez",
-                "evidence": "known-wording-1"
-              },
-              {
-                "text": " vos informations "
+                "text": "Nous avons remarqué une activité inhabituelle et limité l'accès à votre compte. Confirmez vos informations "
               },
               {
                 "text": "sous 24 heures",
@@ -105,18 +77,7 @@
             "type": "paragraph",
             "segments": [
               {
-                "text": "Merci "
-              },
-              {
-                "text": "de",
-                "evidence": "known-wording-1"
-              },
-              {
-                "text": " votre confiance,\nLe service client "
-              },
-              {
-                "text": "PayPal",
-                "evidence": "known-wording-1"
+                "text": "Merci de votre confiance,\nLe service client PayPal"
               }
             ]
           }
@@ -124,40 +85,61 @@
       },
       "fingerprint": "289b4f699d432468de03feb9b7a7cc3f",
       "details": {
-        "score": 0.996757,
-        "margin": 7.743697,
+        "score": 0.996649,
+        "margin": 7.699326,
         "contributions": [
           {
             "feature": "urls__url_keyword_hits",
-            "value": 1.516112
+            "value": 1.516547
           },
           {
             "feature": "urls__url_anchor_mismatches",
-            "value": 0.990573
+            "value": 0.990568
           },
           {
-            "feature": "lexicon__body_credential_cues",
-            "value": 0.46721
+            "feature": "text:link",
+            "value": -0.873959
           },
           {
             "feature": "lexicon__subject_credential_cues",
-            "value": -0.450664
+            "value": -0.465511
+          },
+          {
+            "feature": "lexicon__body_credential_cues",
+            "value": 0.463411
           },
           {
             "feature": "headers__hdr_return_path_mismatch",
-            "value": 0.324854
+            "value": 0.317327
+          },
+          {
+            "feature": "text:letters",
+            "term": "de",
+            "value": 0.309865
+          },
+          {
+            "feature": "text:letters",
+            "term": "Pay",
+            "value": 0.279134
           },
           {
             "feature": "urls__url_max_host_entropy",
-            "value": -0.288951
+            "value": -0.259884
           },
           {
-            "feature": "attachments__att_count",
-            "value": -0.108026
+            "feature": "text:letters",
+            "term": "à",
+            "value": -0.255871
           },
           {
-            "feature": "lexicon__body_exclamation_ratio",
-            "value": 0.101404
+            "feature": "text:letters",
+            "term": "acti",
+            "value": 0.199027
+          },
+          {
+            "feature": "text:letters",
+            "term": "ctiv",
+            "value": 0.167508
           }
         ]
       }
@@ -218,6 +200,11 @@
             "value": -0.599811
           },
           {
+            "feature": "text:letters",
+            "term": "de",
+            "value": 0.580946
+          },
+          {
             "feature": "urls__url_max_host_entropy",
             "value": -0.575626
           },
@@ -230,20 +217,36 @@
             "value": -0.554244
           },
           {
+            "feature": "text:letters",
+            "term": "ut",
+            "value": -0.367524
+          },
+          {
+            "feature": "text:letters",
+            "term": "à",
+            "value": -0.350619
+          },
+          {
             "feature": "headers__hdr_return_path_mismatch",
             "value": 0.336016
+          },
+          {
+            "feature": "text:letters",
+            "term": "mo",
+            "value": -0.269451
           },
           {
             "feature": "urls__url_count",
             "value": -0.256914
           },
           {
-            "feature": "attachments__att_count",
-            "value": -0.182148
+            "feature": "text:letters",
+            "term": "ell",
+            "value": 0.203111
           },
           {
-            "feature": "urls__url_anchor_mismatches",
-            "value": -0.176182
+            "feature": "attachments__att_count",
+            "value": -0.182148
           }
         ]
       }
@@ -313,40 +316,60 @@
       },
       "fingerprint": "65a566f6bbea38988a74f66d58959051",
       "details": {
-        "score": 0.334654,
-        "margin": -0.962929,
+        "score": 0.306784,
+        "margin": -1.136633,
         "contributions": [
           {
             "feature": "urls__url_anchor_mismatches",
-            "value": 1.361229
+            "value": 1.372796
+          },
+          {
+            "feature": "text:link",
+            "value": -1.29871
           },
           {
             "feature": "headers__hdr_return_path_mismatch",
-            "value": -0.943313
+            "value": -0.892595
+          },
+          {
+            "feature": "text:letters",
+            "term": "de",
+            "value": 0.686626
           },
           {
             "feature": "lexicon__body_credential_cues",
-            "value": -0.656191
+            "value": -0.652884
           },
           {
             "feature": "lexicon__subject_credential_cues",
-            "value": -0.606224
-          },
-          {
-            "feature": "urls__url_keyword_hits",
-            "value": -0.56717
+            "value": -0.624
           },
           {
             "feature": "urls__url_max_host_entropy",
-            "value": -0.520647
+            "value": -0.612685
+          },
+          {
+            "feature": "urls__url_keyword_hits",
+            "value": -0.554343
+          },
+          {
+            "feature": "text:letters",
+            "term": "ent",
+            "value": 0.341131
+          },
+          {
+            "feature": "text:letters",
+            "term": "a",
+            "value": -0.2481
+          },
+          {
+            "feature": "text:letters",
+            "term": "te",
+            "value": 0.230317
           },
           {
             "feature": "headers__hdr_message_id_domain_mismatch",
-            "value": -0.202881
-          },
-          {
-            "feature": "lexicon__body_uppercase_ratio",
-            "value": -0.133189
+            "value": -0.149033
           }
         ]
       }
@@ -477,40 +500,63 @@
       },
       "fingerprint": "89794604c0f372e32308ff56b609f16d",
       "details": {
-        "score": 0.999922,
-        "margin": 12.798981,
+        "score": 0.999928,
+        "margin": 12.920543,
         "contributions": [
           {
             "feature": "lexicon__subject_credential_cues",
-            "value": 1.290632
+            "value": 1.332665
           },
           {
             "feature": "urls__url_keyword_hits",
-            "value": 1.067776
+            "value": 1.060748
           },
           {
             "feature": "lexicon__body_credential_cues",
-            "value": 0.815339
+            "value": 0.81154
+          },
+          {
+            "feature": "text:word",
+            "term": "account",
+            "value": 0.562768
+          },
+          {
+            "feature": "text:link",
+            "value": -0.549674
           },
           {
             "feature": "urls__url_anchor_mismatches",
-            "value": 0.540232
+            "value": 0.540465
           },
           {
-            "feature": "urls__url_max_host_entropy",
-            "value": -0.267423
+            "feature": "text:word",
+            "term": "your account",
+            "value": 0.45395
           },
           {
-            "feature": "headers__hdr_return_path_mismatch",
-            "value": 0.156843
+            "feature": "text:letters",
+            "term": "ank",
+            "value": 0.39598
           },
           {
-            "feature": "lexicon__body_exclamation_ratio",
-            "value": 0.082801
+            "feature": "text:letters",
+            "term": "accou",
+            "value": 0.2568
           },
           {
-            "feature": "urls__url_count",
-            "value": 0.070308
+            "feature": "text:letters",
+            "term": "Pay",
+            "value": 0.255489
+          },
+          {
+            "feature": "text:letters",
+            "term": "your",
+            "value": 0.241912
+          },
+          {
+            "feature": "text:letters",
+            "term": "noti",
+            "value": 0.224814
           }
         ]
       }
@@ -583,8 +629,23 @@
             "value": -0.491328
           },
           {
+            "feature": "text:letters",
+            "term": "me",
+            "value": -0.429706
+          },
+          {
+            "feature": "text:letters",
+            "term": "I",
+            "value": -0.379896
+          },
+          {
             "feature": "lexicon__subject_uppercase_ratio",
             "value": 0.345486
+          },
+          {
+            "feature": "text:letters",
+            "term": "fro",
+            "value": 0.319728
           },
           {
             "feature": "headers__hdr_return_path_mismatch",
@@ -595,8 +656,14 @@
             "value": -0.270305
           },
           {
-            "feature": "attachments__att_count",
-            "value": -0.188274
+            "feature": "text:letters",
+            "term": "one",
+            "value": -0.230235
+          },
+          {
+            "feature": "text:letters",
+            "term": "ev",
+            "value": -0.210371
           }
         ]
       }
@@ -666,40 +733,61 @@
       },
       "fingerprint": "9f4ca59d588904e05b2c6d6fa0a6162e",
       "details": {
-        "score": 0.08874,
-        "margin": -3.191307,
+        "score": 0.112374,
+        "margin": -2.835188,
         "contributions": [
           {
             "feature": "urls__url_anchor_mismatches",
-            "value": 1.351741
+            "value": 1.358777
+          },
+          {
+            "feature": "text:link",
+            "value": -1.146466
           },
           {
             "feature": "headers__hdr_return_path_mismatch",
-            "value": -0.816378
+            "value": -0.777143
           },
           {
             "feature": "lexicon__body_credential_cues",
-            "value": -0.680121
+            "value": -0.667064
+          },
+          {
+            "feature": "text:letters",
+            "term": "ch",
+            "value": -0.590935
           },
           {
             "feature": "urls__url_keyword_hits",
-            "value": -0.607076
+            "value": -0.590085
           },
           {
             "feature": "lexicon__subject_credential_cues",
-            "value": -0.570241
+            "value": -0.586763
+          },
+          {
+            "feature": "text:letters",
+            "term": "team",
+            "value": 0.483873
           },
           {
             "feature": "urls__url_max_host_entropy",
-            "value": -0.567963
+            "value": -0.452002
           },
           {
-            "feature": "headers__hdr_message_id_domain_mismatch",
-            "value": -0.166783
+            "feature": "text:letters",
+            "term": "a",
+            "value": -0.186844
           },
           {
-            "feature": "attachments__att_count",
-            "value": -0.130457
+            "feature": "text:letters",
+            "term": "The",
+            "value": -0.179997
+          },
+          {
+            "feature": "text:letters",
+            "term": "tea",
+            "value": 0.151838
           }
         ]
       }
