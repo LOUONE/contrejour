@@ -6,6 +6,7 @@ import type { FailureReason } from '../src/worker/messages.ts';
 import { emails, example, notEmails, plain, weakClues } from './files.ts';
 import {
   ARRIVES,
+  changeEngine,
   dropFiles,
   evidence,
   expect,
@@ -184,10 +185,8 @@ test('an analysis that never ends', async ({ page, open }) => {
 
 test('a file that comes before the core waits for it', async ({ page, open }) => {
   // Longer than the time limit of an analysis.
-  await page.route('**/assets/worker-*.js', async (route) => {
-    await new Promise((done) => setTimeout(done, TIMEOUT_MS + 1_000));
-    await route.continue();
-  });
+  const wait = `const end = Date.now() + ${TIMEOUT_MS + 1_000}; while (Date.now() < end);`;
+  await changeEngine(page, (code) => wait + code);
   await open();
   await expect(page.locator('html')).not.toHaveAttribute('data-engine');
   await page.locator('input[type="file"]').setInputFiles({
@@ -207,12 +206,7 @@ test('a file that cannot be read', async ({ page, open }) => {
 });
 
 test('a browser that cannot run the core', async ({ page, open }) => {
-  await page.route('**/assets/worker-*.js', (route) =>
-    route.fulfill({
-      contentType: 'text/javascript',
-      body: `postMessage({ type: 'failed', reason: 'wasm-unavailable' });`,
-    }),
-  );
+  await changeEngine(page, () => `postMessage({ type: 'failed', reason: 'wasm-unavailable' });`);
   await open();
   await expect(page.getByRole('button', { name: fr.cannotOpen })).toBeDisabled();
   await expect(status(page)).toHaveText(fr.cannotRead);

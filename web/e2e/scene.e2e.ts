@@ -1,4 +1,5 @@
 import type { Browser, Page } from '@playwright/test';
+import { CSP, headersFor } from '../build/headers.ts';
 import { examples } from '../src/examples.ts';
 import {
   ARRIVES,
@@ -344,11 +345,12 @@ for (const width of [390, 1440]) {
   test(`a hostile domain breaks nothing: ${width} px`, async ({ page, open }) => {
     await page.setViewportSize({ width, height: 900 });
     const hostile = `\u202E\u2066${'long-'.repeat(48)}\u05D0\u05D1.example`;
-    // The reports are in the bundle for now, so this is where the email can be changed.
-    await page.route('**/assets/index-*.js', async (route) => {
+    // The reports of the examples are in the script, so its hash changes too.
+    await page.route(/\/(\?.*)?$/, async (route) => {
       const response = await route.fetch();
       const body = (await response.text()).replaceAll('secure-paypal.example', hostile);
-      await route.fulfill({ response, body });
+      const headers = { ...response.headers(), [CSP.toLowerCase()]: headersFor(body)[CSP] ?? '' };
+      await route.fulfill({ body, headers });
     });
     await open();
     await expect(spot(page, mainOf('paypal'))).toContainText('[U+202E][U+2066]long-');

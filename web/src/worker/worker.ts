@@ -1,5 +1,5 @@
 import { type Engine, startEngine } from './engine.ts';
-import type { AnalyseRequest, WorkerResponse } from './messages.ts';
+import type { AnalyseRequest, StartRequest, WorkerResponse } from './messages.ts';
 import { refusal } from './refusal.ts';
 
 declare const self: DedicatedWorkerGlobalScope;
@@ -26,11 +26,15 @@ function analyse(engine: Engine, { bytes, name }: AnalyseRequest): WorkerRespons
   }
 }
 
-try {
-  const start = performance.now();
-  const engine = startEngine();
-  self.onmessage = (event: MessageEvent<AnalyseRequest>) => send(analyse(engine, event.data));
-  send({ type: 'ready', initMs: performance.now() - start });
-} catch {
-  send({ type: 'failed', reason: 'wasm-unavailable' });
+function start(request: StartRequest): void {
+  try {
+    const before = performance.now();
+    const engine = startEngine(request);
+    self.onmessage = (event: MessageEvent<AnalyseRequest>) => send(analyse(engine, event.data));
+    send({ type: 'ready', initMs: performance.now() - before });
+  } catch {
+    send({ type: 'failed', reason: 'wasm-unavailable' });
+  }
 }
+
+self.onmessage = (event: MessageEvent<StartRequest>) => start(event.data);

@@ -152,11 +152,7 @@ const STATES: Record<string, State> = {
     open: (page) => openFile(page, plain('Hello')),
   },
   offline: {
-    async open(page) {
-      // Before that, the page still needs the network for its worker.
-      await page.locator('html[data-engine="ready"]').waitFor();
-      await page.context().setOffline(true);
-    },
+    open: (page) => page.context().setOffline(true),
   },
 };
 

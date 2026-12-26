@@ -8,7 +8,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "vite build",
+    "build": "node build/build.ts",
     "test": "vitest run",
     "lint": "biome check . && npm run types",
     "types": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json && tsc --noEmit -p tsconfig.node.json",
@@ -18,6 +18,8 @@
     "e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test -c e2e/playwright.config.ts",
     "shots": "PLAYWRIGHT_BROWSERS_PATH=0 node e2e/shots.ts",
     "size": "node scripts/size.ts",
+    "share-image": "PLAYWRIGHT_BROWSERS_PATH=0 node scripts/make-share-image.ts",
+    "demo": "PLAYWRIGHT_BROWSERS_PATH=0 node scripts/make-demo.ts",
     "examples": "node scripts/make-examples.ts"
   },
   "dependencies": {

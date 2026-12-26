@@ -36,7 +36,7 @@ partner might like to know it.
 
 **The policy has holes that we cannot close.** If hostile code ran in the page, it could still leave by a
 navigation, by WebRTC, or by asking the browser to preconnect to a server whose name carries the data. We
-measured it: 11 attempts out of 100 pass in each browser. In normal use nothing uses them, and the test
+measured it: 11 attempts out of 102 pass in each browser. In normal use nothing uses them, and the test
 checks that the servers receive nothing.
 
 **You trust the page that is served today.** We could change it tomorrow, and so could someone who steals our

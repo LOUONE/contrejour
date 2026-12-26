@@ -3,11 +3,10 @@ import { type BrowserType, expect, type TestInfo, test } from '@playwright/test'
 import { startServer } from '../server/serve.ts';
 import { translations } from '../src/i18n.ts';
 import { launch, openApp } from './app.ts';
-import { type BrowserName, expected, type Variant } from './expected.ts';
+import { type BrowserName, expected } from './expected.ts';
 import { instrumentedCopy } from './instrument.ts';
 import { startAttacker } from './receivers.ts';
 import { type Result, runAttempts, type Verdict } from './run-attempts.ts';
-import { DIST, serveStrictVariant } from './strict-variant/build.ts';
 
 const EMAIL = [
   'From: "Louise" <louise@maison.example>',
@@ -19,23 +18,13 @@ const EMAIL = [
 
 const { fr } = translations;
 
-/** The two ways to serve the app. `csp: false` is the positive control. */
-const serve = {
-  current: (root: string, csp: boolean) => startServer({ port: 0, root, csp }),
-  strict: (root: string, csp: boolean) => serveStrictVariant({ root, csp }),
-};
-
 /** The report is written from these, see report.ts. */
 const publish = (testInfo: TestInfo, name: string, data: unknown) =>
   testInfo.attach(name, { body: JSON.stringify(data), contentType: 'application/json' });
 
 /** Uses the app like a person would, and counts what the servers receive once it is ready. */
-async function useNormally(
-  browserType: BrowserType,
-  variant: Variant,
-  offline: boolean,
-): Promise<number> {
-  const site = await serve[variant](DIST, true);
+async function useNormally(browserType: BrowserType, offline: boolean): Promise<number> {
+  const site = await startServer({ port: 0 });
   const attacker = await startAttacker();
   const count = () => site.requests().length + attacker.received().length;
 
@@ -70,34 +59,31 @@ const list = (results: Result[], wanted: Verdict) =>
     .map(({ target, place, name }) => `${target}, ${place}: ${name}`)
     .sort();
 
-for (const variant of ['current', 'strict'] as const) {
-  test.describe(`${variant} CSP`, () => {
-    for (const offline of [false, true]) {
-      const mode = offline ? 'offline' : 'online';
-      test(`normal use sends nothing, ${mode}`, async ({ playwright, browserName }, testInfo) => {
-        const received = await useNormally(playwright[browserName], variant, offline);
-        await publish(testInfo, 'normal', { variant, mode, received });
-        expect(received).toBe(0);
-      });
-    }
-
-    test('the leaks are exactly the known ones', async ({ playwright, browserName }, testInfo) => {
-      const app = instrumentedCopy();
-      const csp = await serve[variant](app.root, true);
-      const open = await serve[variant](app.root, false);
-      const attacker = await startAttacker();
-      const browser = await launch(playwright[browserName]);
-      const version = browser.browser()?.version();
-      const results = await runAttempts(browser, { csp, open }, attacker);
-      await browser.close();
-      await Promise.all([csp.close(), open.close(), attacker.close()]);
-      app.remove();
-
-      await publish(testInfo, 'attempts', { variant, version, results });
-      const known = expected[variant][testInfo.project.name as BrowserName];
-      expect.soft(list(results, 'LEAKS')).toEqual([...known.leaks].sort());
-      // If the control stops working, "blocked" loses its meaning. So this list is checked too.
-      expect.soft(list(results, 'not proven')).toEqual([...known.notProven].sort());
-    });
+for (const offline of [false, true]) {
+  const mode = offline ? 'offline' : 'online';
+  test(`normal use sends nothing, ${mode}`, async ({ playwright, browserName }, testInfo) => {
+    const received = await useNormally(playwright[browserName], offline);
+    await publish(testInfo, 'normal', { mode, received });
+    expect(received).toBe(0);
   });
 }
+
+test('the leaks are exactly the known ones', async ({ playwright, browserName }, testInfo) => {
+  const app = instrumentedCopy();
+  const csp = await startServer({ port: 0, root: app.root });
+  // The positive control: the same page, without the CSP.
+  const open = await startServer({ port: 0, root: app.root, csp: false });
+  const attacker = await startAttacker();
+  const browser = await launch(playwright[browserName]);
+  const version = browser.browser()?.version();
+  const results = await runAttempts(browser, { csp, open }, attacker);
+  await browser.close();
+  await Promise.all([csp.close(), open.close(), attacker.close()]);
+  app.remove();
+
+  await publish(testInfo, 'attempts', { version, results });
+  const known = expected[testInfo.project.name as BrowserName];
+  expect.soft(list(results, 'LEAKS')).toEqual([...known.leaks].sort());
+  // If the control stops working, "blocked" loses its meaning. So this list is checked too.
+  expect.soft(list(results, 'not proven')).toEqual([...known.notProven].sort());
+});
