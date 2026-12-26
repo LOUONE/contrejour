@@ -1,6 +1,7 @@
 /**
- * What the engine tells the interface about one email. In phase 1 the reports are made up, see
- * examples.ts. In phase 3 the Rust core will build them, with this shape.
+ * What the engine tells the interface about one email. The Rust core builds the same shape, in
+ * crates/core/src/report.rs, and tests on both sides compare them. The screen still shows the made-up
+ * reports of examples.ts.
  *
  * Every string in a report except the ids comes from the email, so from a possible attacker. It is
  * shown as text, never as HTML, and a link is never clickable.
@@ -11,12 +12,27 @@ export type Level = 'alert' | 'doubt' | 'nothing';
 
 export type Strength = 'strong' | 'weak';
 
-/** A fact, without a sentence: the interface writes the sentence in the reader's language. */
+/** What an email asks for. */
+export type Secret = 'password' | 'card' | 'code' | 'identity';
+
+/**
+ * A fact, without a sentence: the interface writes the sentence in the reader's language.
+ * The most useful kind comes first.
+ */
 export type Finding =
   | { kind: 'brand-mismatch'; brand: string; address: string }
+  /** `shown` is the domain that the link names, or its text. Empty when the link is a picture. */
   | { kind: 'link-to-ip'; shown: string; host: string }
+  /** `decoy` stands before the `@` of the link. */
+  | { kind: 'link-with-decoy'; decoy: string; host: string }
+  /** `shown` and `real` are extensions, like `pdf` and `exe`. `name` may be empty. */
+  | { kind: 'disguised-file'; name: string; shown: string; real: string }
   | { kind: 'link-elsewhere'; shown: string; host: string }
+  | { kind: 'unverified-sender' }
+  | { kind: 'asks-secrets'; what: Secret }
   | { kind: 'deadline'; hours: number }
+  | { kind: 'reply-elsewhere'; address: string }
+  | { kind: 'known-wording' }
   | { kind: 'remote-image'; host: string };
 
 export type Evidence = { id: string; strength: Strength; finding: Finding };
@@ -34,6 +50,16 @@ export type Sheet = {
   subject: string;
   date: string;
   blocks: Block[];
+  /** The email was too long, and its end is not here. */
+  cut?: true;
+};
+
+/** For the technical details. The numbers are rounded. */
+export type Details = {
+  score: number;
+  margin: number;
+  /** The strongest first. How much each feature of the model moved the margin, up or down. */
+  contributions: { feature: string; value: number }[];
 };
 
 export type Report = {
@@ -45,4 +71,6 @@ export type Report = {
   sheet: Sheet;
   /** 32 hexadecimal digits that depend on the email only. They draw the pattern of its envelope. */
   fingerprint: string;
+  /** Missing in the made-up examples, or when the model does not fit the core. */
+  details?: Details;
 };
