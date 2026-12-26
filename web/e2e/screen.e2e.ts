@@ -249,6 +249,16 @@ const textsOutside = (page: Page) =>
       .map((element) => element.textContent),
   );
 
+// Safari runs the script of the page before the stylesheet has arrived. The other browsers wait.
+test('a stylesheet that arrives late breaks nothing', async ({ page, open }) => {
+  await page.route('**/*.css', async (route) => {
+    await new Promise((done) => setTimeout(done, 1000));
+    await route.continue();
+  });
+  await open('email=paypal');
+  await expect(page.locator('.verdict h2')).toBeVisible();
+});
+
 for (const width of [320, 390, 900, 1024, 1200, 1280, 1440, 1920]) {
   for (const lang of ['fr', 'en']) {
     test(`everything fits in the width: ${width} px, ${lang}`, async ({ page, open }) => {
