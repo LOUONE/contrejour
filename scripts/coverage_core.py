@@ -1,7 +1,7 @@
 """How many lines of the core do its tests run? Prints a total and the files under 95%.
 
 The unit tests live in the same files as the code, so their own lines are left out: they always run,
-and would make the total look better. Needs `rustup component add llvm-tools`. Uses the toy model.
+and would make the total look better. Needs `rustup component add llvm-tools`.
 """
 
 import json
@@ -34,7 +34,6 @@ def main() -> None:
             "RUSTFLAGS": "-C instrument-coverage",
             "LLVM_PROFILE_FILE": f"{folder}/%p-%m.profraw",
         }
-        env.pop("CONTREJOUR_ARTIFACT", None)
         command = ["cargo", "test", "--locked", "-p", "contrejour-core", "--message-format=json"]
         run = subprocess.run(command, cwd=ROOT, env=env, stdout=subprocess.PIPE, text=True, check=True)
         messages = [json.loads(line) for line in run.stdout.splitlines() if line.startswith("{")]

@@ -1,9 +1,12 @@
 //! The text side gives the same answers as Python: on the emails of the artifact, then on the
 //! made-up cases of `scripts/make_text_vectors.py`. Never change an expected value by hand.
 
-use std::collections::BTreeMap;
-use std::path::{Path, PathBuf};
+mod common;
 
+use std::collections::BTreeMap;
+use std::path::Path;
+
+use common::artifacts;
 use contrejour_core::email::Email;
 use contrejour_core::html::read_html;
 use contrejour_core::links::{dedupe, urls_in_html, urls_in_text};
@@ -52,13 +55,14 @@ struct Golden {
 
 #[test]
 fn golden_emails() {
-    let artifact = std::env::var_os("CONTREJOUR_ARTIFACT").map_or_else(
-        || Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/toy"),
-        PathBuf::from,
-    );
-    let folder = artifact.join("golden/features");
+    for artifact in artifacts() {
+        check_golden_emails(&artifact.join("golden/features"));
+    }
+}
+
+fn check_golden_emails(folder: &Path) {
     let mut count = 0;
-    for entry in std::fs::read_dir(&folder).expect("the folder of goldens") {
+    for entry in std::fs::read_dir(folder).expect("the folder of goldens") {
         let path = entry.expect("a file").path();
         if path.extension().is_none_or(|extension| extension != "json") {
             continue;

@@ -4,11 +4,14 @@
 //! mailguard (`scripts/make_address_vectors.py`). `golden/features` has whole emails, answered by the
 //! exported model. No expected value is written by hand.
 
+mod common;
+
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
+use common::artifacts;
 use contrejour_core::brand::{brand_mismatch, brands_in};
 use contrejour_core::email::{Attachment, Email, Header};
 use contrejour_core::filetypes::sniff;
@@ -215,14 +218,6 @@ fn sniffed_types() {
 
 // 2. Golden emails.
 
-/// `tests/toy`, or the real artifact with `make parity`.
-fn artifact() -> PathBuf {
-    std::env::var_os("CONTREJOUR_ARTIFACT").map_or_else(
-        || PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/toy"),
-        PathBuf::from,
-    )
-}
-
 fn all_features(email: &Email) -> Features {
     let anchors = read_html(&email.html_body).anchors;
     [
@@ -235,8 +230,14 @@ fn all_features(email: &Email) -> Features {
 
 #[test]
 fn golden_emails() {
+    for artifact in artifacts() {
+        check_golden_emails(&artifact.join("golden/features"));
+    }
+}
+
+fn check_golden_emails(folder: &Path) {
     let mut cases = 0;
-    for file in fs::read_dir(artifact().join("golden/features")).unwrap() {
+    for file in fs::read_dir(folder).unwrap() {
         let case: Value = serde_json::from_slice(&fs::read(file.unwrap().path()).unwrap()).unwrap();
         let email: Email = serde_json::from_value(case["email"].clone()).unwrap();
         for (column, found) in all_features(&email) {
@@ -258,8 +259,13 @@ fn golden_emails() {
 /// A feature with a wrong name would be compared with zero above, and pass.
 #[test]
 fn the_names_are_those_of_the_model() {
-    let model: Value =
-        serde_json::from_slice(&fs::read(artifact().join("model.json")).unwrap()).unwrap();
+    for artifact in artifacts() {
+        check_names(&artifact.join("model.json"));
+    }
+}
+
+fn check_names(model: &Path) {
+    let model: Value = serde_json::from_slice(&fs::read(model).unwrap()).unwrap();
     let is_ours = |name: &&str| {
         ["headers__", "attachments__", "urls__"]
             .iter()
