@@ -1,0 +1,10 @@
+From: Camille <camille@example.org>
+To: louise@example.org
+Subject: Agenda
+Message-ID: <golden@example.org>
+Date: Thu, 29 Oct 2026 10:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+<html><head><title>hidden title</title><style>p{color:red}</style></head><body><p>Hello&nbsp;Louise,</p><p>The meeting moves to <b>Tues</b>day &amp; lunch follows.</p><script>var hidden = 1;</script></body></html>

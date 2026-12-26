@@ -1,0 +1,116 @@
+{
+ "name": "long-word",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "Camille <camille@example.org>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "Key"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<golden@example.org>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/plain; charset=utf-8"
+   },
+   {
+    "name": "Content-Transfer-Encoding",
+    "value": "8bit"
+   }
+  ],
+  "message_id": "<golden@example.org>",
+  "subject": "Key",
+  "from_name": "Camille",
+  "from_address": "camille@example.org",
+  "reply_to": null,
+  "return_path": null,
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA xyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyz\n",
+  "html_body": "",
+  "urls": [],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA xyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyz\n",
+ "features": {
+  "structured": {
+   "lexicon__body_uppercase_ratio": 0.3333333333333333,
+   "lexicon__subject_uppercase_ratio": 0.3333333333333333
+  },
+  "text": {}
+ },
+ "margin": -2.845439921975626,
+ "score": 0.05312849914506733,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": -0.41637607153599354,
+   "headers__hdr_reply_to_mismatch": -0.27175924213003516,
+   "urls__url_count": -0.27852172436507117,
+   "urls__url_distinct_domains": -0.24565723022848715,
+   "urls__url_ip_hosts": -0.23077884497675646,
+   "urls__url_max_host_entropy": 0.004671337574935034,
+   "urls__url_keyword_hits": -0.05208823682336815,
+   "urls__url_anchor_mismatches": -0.0313536770903447,
+   "lexicon__body_urgency_cues": 0.0017078397575548204,
+   "lexicon__body_credential_cues": 0.0022757912527046117,
+   "lexicon__body_uppercase_ratio": 0.03375515867826073,
+   "lexicon__subject_uppercase_ratio": 0.013144727146638002
+  },
+  "text": {
+   "38": -0.012474376929340539,
+   "39": -0.006566576721387674,
+   "44": -0.0011146901432965625,
+   "45": -0.026616024770376803,
+   "46": 0.00016168374022032647,
+   "50": -0.05269095533560508,
+   "51": 0.0060716776567755005,
+   "53": 0.0007597761926590543,
+   "54": -0.005586945740899636,
+   "55": -0.0028878994840791806,
+   "57": -0.00335922980615424,
+   "58": 0.011095747779153398,
+   "59": -0.0008110271012025548,
+   "61": -0.03790938488376036,
+   "63": 0.0002636733317286666,
+   "67": -0.006351717816050556,
+   "68": -0.0003447077252636895,
+   "70": -0.011953687803037811,
+   "71": 0.011599848403591784,
+   "72": -0.0038951607248735444,
+   "73": -0.00015279596395431793,
+   "74": -0.00036692233806074855,
+   "76": 0.004311956596752385,
+   "78": 0.00015673642308733075,
+   "82": -0.004775972839340941,
+   "83": -0.00043082028292731596,
+   "84": -0.004338596791848032,
+   "86": -0.0014721222776207632,
+   "94": -0.0004206576731774594
+  }
+ },
+ "bias": -1.224360576207374
+}

@@ -1,0 +1,135 @@
+{
+ "name": "english-phishing",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "\"PayPal Security\" <no-reply@secure-paypal.example>"
+   },
+   {
+    "name": "Reply-To",
+    "value": "support@other.example"
+   },
+   {
+    "name": "Subject",
+    "value": "Your mailbox is full"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/html"
+   }
+  ],
+  "message_id": null,
+  "subject": "Your mailbox is full",
+  "from_name": "PayPal Security",
+  "from_address": "no-reply@secure-paypal.example",
+  "reply_to": "support@other.example",
+  "return_path": null,
+  "to": [],
+  "date": null,
+  "text_body": "",
+  "html_body": "<p>Dear customer,</p><p>You have 5 pending messages. Upgrade your quota now at <a href=\"http://198.51.100.7/login.php?id=7e114e68\">www.paypal.example</a></p>\n",
+  "urls": [
+   "http://198.51.100.7/login.php?id=7e114e68",
+   "www.paypal.example"
+  ],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": "Dear customer, You have 0 pending messages. Upgrade your quota now at  urladdress ",
+ "features": {
+  "structured": {
+   "headers__hdr_reply_to_present": 1.0,
+   "headers__hdr_reply_to_mismatch": 1.0,
+   "headers__hdr_message_id_missing": 1.0,
+   "headers__hdr_date_missing": 1.0,
+   "urls__url_count": 2.0,
+   "urls__url_distinct_domains": 2.0,
+   "urls__url_ip_hosts": 1.0,
+   "urls__url_max_host_entropy": 3.0441104177484006,
+   "urls__url_max_subdomain_depth": 1.0,
+   "urls__url_keyword_hits": 1.0,
+   "urls__url_anchor_mismatches": 1.0,
+   "lexicon__body_uppercase_ratio": 0.04225352112676056,
+   "lexicon__subject_uppercase_ratio": 0.058823529411764705
+  },
+  "text": {
+   "36": 0.4004811644554138,
+   "37": 0.4450552761554718,
+   "40": 0.4004811644554138,
+   "45": 0.4004811644554138,
+   "48": 0.4004811644554138,
+   "49": 0.4004811644554138,
+   "51": 0.2376670092344284,
+   "52": 0.21386368572711945,
+   "57": 0.26087766885757446,
+   "58": 0.2376670092344284,
+   "65": 0.19648727774620056,
+   "66": 0.21386368572711945,
+   "67": 0.20056688785552979,
+   "68": 0.3378368318080902,
+   "71": 0.2376670092344284,
+   "72": 0.26087766885757446,
+   "74": 0.3378368318080902,
+   "76": 0.2376670092344284,
+   "84": 0.26087766885757446,
+   "91": 0.21625497937202454,
+   "93": 0.2376670092344284,
+   "94": 0.26087766885757446
+  }
+ },
+ "margin": 1.8919699732247401,
+ "score": 0.9022269993612108,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": 0.7755394718892656,
+   "headers__hdr_reply_to_mismatch": 0.5317227486172357,
+   "urls__url_count": 0.5176911126227486,
+   "urls__url_distinct_domains": 0.4472231926618303,
+   "urls__url_ip_hosts": 0.3883843528622893,
+   "urls__url_max_host_entropy": 0.009541848139933732,
+   "urls__url_keyword_hits": 0.09787371927808385,
+   "urls__url_anchor_mismatches": 0.05880666417000983,
+   "lexicon__body_urgency_cues": 0.005383613625610207,
+   "lexicon__body_credential_cues": 0.010187374282962016,
+   "lexicon__body_uppercase_ratio": -0.013595601586054072,
+   "lexicon__subject_uppercase_ratio": -0.0004471684639954996
+  },
+  "text": {
+   "38": -0.0016694667584315228,
+   "39": -0.002712175435307977,
+   "44": -0.0006320408029001128,
+   "45": 0.03365008896774702,
+   "46": 9.167634754760778e-05,
+   "50": -0.02350396943155664,
+   "51": 0.09675342531167729,
+   "53": 0.000430800933981938,
+   "54": -0.0017142222433940628,
+   "55": -0.0010953053226625418,
+   "57": 0.021905651490866308,
+   "58": 0.06749326534699292,
+   "59": -0.0020461966864428215,
+   "61": -0.015207548137158354,
+   "63": 0.0016912809390198943,
+   "67": 0.009760679881651083,
+   "68": 0.0013030188927493419,
+   "70": -0.005416572339454007,
+   "71": 0.04393605339592208,
+   "72": 0.02572194523864498,
+   "73": 0.003111062282260903,
+   "74": 0.0013869916558997366,
+   "76": 0.03826801945448324,
+   "78": 6.895302162025611e-05,
+   "82": -0.0014339774864652146,
+   "83": -0.0002442795418660039,
+   "84": -0.00099808071478544,
+   "86": -0.0024699718442357443,
+   "94": 0.0015901149157910837
+  }
+ },
+ "bias": -1.224360576207374
+}

@@ -1,0 +1,143 @@
+{
+ "name": "link-to-ip",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "\"Your Bank\" <alert@bank-login.example>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "Account alert"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<golden@example.org>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/html; charset=utf-8"
+   },
+   {
+    "name": "Content-Transfer-Encoding",
+    "value": "8bit"
+   }
+  ],
+  "message_id": "<golden@example.org>",
+  "subject": "Account alert",
+  "from_name": "Your Bank",
+  "from_address": "alert@bank-login.example",
+  "reply_to": null,
+  "return_path": null,
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "",
+  "html_body": "<p>Your account is suspended. Please verify your password within 24 hours at <a href=\"http://198.51.100.23/bank/login.php\">www.bank.example</a></p>\n",
+  "urls": [
+   "http://198.51.100.23/bank/login.php",
+   "www.bank.example"
+  ],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": "Your account is suspended. Please verify your password within 0 hours at  urladdress ",
+ "features": {
+  "structured": {
+   "headers__hdr_message_id_domain_mismatch": 1.0,
+   "urls__url_count": 2.0,
+   "urls__url_distinct_domains": 2.0,
+   "urls__url_ip_hosts": 1.0,
+   "urls__url_max_host_entropy": 3.327819531114783,
+   "urls__url_max_subdomain_depth": 1.0,
+   "urls__url_keyword_hits": 1.0,
+   "urls__url_anchor_mismatches": 1.0,
+   "lexicon__body_urgency_cues": 2.0,
+   "lexicon__body_credential_cues": 3.0,
+   "lexicon__body_uppercase_ratio": 0.0273972602739726,
+   "lexicon__subject_credential_cues": 1.0,
+   "lexicon__subject_uppercase_ratio": 0.08333333333333333
+  },
+  "text": {
+   "37": 0.7993845343589783,
+   "40": 0.4248436987400055,
+   "49": 0.4248436987400055,
+   "51": 0.3653903603553772,
+   "58": 0.45289191603660583,
+   "65": 0.17841356992721558,
+   "68": 0.306761234998703,
+   "71": 0.3653903603553772,
+   "74": 0.306761234998703,
+   "76": 0.3653903603553772,
+   "92": 0.20202025771141052,
+   "93": 0.3653903603553772
+  }
+ },
+ "margin": -0.6081097969265853,
+ "score": 0.38446950210565417,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": -0.3766069172887977,
+   "headers__hdr_reply_to_mismatch": -0.23205773711094843,
+   "urls__url_count": 0.4660059177919837,
+   "urls__url_distinct_domains": 0.44089446260382137,
+   "urls__url_ip_hosts": 0.3637307616242356,
+   "urls__url_max_host_entropy": -0.03814799802030544,
+   "urls__url_keyword_hits": 0.09878803535466373,
+   "urls__url_anchor_mismatches": 0.05072318720429905,
+   "lexicon__body_urgency_cues": -0.023025829896624724,
+   "lexicon__body_credential_cues": -0.009370905158195464,
+   "lexicon__body_uppercase_ratio": -0.023098352936244588,
+   "lexicon__subject_uppercase_ratio": -0.0007886425637738809
+  },
+  "text": {
+   "38": -0.0030169395596833424,
+   "39": -0.0036409501186078995,
+   "44": -0.0011146901432965625,
+   "45": -0.022599740900776738,
+   "46": 0.00016168374022032647,
+   "50": -0.03975314969966548,
+   "51": 0.04955649653176218,
+   "53": 0.0005881164156231353,
+   "54": -0.0037279960466511794,
+   "55": -0.0029612928900124625,
+   "57": -0.0021929713070314954,
+   "58": -0.022422635147825335,
+   "59": -0.0005734513175968128,
+   "61": -0.02171004825129867,
+   "63": 0.0002636733317286666,
+   "67": -0.003891487131082367,
+   "68": 0.0013030188927493419,
+   "70": -0.0067553838110353355,
+   "71": -0.044060356997891854,
+   "72": -0.0019106383938362755,
+   "73": 0.003028793867302661,
+   "74": 0.00244614892040499,
+   "76": 0.027132677497511946,
+   "78": 0.0001567364230873307,
+   "82": -0.00269594565256618,
+   "83": -0.0002442795418660039,
+   "84": -0.0009163592593077163,
+   "86": -0.0010057145363141363,
+   "94": -0.0002385172373686626
+  }
+ },
+ "bias": -1.224360576207374
+}

@@ -1,0 +1,128 @@
+{
+ "name": "addresses-and-urls-in-text",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "Camille <camille@example.org>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "Contacts"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<golden@example.org>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/plain; charset=utf-8"
+   },
+   {
+    "name": "Content-Transfer-Encoding",
+    "value": "8bit"
+   }
+  ],
+  "message_id": "<golden@example.org>",
+  "subject": "Contacts",
+  "from_name": "Camille",
+  "from_address": "camille@example.org",
+  "reply_to": null,
+  "return_path": null,
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "Write to bob.smith@example.org or see https://www.example.org/a?b=1#c, WWW.EXAMPLE.ORG/path and www.shop.example.\n",
+  "html_body": "",
+  "urls": [
+   "https://www.example.org/a?b=1#c",
+   "WWW.EXAMPLE.ORG/path",
+   "www.shop.example"
+  ],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": "Write to  emailaddress  or see  urladdress   urladdress  and  urladdress \n",
+ "features": {
+  "structured": {
+   "urls__url_count": 3.0,
+   "urls__url_distinct_domains": 2.0,
+   "urls__url_max_host_entropy": 3.327819531114783,
+   "urls__url_max_subdomain_depth": 1.0,
+   "lexicon__body_uppercase_ratio": 0.16470588235294117,
+   "lexicon__subject_uppercase_ratio": 0.125
+  },
+  "text": {
+   "69": 0.5136886239051819,
+   "77": 0.5306436419487,
+   "85": 0.6741967797279358
+  }
+ },
+ "margin": -1.2904204192762525,
+ "score": 0.2304916292514601,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": -0.41637607153599354,
+   "headers__hdr_reply_to_mismatch": -0.2673594652348154,
+   "urls__url_count": 0.517539095342103,
+   "urls__url_distinct_domains": 0.4659016435367858,
+   "urls__url_ip_hosts": -0.22735221414766135,
+   "urls__url_max_host_entropy": -0.024405330812827482,
+   "urls__url_keyword_hits": -0.05208823682336815,
+   "urls__url_anchor_mismatches": -0.0313536770903447,
+   "lexicon__body_urgency_cues": 0.0037171852958423437,
+   "lexicon__body_credential_cues": 0.0022757912527046117,
+   "lexicon__body_uppercase_ratio": 0.027473502712007204,
+   "lexicon__subject_uppercase_ratio": 0.013144727146638002
+  },
+  "text": {
+   "38": -0.008968730984513689,
+   "39": -0.004584879426957741,
+   "44": -0.0011146901432965625,
+   "45": -0.026616024770376803,
+   "46": 0.00016168374022032647,
+   "50": -0.04332333309809148,
+   "51": 0.01838874191111545,
+   "53": 0.0005881164156231353,
+   "54": -0.0037279960466511794,
+   "55": -0.0028878994840791806,
+   "57": -0.00335922980615424,
+   "58": 0.017709631128698264,
+   "59": -0.0006829335324128316,
+   "61": -0.029660278919388664,
+   "63": 0.0002636733317286666,
+   "67": -0.004883488943205416,
+   "68": -0.0003447077252636895,
+   "70": -0.009139327966198998,
+   "71": 0.023267369076086956,
+   "72": -0.00301654049514766,
+   "73": 0.0023070314578101047,
+   "74": -0.00036692233806074855,
+   "76": 0.009833700899391323,
+   "78": 0.00015673642308733075,
+   "82": -0.003703581045489981,
+   "83": -0.00043082028292731596,
+   "84": -0.0014374756152611573,
+   "86": -0.0011839587970550816,
+   "94": -0.0004206576731774594
+  }
+ },
+ "bias": -1.224360576207374
+}

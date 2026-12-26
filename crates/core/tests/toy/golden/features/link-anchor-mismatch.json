@@ -1,0 +1,124 @@
+{
+ "name": "link-anchor-mismatch",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "Camille <camille@example.org>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "Statement"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<golden@example.org>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/html; charset=utf-8"
+   },
+   {
+    "name": "Content-Transfer-Encoding",
+    "value": "8bit"
+   }
+  ],
+  "message_id": "<golden@example.org>",
+  "subject": "Statement",
+  "from_name": "Camille",
+  "from_address": "camille@example.org",
+  "reply_to": null,
+  "return_path": null,
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "",
+  "html_body": "<a href=\"https://tracker.other.example/x\">https://www.bank.example/statement</a> <a href=\"https://www.bank.example/help\">bank.example</a>\n",
+  "urls": [
+   "https://tracker.other.example/x",
+   "https://www.bank.example/help",
+   "https://www.bank.example/statement"
+  ],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": " urladdress  bank.example",
+ "features": {
+  "structured": {
+   "urls__url_count": 3.0,
+   "urls__url_distinct_domains": 2.0,
+   "urls__url_max_host_entropy": 3.499227541723357,
+   "urls__url_max_subdomain_depth": 1.0,
+   "urls__url_anchor_mismatches": 1.0,
+   "lexicon__subject_uppercase_ratio": 0.1111111111111111
+  },
+  "text": {}
+ },
+ "margin": -1.2496617862419466,
+ "score": 0.23837011848565076,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": -0.4180707786089661,
+   "headers__hdr_reply_to_mismatch": -0.27486819305803906,
+   "urls__url_count": 0.5248033282486819,
+   "urls__url_distinct_domains": 0.46660802782275734,
+   "urls__url_ip_hosts": -0.22762674323541945,
+   "urls__url_max_host_entropy": -0.024405330812827482,
+   "urls__url_keyword_hits": -0.05208823682336815,
+   "urls__url_anchor_mismatches": 0.059463870343757184,
+   "lexicon__body_urgency_cues": 0.0037171852958423437,
+   "lexicon__body_credential_cues": 0.0022757912527046117,
+   "lexicon__body_uppercase_ratio": -0.02339872044966493,
+   "lexicon__subject_uppercase_ratio": -0.00047859188332477205
+  },
+  "text": {
+   "38": -0.006866618951305228,
+   "39": -0.004584879426957741,
+   "44": -0.0011146901432965625,
+   "45": -0.026616024770376803,
+   "46": 0.00016168374022032647,
+   "50": -0.03953825010726974,
+   "51": 0.01838874191111545,
+   "53": 0.0005881164156231353,
+   "54": -0.0037279960466511794,
+   "55": -0.0028878994840791806,
+   "57": -0.00335922980615424,
+   "58": 0.023508934572227358,
+   "59": -0.0006829335324128316,
+   "61": -0.0260731740510099,
+   "63": 0.0002636733317286666,
+   "67": -0.004883488943205416,
+   "68": -0.0001954528339124013,
+   "70": -0.009139327966198998,
+   "71": 0.023267369076086956,
+   "72": -0.00301654049514766,
+   "73": 0.0023070314578101047,
+   "74": -0.00036692233806074855,
+   "76": 0.009833700899391323,
+   "78": 0.0001567364230873307,
+   "82": -0.003703581045489981,
+   "83": -0.00043082028292731596,
+   "84": -0.0009163592593077163,
+   "86": -0.0011839587970550816,
+   "94": -0.0004206576731774594
+  }
+ },
+ "bias": -1.224360576207374
+}

@@ -1,0 +1,121 @@
+{
+ "name": "french-photos",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "Camille <camille@example.org>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "Les photos du week-end"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<golden@example.org>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/plain; charset=utf-8"
+   },
+   {
+    "name": "Content-Transfer-Encoding",
+    "value": "8bit"
+   }
+  ],
+  "message_id": "<golden@example.org>",
+  "subject": "Les photos du week-end",
+  "from_name": "Camille",
+  "from_address": "camille@example.org",
+  "reply_to": null,
+  "return_path": null,
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "Bonjour à tous,\n\nVoici les photos de la randonnée. Celle du lac est magnifique.\nÀ bientôt,\nCamille\n",
+  "html_body": "",
+  "urls": [],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": "Bonjour à tous,\n\nVoici les photos de la randonnée. Celle du lac est magnifique.\nÀ bientôt,\nCamille\n",
+ "features": {
+  "structured": {
+   "lexicon__body_uppercase_ratio": 0.06493506493506493,
+   "lexicon__subject_uppercase_ratio": 0.05555555555555555
+  },
+  "text": {
+   "58": 0.5172467827796936,
+   "67": 0.43650391697883606,
+   "69": 0.5238089561462402,
+   "76": 0.5172467827796936
+  }
+ },
+ "margin": -2.814673231041237,
+ "score": 0.054820477607486616,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": -0.39687209163499093,
+   "headers__hdr_reply_to_mismatch": -0.28036557294877323,
+   "urls__url_count": -0.27798749483408747,
+   "urls__url_distinct_domains": -0.23240624169597657,
+   "urls__url_ip_hosts": -0.2276412855076284,
+   "urls__url_max_host_entropy": 0.005883110716935417,
+   "urls__url_keyword_hits": -0.05208823682336815,
+   "urls__url_anchor_mismatches": -0.027140004890204867,
+   "lexicon__body_urgency_cues": 0.0017078397575548204,
+   "lexicon__body_credential_cues": 0.0025527047306371543,
+   "lexicon__body_uppercase_ratio": -0.02774100489728644,
+   "lexicon__subject_uppercase_ratio": -0.0007886425637738809
+  },
+  "text": {
+   "38": -0.00908005392959734,
+   "39": -0.005750251717882847,
+   "44": -0.0011146901432965625,
+   "45": -0.026616024770376803,
+   "46": 0.00016168374022032647,
+   "50": -0.048906497782400984,
+   "51": 0.0060716776567755005,
+   "53": 0.0007597761926590543,
+   "54": -0.005586945740899636,
+   "55": -0.0028878994840791806,
+   "57": -0.00335922980615424,
+   "58": 0.02729279779616942,
+   "59": -0.0008110271012025548,
+   "61": -0.03115671307433665,
+   "63": 0.0002636733317286666,
+   "67": 0.002363746564137195,
+   "68": -0.0003447077252636895,
+   "70": -0.011953687803037811,
+   "71": 0.011599848403591784,
+   "72": -0.0038951607248735444,
+   "73": -0.00015279596395431793,
+   "74": -0.00036692233806074855,
+   "76": 0.03425282146670426,
+   "78": 0.0001567364230873307,
+   "82": -0.00381658063930351,
+   "83": -0.00043082028292731596,
+   "84": -0.0022257068395277173,
+   "86": -0.0014721222776207632,
+   "94": -0.0004206576731774594
+  }
+ },
+ "bias": -1.224360576207374
+}

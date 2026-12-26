@@ -1,0 +1,130 @@
+{
+ "name": "html-only",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "Camille <camille@example.org>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "Agenda"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<golden@example.org>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/html; charset=utf-8"
+   },
+   {
+    "name": "Content-Transfer-Encoding",
+    "value": "8bit"
+   }
+  ],
+  "message_id": "<golden@example.org>",
+  "subject": "Agenda",
+  "from_name": "Camille",
+  "from_address": "camille@example.org",
+  "reply_to": null,
+  "return_path": null,
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "",
+  "html_body": "<html><head><title>hidden title</title><style>p{color:red}</style></head><body><p>Hello&nbsp;Louise,</p><p>The meeting moves to <b>Tues</b>day &amp; lunch follows.</p><script>var hidden = 1;</script></body></html>\n",
+  "urls": [],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": "Hello  , The meeting moves to Tues day & lunch follows.",
+ "features": {
+  "structured": {
+   "lexicon__body_uppercase_ratio": 0.0851063829787234,
+   "lexicon__subject_uppercase_ratio": 0.16666666666666666
+  },
+  "text": {
+   "46": 1.0,
+   "54": 0.3525771498680115,
+   "55": 0.3525771498680115,
+   "59": 0.30997106432914734,
+   "63": 0.2888846695423126,
+   "69": 0.24314165115356445,
+   "77": 0.2511668801307678,
+   "78": 0.2047392874956131,
+   "79": 0.3525771498680115,
+   "84": 0.2635434567928314,
+   "87": 0.2047392874956131,
+   "88": 0.3525771498680115,
+   "91": 0.21846480667591095
+  }
+ },
+ "margin": -2.726582237225313,
+ "score": 0.05994966068638071,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": -0.41598864686106185,
+   "headers__hdr_reply_to_mismatch": -0.2601441275330761,
+   "urls__url_count": -0.27379680183169774,
+   "urls__url_distinct_domains": -0.24514866826192322,
+   "urls__url_ip_hosts": -0.23041883126845067,
+   "urls__url_max_host_entropy": 0.004671337574935034,
+   "urls__url_keyword_hits": -0.05208823682336815,
+   "urls__url_anchor_mismatches": -0.0313536770903447,
+   "lexicon__body_urgency_cues": 0.0017078397575548204,
+   "lexicon__body_credential_cues": 0.0022757912527046117,
+   "lexicon__body_uppercase_ratio": 0.0766539240548927,
+   "lexicon__subject_uppercase_ratio": 0.022462376712794697
+  },
+  "text": {
+   "38": -0.012464469359119558,
+   "39": -0.005786891640659637,
+   "44": -0.0011146901432965625,
+   "45": -0.022839814131699453,
+   "46": -0.0001616837402203265,
+   "50": -0.05929169347836261,
+   "51": 0.0060716776567755005,
+   "53": 0.0007597761926590543,
+   "54": 0.03330045591389565,
+   "55": 0.01516920659685588,
+   "57": -0.002266088954852215,
+   "58": 0.011095747779153398,
+   "59": 0.006072321147191965,
+   "61": -0.04324691261632514,
+   "63": -0.0002636733317286666,
+   "67": -0.006351717816050556,
+   "68": -0.0003447077252636895,
+   "70": -0.014689804216938065,
+   "71": 0.011599848403591784,
+   "72": -0.0044097841564957165,
+   "73": -0.00015279596395431793,
+   "74": -0.00036692233806074855,
+   "76": 0.004311956596752385,
+   "78": -0.00554838187099137,
+   "82": -0.004396001856198545,
+   "83": -0.00043082028292731596,
+   "84": -0.0034152974138321043,
+   "86": -0.0014721222776207632,
+   "94": -0.0004206576731774594
+  }
+ },
+ "bias": -1.224360576207374
+}

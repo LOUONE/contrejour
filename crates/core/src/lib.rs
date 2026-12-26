@@ -6,8 +6,27 @@
 // Unlike `deny`, `forbid` cannot be switched off further down in the code.
 #![forbid(unsafe_code)]
 
+pub mod attachments;
+pub mod brand;
+pub mod calibration;
+pub mod chars;
+pub mod email;
+pub mod entropy;
+pub mod headers;
+pub mod html;
+pub mod lexicon;
+pub mod lists;
+pub mod model;
+pub mod parse;
+pub mod psl;
+pub mod scrub;
+pub mod shap;
 mod summarise;
 mod summary;
+pub mod tfidf;
+pub mod tree;
+pub mod urls;
+pub mod vocabulary;
 
 pub use summarise::summarise;
 pub use summary::{Attachment, Summary};

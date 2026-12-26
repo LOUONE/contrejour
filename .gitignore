@@ -15,3 +15,7 @@ private/
 .env*
 
 .DS_Store
+
+# The real model holds hashes of corpus n-grams. It stays out of git until ADR 0011 of mailguard is
+# decided. The tests use a toy model instead, made from invented emails: crates/core/tests/toy.
+/artifact/

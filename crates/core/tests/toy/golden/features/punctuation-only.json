@@ -1,0 +1,119 @@
+{
+ "name": "punctuation-only",
+ "email": {
+  "headers": [
+   {
+    "name": "From",
+    "value": "Camille <camille@example.org>"
+   },
+   {
+    "name": "To",
+    "value": "louise@example.org"
+   },
+   {
+    "name": "Subject",
+    "value": "Dots"
+   },
+   {
+    "name": "Message-ID",
+    "value": "<golden@example.org>"
+   },
+   {
+    "name": "Date",
+    "value": "Thu, 29 Oct 2026 10:00:00 +0000"
+   },
+   {
+    "name": "MIME-Version",
+    "value": "1.0"
+   },
+   {
+    "name": "Content-Type",
+    "value": "text/plain; charset=utf-8"
+   },
+   {
+    "name": "Content-Transfer-Encoding",
+    "value": "8bit"
+   }
+  ],
+  "message_id": "<golden@example.org>",
+  "subject": "Dots",
+  "from_name": "Camille",
+  "from_address": "camille@example.org",
+  "reply_to": null,
+  "return_path": null,
+  "to": [
+   "louise@example.org"
+  ],
+  "date": "2026-10-29T10:00:00Z",
+  "text_body": "... --- !!! ??? ***\n",
+  "html_body": "",
+  "urls": [],
+  "attachments": [],
+  "defects": []
+ },
+ "scrubbed_text": "... --- !!! ??? ***\n",
+ "features": {
+  "structured": {
+   "lexicon__body_exclamation_ratio": 0.2,
+   "lexicon__subject_uppercase_ratio": 0.25
+  },
+  "text": {
+   "61": 0.7071067690849304,
+   "70": 0.7071067690849304
+  }
+ },
+ "margin": -2.7826755927183866,
+ "score": 0.056633915625754455,
+ "flagged": {
+  "1pct": false,
+  "01pct": false
+ },
+ "contributions": {
+  "structured": {
+   "headers__hdr_reply_to_present": -0.4103732459981001,
+   "headers__hdr_reply_to_mismatch": -0.2743247903832717,
+   "urls__url_count": -0.27911859777705056,
+   "urls__url_distinct_domains": -0.23931349639152716,
+   "urls__url_ip_hosts": -0.22339461717578324,
+   "urls__url_max_host_entropy": 0.004671337574935034,
+   "urls__url_keyword_hits": -0.05208823682336815,
+   "urls__url_anchor_mismatches": -0.0313536770903447,
+   "lexicon__body_urgency_cues": 0.0017078397575548204,
+   "lexicon__body_credential_cues": 0.0022757912527046117,
+   "lexicon__body_uppercase_ratio": -0.0482931480834352,
+   "lexicon__subject_uppercase_ratio": 0.0030515612193071895
+  },
+  "text": {
+   "38": -0.00908005392959734,
+   "39": -0.013193212038897438,
+   "44": -0.007608517370521905,
+   "45": -0.026616024770376803,
+   "46": 0.00016168374022032647,
+   "50": -0.05053256281653515,
+   "51": 0.0060716776567755005,
+   "53": 0.0007597761926590543,
+   "54": -0.005586945740899636,
+   "55": -0.0028878994840791806,
+   "57": -0.006338760717292298,
+   "58": 0.011572965122617561,
+   "59": -0.002992836366936334,
+   "61": 0.08265476109907975,
+   "63": 0.0002636733317286666,
+   "67": -0.006351717816050556,
+   "68": -0.0003447077252636895,
+   "70": 0.026734024094352136,
+   "71": 0.011599848403591784,
+   "72": -0.010614465904251535,
+   "73": -0.00015279596395431793,
+   "74": -0.00036692233806074855,
+   "76": 0.004311956596752385,
+   "78": -0.0005047324537519071,
+   "82": -0.004775972839340941,
+   "83": -0.00043082028292731596,
+   "84": -0.0022257068395277173,
+   "86": -0.004866789758968107,
+   "94": -0.0004206576731774594
+  }
+ },
+ "bias": -1.224360576207374
+}

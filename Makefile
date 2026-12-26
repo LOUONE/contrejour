@@ -8,7 +8,7 @@ WASM_IN := target/wasm32-unknown-unknown/release/contrejour_wasm.wasm
 WASM_DIR := web/src/generated
 WASM_OUT := $(WASM_DIR)/contrejour_wasm_bg.wasm
 
-.PHONY: help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web build-prototype setup-e2e e2e e2e-screen e2e-network shots serve serve-lan size text check
+.PHONY: to-write parity help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web build-prototype setup-e2e e2e e2e-screen e2e-network shots serve serve-lan size text check
 
 help:
 	@echo "contrejour, available targets:"
@@ -17,6 +17,8 @@ help:
 	@echo "  lint     Check format and lints, Rust then web"
 	@echo "  format   Fix the format"
 	@echo "  test     Run all tests"
+	@echo \"  to-write  Run the tests of the three functions left to write"
+	@echo "  parity   Compare Rust and Python with the real model, in artifact/ (not in git)"
 	@echo "  setup-e2e  Download the three test browsers into web/node_modules"
 	@echo "  e2e      Build, test the main screen, then try to send data out of the prototype, in three browsers"
 	@echo "  e2e-screen, e2e-network  Only one half of e2e"
@@ -47,6 +49,13 @@ test: test-rust test-web
 
 test-rust:
 	cargo test --locked --workspace
+
+to-write:
+	cargo test --locked -p contrejour-core --test to_write -- --ignored
+
+# The same tests as `make test`, on the real model instead of the toy one.
+parity:
+	CONTREJOUR_ARTIFACT=$(CURDIR)/artifact cargo test --locked --release -p contrejour-core
 
 size: build-web build-prototype
 	@echo "WASM alone"
