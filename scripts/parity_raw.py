@@ -111,7 +111,11 @@ def structured_features(email: Email) -> dict[str, float]:
 
 
 def verdict_from_contributions(result: reader.Result) -> dict[str, bool]:
-    """The verdict of Python when the margin is bias plus contributions, as in Rust today."""
+    """The verdict of Python when the margin is the bias plus the contributions.
+
+    Rust adds them too, but `shap.rs` writes the formulas in another way, so its last digits differ
+    from these ones as well.
+    """
     contributions: dict[int, float] = {}
     for tree in MODEL.trees:
         ADD_CONTRIBUTIONS(tree, result.features, contributions)
