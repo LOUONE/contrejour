@@ -12,6 +12,7 @@ pub mod calibration;
 pub mod chars;
 pub mod email;
 pub mod entropy;
+pub mod filetypes;
 pub mod headers;
 pub mod html;
 pub mod lexicon;
