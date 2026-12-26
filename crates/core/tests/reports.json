@@ -1,0 +1,3139 @@
+{
+  "accents-composed": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Fete",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Un été à Genève, où l'élève a mangé une crêpe."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "93fdbda3845e84e9e5567db02dea68a9",
+    "details": {
+      "score": 0.054003,
+      "margin": -2.829428,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418548
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.27874
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.224939
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.032394
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "accents-decomposed": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Fete",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Un été à Genève, crêpe."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "413a76af67f981ffe979b07d33cb7114",
+    "details": {
+      "score": 0.053128,
+      "margin": -2.84544,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.416376
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.278522
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.271759
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.245657
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.230779
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": 0.033755
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "addresses-and-urls-in-text": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Contacts",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Write to bob.smith@example.org or see "
+            },
+            {
+              "text": "https://www.example.org/a?b=1#c",
+              "leadsTo": "www.example.org"
+            },
+            {
+              "text": ","
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "WWW.EXAMPLE.ORG/path",
+              "leadsTo": "www.example.org"
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "www.shop.example",
+              "leadsTo": "www.shop.example"
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "aa1a4296b66746cc2a9740eed90c7595",
+    "details": {
+      "score": 0.237354,
+      "margin": -1.254864,
+      "contributions": [
+        {
+          "feature": "urls__url_count",
+          "value": 0.528231
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": 0.465902
+        },
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.416376
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.271759
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.230779
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": 0.027474
+        }
+      ]
+    }
+  },
+  "attachment-double-extension": {
+    "level": "doubt",
+    "main": "disguised-file-1",
+    "evidence": [
+      {
+        "id": "disguised-file-1",
+        "strength": "strong",
+        "finding": {
+          "kind": "disguised-file",
+          "name": "invoice.pdf.exe",
+          "shown": "pdf",
+          "real": "exe"
+        }
+      }
+    ],
+    "sheet": {
+      "from": {
+        "name": "Accounts",
+        "host": "supplier.example"
+      },
+      "subject": "Your documents",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "See the invoice."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "1edd262303107685f93c46a5896de470",
+    "details": {
+      "score": 0.049135,
+      "margin": -2.921902,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418538
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.279407
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.027908
+        }
+      ]
+    }
+  },
+  "attachment-plain": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Accounts",
+        "host": "supplier.example"
+      },
+      "subject": "Your documents",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Here are the notes."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "8f128cbf3fb042ea8cdc459cbda09abb",
+    "details": {
+      "score": 0.050869,
+      "margin": -2.888001,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418538
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.279407
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.276164
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.032777
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "attachment-type-mismatch": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Accounts",
+        "host": "supplier.example"
+      },
+      "subject": "Your documents",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Here is the report."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "156ca3c00e78538bbad492d74445ad7a",
+    "details": {
+      "score": 0.049135,
+      "margin": -2.921902,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418538
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.279407
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.027908
+        }
+      ]
+    }
+  },
+  "blank-body": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Nothing here",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": []
+    },
+    "fingerprint": "003c54f359c3178023bc012cf7df338c",
+    "details": {
+      "score": 0.049135,
+      "margin": -2.921902,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418117
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.279268
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.02929
+        }
+      ]
+    }
+  },
+  "brand-in-display-name": {
+    "level": "doubt",
+    "main": "brand-mismatch-1",
+    "evidence": [
+      {
+        "id": "brand-mismatch-1",
+        "strength": "strong",
+        "finding": {
+          "kind": "brand-mismatch",
+          "brand": "PayPal",
+          "address": "no-reply@account-check.example"
+        }
+      },
+      {
+        "id": "asks-secrets-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "asks-secrets",
+          "what": "password"
+        }
+      },
+      {
+        "id": "deadline-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "deadline",
+          "hours": 24
+        }
+      }
+    ],
+    "sheet": {
+      "from": {
+        "name": "PayPal Security",
+        "host": "account-check.example",
+        "evidence": "brand-mismatch-1"
+      },
+      "subject": "Unusual activity",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Dear customer, Your account is suspended. Please "
+            },
+            {
+              "text": "verify your password",
+              "evidence": "asks-secrets-1"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "within 24 hours",
+              "evidence": "deadline-1"
+            },
+            {
+              "text": " at "
+            },
+            {
+              "text": "https://secure.account-check.example/login",
+              "leadsTo": "secure.account-check.example"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "d35958a46a2867eabfd964dd03e4e16d",
+    "details": {
+      "score": 0.274339,
+      "margin": -1.074265,
+      "contributions": [
+        {
+          "feature": "urls__url_count",
+          "value": 0.472354
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": 0.440894
+        },
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.376607
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.245199
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.201864
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": 0.098788
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.026745
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.023896
+        }
+      ]
+    }
+  },
+  "capital-with-long-lowercase": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Trip",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "İstanbul and STRASSE, Straße, ǅ."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "62d42918b25fa39056248741cc64ac51",
+    "details": {
+      "score": 0.053128,
+      "margin": -2.84544,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.416376
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.278522
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.271759
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.245657
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.230779
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": 0.033755
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "combining-marks-inside-words": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Hindi",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "हिन्दी and ภาษาไทย words."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "6cb878696f8f7e9e0dfd9a303acf2577",
+    "details": {
+      "score": 0.050869,
+      "margin": -2.888001,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418071
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.27874
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.276164
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.038217
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "digits": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Numbers",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Order 12345 of 29/10/2026, 3 items, room B12, ref 7f9q2."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "678dba14ea33acd41c62e756f887fc62",
+    "details": {
+      "score": 0.053128,
+      "margin": -2.84544,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.416376
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.278522
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.271759
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.245657
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.230779
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": 0.033755
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "emoji-and-symbols": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Party",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "See you at 8 🎉🍾! 100% sure → yes ✓"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "2070bda237c37c069994b2a9f8fbfbf8",
+    "details": {
+      "score": 0.057886,
+      "margin": -2.761144,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418105
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.278183
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.276189
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.245096
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.218199
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.051606
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.032394
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.030959
+        }
+      ]
+    }
+  },
+  "empty-body": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Nothing here",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": []
+    },
+    "fingerprint": "e35add3b065655948450ef794aa002dd",
+    "details": {
+      "score": 0.049135,
+      "margin": -2.921902,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418117
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.279268
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.02929
+        }
+      ]
+    }
+  },
+  "encoded-headers": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Service Clients Énergie",
+        "host": "energie.example"
+      },
+      "subject": "Vérifiez votre compte !",
+      "date": "",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Votre facture est prête. Réglez-la avant vendredi."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "71012c6a7e58f3f1fbcf08e61d7a773f",
+    "details": {
+      "score": 0.049135,
+      "margin": -2.921902,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418594
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.279268
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.028336
+        }
+      ]
+    }
+  },
+  "english-personal": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Carol",
+        "host": "example.org"
+      },
+      "subject": "Team offsite",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Hi Alice,"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "The offsite moves to the 14th. Please confirm your dietary needs."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Best,\nCarol"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "ededf9f206031532d1937608f34a23d0",
+    "details": {
+      "score": 0.078503,
+      "margin": -2.457745,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.407734
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.264034
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.262159
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.23637
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.206846
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031402
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": 0.02594
+        }
+      ]
+    }
+  },
+  "english-phishing": {
+    "level": "doubt",
+    "main": "brand-mismatch-1",
+    "evidence": [
+      {
+        "id": "brand-mismatch-1",
+        "strength": "strong",
+        "finding": {
+          "kind": "brand-mismatch",
+          "brand": "PayPal",
+          "address": "no-reply@secure-paypal.example"
+        }
+      },
+      {
+        "id": "link-to-ip-1",
+        "strength": "strong",
+        "finding": {
+          "kind": "link-to-ip",
+          "shown": "paypal.example",
+          "host": "198.51.100.7"
+        }
+      },
+      {
+        "id": "reply-elsewhere-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "reply-elsewhere",
+          "address": "support@other.example"
+        }
+      }
+    ],
+    "sheet": {
+      "from": {
+        "name": "PayPal Security",
+        "host": "secure-paypal.example",
+        "evidence": "brand-mismatch-1"
+      },
+      "subject": "Your mailbox is full",
+      "date": "",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Dear customer,"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "You have 5 pending messages. Upgrade your quota now at "
+            },
+            {
+              "text": "www.paypal.example",
+              "leadsTo": "198.51.100.7",
+              "evidence": "link-to-ip-1"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "2134d3b602e251a9a6050f00068ccef1",
+    "details": {
+      "score": 0.902227,
+      "margin": 1.89197,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": 0.775539
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": 0.531723
+        },
+        {
+          "feature": "urls__url_count",
+          "value": 0.51922
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": 0.447223
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": 0.3899
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": 0.097874
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": 0.058807
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.017402
+        }
+      ]
+    }
+  },
+  "every-kind": {
+    "level": "alert",
+    "main": "brand-mismatch-1",
+    "evidence": [
+      {
+        "id": "brand-mismatch-1",
+        "strength": "strong",
+        "finding": {
+          "kind": "brand-mismatch",
+          "brand": "PayPal",
+          "address": "alert@secure-paypal.example"
+        }
+      },
+      {
+        "id": "link-to-ip-1",
+        "strength": "strong",
+        "finding": {
+          "kind": "link-to-ip",
+          "shown": "paypal.com",
+          "host": "198.51.100.23"
+        }
+      },
+      {
+        "id": "link-with-decoy-1",
+        "strength": "strong",
+        "finding": {
+          "kind": "link-with-decoy",
+          "decoy": "paypal.com",
+          "host": "evil.example"
+        }
+      },
+      {
+        "id": "disguised-file-1",
+        "strength": "strong",
+        "finding": {
+          "kind": "disguised-file",
+          "name": "invoice.pdf.exe",
+          "shown": "pdf",
+          "real": "exe"
+        }
+      },
+      {
+        "id": "link-elsewhere-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "link-elsewhere",
+          "shown": "shop.example",
+          "host": "click.track.example"
+        }
+      },
+      {
+        "id": "unverified-sender-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "unverified-sender"
+        }
+      },
+      {
+        "id": "asks-secrets-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "asks-secrets",
+          "what": "password"
+        }
+      },
+      {
+        "id": "deadline-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "deadline",
+          "hours": 24
+        }
+      },
+      {
+        "id": "reply-elsewhere-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "reply-elsewhere",
+          "address": "desk@other.example"
+        }
+      },
+      {
+        "id": "known-wording-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "known-wording"
+        }
+      },
+      {
+        "id": "remote-image-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "remote-image",
+          "host": "pixel.track.example"
+        }
+      }
+    ],
+    "sheet": {
+      "from": {
+        "name": "PayPal Security",
+        "host": "secure-paypal.example",
+        "evidence": "brand-mismatch-1"
+      },
+      "subject": "Your account",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Dear",
+              "evidence": "known-wording-1"
+            },
+            {
+              "text": " customer, "
+            },
+            {
+              "text": "your",
+              "evidence": "known-wording-1"
+            },
+            {
+              "text": " account is suspended. Please "
+            },
+            {
+              "text": "verify your password",
+              "evidence": "asks-secrets-1"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "within 24 hours",
+              "evidence": "deadline-1"
+            },
+            {
+              "text": ":"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "www.paypal.com",
+              "leadsTo": "198.51.100.23",
+              "evidence": "link-to-ip-1"
+            },
+            {
+              "text": " or "
+            },
+            {
+              "text": "our site",
+              "leadsTo": "evil.example",
+              "evidence": "link-with-decoy-1"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "www.shop.example/help",
+              "leadsTo": "click.track.example",
+              "evidence": "link-elsewhere-1"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "host": "pixel.track.example",
+          "evidence": "remote-image-1"
+        }
+      ]
+    },
+    "fingerprint": "27a50b3dc9c587530d7739be610d39fb",
+    "details": {
+      "score": 0.334528,
+      "margin": -0.80972,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": 0.714254
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": 0.465033
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.249059
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.232472
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.201864
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": 0.050723
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": -0.034202
+        }
+      ]
+    }
+  },
+  "french-dinner": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Vendredi soir ?",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Coucou Louise,"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Tu viens manger à la maison vendredi ? Maman fait une raclette.\nDis-moi si tu amènes le dessert."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Bisous,\nCamille"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "05d6f723a2e75164860a4b36f1d9492e",
+    "details": {
+      "score": 0.054003,
+      "margin": -2.829428,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418594
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.288688
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.224939
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.028336
+        }
+      ]
+    }
+  },
+  "french-photos": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Les photos du week-end",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Bonjour à tous,"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Voici les photos de la randonnée. Celle du lac est magnifique.\nÀ bientôt,\nCamille"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "7f94ea749e1701bea403d84670ecb56a",
+    "details": {
+      "score": 0.05482,
+      "margin": -2.814673,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.396872
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.280366
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.277987
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.232406
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.227641
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.027741
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.02714
+        }
+      ]
+    }
+  },
+  "french-train": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Je suis en retard",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Salut, mon train a vingt minutes de retard. Commencez sans moi, j'arrive !"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "372e7a55c6df64068edf33b30c3c77c3",
+    "details": {
+      "score": 0.049135,
+      "margin": -2.921902,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418117
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.288688
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.02929
+        }
+      ]
+    }
+  },
+  "html-image-only": {
+    "level": "nothing",
+    "main": "remote-image-1",
+    "evidence": [
+      {
+        "id": "remote-image-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "remote-image",
+          "host": "img.shop.example"
+        }
+      }
+    ],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Offer",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "image",
+          "host": "img.shop.example",
+          "evidence": "remote-image-1"
+        }
+      ]
+    },
+    "fingerprint": "a2c3dbea5046f8b0e6468c3880817899",
+    "details": {
+      "score": 0.049135,
+      "margin": -2.921902,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418071
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.27874
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.033348
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "html-only": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Agenda",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Hello Louise,"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "The meeting moves to Tuesday & lunch follows."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "792bb20f6c5941162eb623cbbd308ebc",
+    "details": {
+      "score": 0.05995,
+      "margin": -2.726582,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.415989
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.273797
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.260144
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.245149
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.230419
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": 0.076654
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "link-anchor-mismatch": {
+    "level": "nothing",
+    "main": "link-elsewhere-1",
+    "evidence": [
+      {
+        "id": "link-elsewhere-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "link-elsewhere",
+          "shown": "bank.example",
+          "host": "tracker.other.example"
+        }
+      }
+    ],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Statement",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "https://www.bank.example/statement",
+              "leadsTo": "tracker.other.example",
+              "evidence": "link-elsewhere-1"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "bank.example",
+              "leadsTo": "www.bank.example"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "158509377b61f760e07cbe2e995f2b8d",
+    "details": {
+      "score": 0.245393,
+      "margin": -1.214106,
+      "contributions": [
+        {
+          "feature": "urls__url_count",
+          "value": 0.535495
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": 0.466608
+        },
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418071
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.279268
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": 0.059464
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.023399
+        }
+      ]
+    }
+  },
+  "link-port-and-depth": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Portal",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Open "
+            },
+            {
+              "text": "http://a.b.c.d.portal.example:8081/secure/update?id=1",
+              "leadsTo": "a.b.c.d.portal.example"
+            },
+            {
+              "text": " today."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "f9a07fac95bf40e2d91f9f6a4f2ea7d7",
+    "details": {
+      "score": 0.256519,
+      "margin": -1.159144,
+      "contributions": [
+        {
+          "feature": "urls__url_count",
+          "value": 0.535495
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": 0.466608
+        },
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418071
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.27874
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": 0.098788
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.027457
+        }
+      ]
+    }
+  },
+  "link-punycode": {
+    "level": "nothing",
+    "main": "asks-secrets-1",
+    "evidence": [
+      {
+        "id": "asks-secrets-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "asks-secrets",
+          "what": "password"
+        }
+      },
+      {
+        "id": "deadline-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "deadline",
+          "hours": 24
+        }
+      }
+    ],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Account alert",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Your account is suspended. Please "
+            },
+            {
+              "text": "verify your password",
+              "evidence": "asks-secrets-1"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "within 24 hours",
+              "evidence": "deadline-1"
+            },
+            {
+              "text": " at "
+            },
+            {
+              "text": "https://xn--bnk-ela.example/login",
+              "leadsTo": "xn--bnk-ela.example"
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "http://bánk.example/",
+              "leadsTo": "xn--bnk-ela.example"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "453aaa920351d9ce3c607b8d1290ae08",
+    "details": {
+      "score": 0.26189,
+      "margin": -1.133175,
+      "contributions": [
+        {
+          "feature": "urls__url_count",
+          "value": 0.472354
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": 0.440894
+        },
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.376607
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.245199
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.201864
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": 0.098788
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.026745
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.023896
+        }
+      ]
+    }
+  },
+  "link-to-ip": {
+    "level": "doubt",
+    "main": "link-to-ip-1",
+    "evidence": [
+      {
+        "id": "link-to-ip-1",
+        "strength": "strong",
+        "finding": {
+          "kind": "link-to-ip",
+          "shown": "bank.example",
+          "host": "198.51.100.23"
+        }
+      },
+      {
+        "id": "asks-secrets-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "asks-secrets",
+          "what": "password"
+        }
+      },
+      {
+        "id": "deadline-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "deadline",
+          "hours": 24
+        }
+      }
+    ],
+    "sheet": {
+      "from": {
+        "name": "Your Bank",
+        "host": "bank-login.example"
+      },
+      "subject": "Account alert",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Your account is suspended. Please "
+            },
+            {
+              "text": "verify your password",
+              "evidence": "asks-secrets-1"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "within 24 hours",
+              "evidence": "deadline-1"
+            },
+            {
+              "text": " at "
+            },
+            {
+              "text": "www.bank.example",
+              "leadsTo": "198.51.100.23",
+              "evidence": "link-to-ip-1"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "e9b9f945f3707e13fb47af5902191315",
+    "details": {
+      "score": 0.406961,
+      "margin": -0.520767,
+      "contributions": [
+        {
+          "feature": "urls__url_count",
+          "value": 0.472354
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": 0.440894
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": 0.382846
+        },
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.376607
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.245199
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": 0.098788
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": 0.050723
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.024142
+        }
+      ]
+    }
+  },
+  "link-userinfo": {
+    "level": "doubt",
+    "main": "link-to-ip-1",
+    "evidence": [
+      {
+        "id": "link-to-ip-1",
+        "strength": "strong",
+        "finding": {
+          "kind": "link-to-ip",
+          "shown": "bank.example",
+          "host": "198.51.100.7"
+        }
+      },
+      {
+        "id": "link-with-decoy-1",
+        "strength": "strong",
+        "finding": {
+          "kind": "link-with-decoy",
+          "decoy": "www.bank.example",
+          "host": "198.51.100.7"
+        }
+      },
+      {
+        "id": "asks-secrets-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "asks-secrets",
+          "what": "password"
+        }
+      },
+      {
+        "id": "deadline-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "deadline",
+          "hours": 24
+        }
+      }
+    ],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Sign in",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Your account is suspended. Please "
+            },
+            {
+              "text": "verify your password",
+              "evidence": "asks-secrets-1"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "within 24 hours",
+              "evidence": "deadline-1"
+            },
+            {
+              "text": " at "
+            },
+            {
+              "text": "https://www.bank.example@198.51.100.7/signin",
+              "leadsTo": "198.51.100.7",
+              "evidence": "link-to-ip-1"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "c171c2551dbc9117da2bbb1e95db9c84",
+    "details": {
+      "score": 0.38792,
+      "margin": -0.594596,
+      "contributions": [
+        {
+          "feature": "urls__url_count",
+          "value": 0.472354
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": 0.440894
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": 0.382846
+        },
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.376561
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.244672
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": 0.098788
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.027156
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.026745
+        }
+      ]
+    }
+  },
+  "long-body-cut": {
+    "level": "doubt",
+    "main": "link-to-ip-1",
+    "evidence": [
+      {
+        "id": "link-to-ip-1",
+        "strength": "strong",
+        "finding": {
+          "kind": "link-to-ip",
+          "shown": "http://198.51.100.9/login",
+          "host": "198.51.100.9"
+        }
+      }
+    ],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Long story",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous avons déjeuné près de la forêt. Le café était fermé, alors nous "
+            }
+          ]
+        }
+      ],
+      "cut": true
+    },
+    "fingerprint": "74c7ebf205a1ae908873cd0e793773df",
+    "details": {
+      "score": 0.423542,
+      "margin": -0.457363,
+      "contributions": [
+        {
+          "feature": "urls__url_count",
+          "value": 0.535495
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": 0.466608
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": 0.438205
+        },
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418071
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.288688
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": 0.098788
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.022601
+        }
+      ]
+    }
+  },
+  "long-word": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Key",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA xyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyzxyz"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "215024f61146516cee6eefb81db748db",
+    "details": {
+      "score": 0.053128,
+      "margin": -2.84544,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.416376
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.278522
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.271759
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.245657
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.230779
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": 0.033755
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "mailing-list": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Re: [dev] release plan",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "On Monday, Bob wrote:\n> Shall we ship the release on Friday?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Yes, the patch is merged. I will update the list.\n_______________\ndev mailing list"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "55d147c4706c53374d164fd3bb0c37e4",
+    "details": {
+      "score": 0.049135,
+      "margin": -2.921902,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418538
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.288827
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.230892
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.027908
+        }
+      ]
+    }
+  },
+  "newsletter": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "The Garden Letter",
+        "host": "news.example"
+      },
+      "subject": "What is new this month",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "The garden letter"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Five plants for a shady balcony, and our workshop on Saturday."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Read more",
+              "leadsTo": "click.news.example"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "You receive this letter because you subscribed. "
+            },
+            {
+              "text": "Unsubscribe",
+              "leadsTo": "click.news.example"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "2feb46c1196a2f898b1a5797bb05c539",
+    "details": {
+      "score": 0.261915,
+      "margin": -1.133053,
+      "contributions": [
+        {
+          "feature": "urls__url_count",
+          "value": 0.514999
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": 0.447099
+        },
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.408904
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.278965
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.217728
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.051606
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031007
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.021745
+        }
+      ]
+    }
+  },
+  "nfkd-compatibility": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Office",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "The ﬁnal ＰＡＹＰＡＬ oﬃce ① ½ ™ ℡."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "d5eac2b5dc38e39c61ab42ba7dd52bdd",
+    "details": {
+      "score": 0.053128,
+      "margin": -2.84544,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.416319
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.278522
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.271899
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.245657
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.230779
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": 0.034183
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "no-headers": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "",
+        "host": ""
+      },
+      "subject": "",
+      "date": "",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Just a body, without any header."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "2913d84a058533c30db618c048bf1122",
+    "details": {
+      "score": 0.049135,
+      "margin": -2.921902,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.419035
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.279268
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.027454
+        }
+      ]
+    }
+  },
+  "no-known-term": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Runes",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "ᚠᚢᚦ ᚨᚱᚲ ᚷᚹᚺ"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "3beda02b6f61f44839b24a71c5a4419f",
+    "details": {
+      "score": 0.049135,
+      "margin": -2.921902,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418071
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.27874
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.033348
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "one-letter-words": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Quiz",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "a b c d e I O U x y z"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "6049f6cf9e3526f11677f70ce13f7b96",
+    "details": {
+      "score": 0.053128,
+      "margin": -2.84544,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.416376
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.278522
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.271759
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.245657
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.230779
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": 0.033755
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "punctuation-only": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Dots",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "... --- !!! ??? ***"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "fbf6a85bceb8477cf79e6e7cbc239646",
+    "details": {
+      "score": 0.056634,
+      "margin": -2.782676,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.410373
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.279119
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.274325
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.239313
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.223395
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.048293
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "recipient-name-in-body": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Hello",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Hi Louise, LOUISE's bag is here. Louisette too."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "87700182f2b36300053d1b21065b2621",
+    "details": {
+      "score": 0.053128,
+      "margin": -2.84544,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.416376
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.278522
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.271759
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.245657
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.230779
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": 0.033755
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "repeated-terms": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Account",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "verify verify verify your account your account account now now now now."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "a83d6fed7f9dddfd4dd2b3a29406f020",
+    "details": {
+      "score": 0.066556,
+      "margin": -2.622985,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.380809
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.249059
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.245808
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.232472
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.202396
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.033846
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.026745
+        }
+      ]
+    }
+  },
+  "reply-to-elsewhere": {
+    "level": "nothing",
+    "main": "reply-elsewhere-1",
+    "evidence": [
+      {
+        "id": "reply-elsewhere-1",
+        "strength": "weak",
+        "finding": {
+          "kind": "reply-elsewhere",
+          "address": "office@mailbox.example"
+        }
+      }
+    ],
+    "sheet": {
+      "from": {
+        "name": "The Director",
+        "host": "example.org"
+      },
+      "subject": "Quick favour",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "Are you at your desk? I need you to buy gift cards. Reply here only."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "75b9c0ff6330e8cc8f9e4460c8780d66",
+    "details": {
+      "score": 0.403806,
+      "margin": -0.532919,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": 0.776371
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": 0.513857
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.273771
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.235809
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.205583
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.051606
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031007
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.018139
+        }
+      ]
+    }
+  },
+  "short-words": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Quiz",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "we go to it if he is up at my so no"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "7f4990ab98f28fbb7f477e639d91727c",
+    "details": {
+      "score": 0.049135,
+      "margin": -2.921902,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418071
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.27874
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.230892
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.033348
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "underscores-and-hyphens": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Code",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "snake_case __init__ user-name e-mail don't."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "c3274ac18a328887980528c8502ac8b8",
+    "details": {
+      "score": 0.049135,
+      "margin": -2.921902,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.418071
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.282352
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.27874
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.24603
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.231053
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.033348
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.031354
+        }
+      ]
+    }
+  },
+  "unusual-spaces": {
+    "level": "nothing",
+    "main": null,
+    "evidence": [],
+    "sheet": {
+      "from": {
+        "name": "Camille",
+        "host": "example.org"
+      },
+      "subject": "Spaces",
+      "date": "2026-10-29T10:00:00Z",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "one two three　four\tfive  six​seven."
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "f5b1fdbd07ecb9071a04c9fc27faf713",
+    "details": {
+      "score": 0.05482,
+      "margin": -2.814673,
+      "contributions": [
+        {
+          "feature": "headers__hdr_reply_to_present",
+          "value": -0.394163
+        },
+        {
+          "feature": "urls__url_count",
+          "value": -0.277987
+        },
+        {
+          "feature": "headers__hdr_reply_to_mismatch",
+          "value": -0.270418
+        },
+        {
+          "feature": "urls__url_distinct_domains",
+          "value": -0.232406
+        },
+        {
+          "feature": "urls__url_ip_hosts",
+          "value": -0.227641
+        },
+        {
+          "feature": "urls__url_keyword_hits",
+          "value": -0.052088
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.033846
+        },
+        {
+          "feature": "urls__url_anchor_mismatches",
+          "value": -0.02714
+        }
+      ]
+    }
+  }
+}
