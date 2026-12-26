@@ -1,88 +1,119 @@
-.tools {
-  position: relative;
-  /* Above the glow of the lamp, and above all the rest on a phone, where the button floats. */
-  z-index: 4;
-  margin: 12px 0 8px;
+.header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 22px;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+}
+
+.mark {
+  width: 30px;
+  height: 26px;
+}
+
+.mark-sun,
+.mark-through {
+  fill: var(--sun);
+}
+
+.mark-sheet {
+  fill: var(--paper-lit);
+}
+
+.mark-through {
+  fill-opacity: 0.45;
+}
+
+.lead {
+  color: var(--cream-soft);
+  font-size: 15px;
+}
+
+.languages {
+  display: flex;
+  gap: 14px;
+  margin-inline-start: auto;
+  font-size: 15px;
 }
 
 .examples {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 16px;
+  column-gap: 20px;
+  margin-top: 14px;
   font-size: 15px;
 }
 
-.examples .choice[aria-pressed="true"] {
-  font-weight: 650;
-}
-
-/* Near the thumb. */
-.light-button {
-  position: fixed;
-  z-index: 9;
-  bottom: calc(18px + env(safe-area-inset-bottom));
-  left: 50%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 50px;
-  padding: 0 24px;
-  border-radius: 25px;
-  background: var(--ink);
-  box-shadow: 0 8px 24px rgb(14 26 51 / 35%);
-  color: var(--sheet);
-  font-weight: 600;
+/* A choice between a few words: the languages and the examples. */
+.choice {
+  color: var(--cream-soft);
+  line-height: 32px;
   white-space: nowrap;
-  transform: translateX(-50%);
-  transition:
-    background-color 0.5s,
-    color 0.5s;
 }
 
-.light-button:focus-visible {
-  border-radius: 25px;
+.choice[aria-pressed="true"] {
+  color: var(--cream);
+  font-weight: 700;
+  text-decoration: underline 2px;
+  text-underline-offset: 7px;
 }
 
-[data-room="night"] .light-button {
-  background: var(--light);
-  color: var(--ink);
+/* There is no room for it. Screen readers still read it. */
+@media (width < 1200px) {
+  .lead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
-.light-button kbd {
-  padding: 2px 6px;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  font: 500 12px var(--font-mono);
-  opacity: 0.8;
-}
+@media (pointer: coarse) {
+  .choice {
+    min-width: 44px;
+    line-height: 44px;
+  }
 
-@media (width < 900px), (pointer: coarse) {
-  .light-button span {
-    display: none;
+  .languages {
+    gap: 0;
+
+    & .choice {
+      text-align: center;
+    }
   }
 }
 
 @media (width >= 900px) {
-  .tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px 16px;
-    margin: 0 0 14px;
+  .languages {
+    justify-content: flex-end;
+    width: 92px;
   }
 
+  /* Before the languages. In the document, it stays before the email that it changes. */
   .examples {
-    column-gap: 18px;
-    font-size: 16px;
+    position: absolute;
+    top: 22px;
+    right: calc(28px + 92px + 8px);
+    margin: 0;
   }
 
-  .light-button {
-    position: static;
-    min-height: 44px;
-    padding: 0 16px 0 18px;
-    border-radius: 22px;
-    box-shadow: none;
-    transform: none;
+  @media (pointer: coarse) {
+    .header {
+      padding-top: 16px;
+    }
+
+    .examples {
+      top: 16px;
+    }
   }
 }

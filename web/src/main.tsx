@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import './trial.css';
+import './tokens.css';
 import { Screen } from './screen/Screen.tsx';
 
 const root = document.getElementById('root');

@@ -1,99 +1,41 @@
-/* The paper and the lamp. See docs/design.md for the idea. */
+/* The sheet and the light on it. See DESIGN.md for the idea. */
 
 .letter {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  align-self: start;
+  width: 100%;
+  margin-top: 18px;
 }
 
 .stack {
   /* The radius of the light, and the part of it that is not faded. At rest, this part must hold the
      whole truth: screen.e2e.ts checks it. */
-  --radius: 170px;
-  --clear: 88%;
+  --radius: 190px;
+  --clear: 82%;
+  --leak: 30px;
+  --leak-down: 6px;
 
   position: relative;
-  z-index: 2;
-  flex: 1;
-}
-
-[data-lamp="room"] .stack {
-  --radius: 190px;
-  --clear: 78%;
-}
-
-/* The two papers */
-
-.front,
-.lit {
-  --line: rgb(19 32 59 / 16%);
-  --paper-soft: var(--ink-soft);
-  --paper-link: var(--pattern);
-  --paper-image: rgb(68 83 111 / 9%);
-  --fold: rgb(19 32 59 / 7%);
-  --fold-light: rgb(255 255 255 / 80%);
-
-  border-radius: 2px;
+  /* Behind the drawn paper, and alone when nothing can draw it. */
+  background: var(--paper-shade);
+  /* The light that leaks around the sheet, and its shadow towards you. The light must not reach the
+     text above: scene.e2e.ts measures it. */
+  box-shadow:
+    0 var(--leak-down) var(--leak) color-mix(in srgb, var(--sky-glow) 28%, transparent),
+    0 24px 60px var(--shadow);
   color: var(--ink);
 }
 
-.lit {
-  --paper-image: transparent;
+:root:not([data-scene]) .stack {
+  background: color-mix(in srgb, var(--paper-shade) 78%, var(--sky-night));
 }
 
+/* The text. The canvas of the paper is under it. */
 .front {
   position: relative;
-  height: 100%;
-  background: var(--sheet);
-  box-shadow:
-    0 1px 1px rgb(19 32 59 / 10%),
-    0 14px 36px -8px rgb(19 32 59 / 22%);
-  transition:
-    background-color 0.5s,
-    color 0.5s;
 }
 
-[data-lamp="room"][data-room="night"] .front {
-  --line: rgb(159 176 204 / 20%);
-  --paper-soft: var(--night-text-soft);
-  --paper-link: var(--night-text-soft);
-  --paper-image: rgb(159 176 204 / 7%);
-  --fold: rgb(19 32 59 / 40%);
-  --fold-light: rgb(255 255 255 / 5%);
-
-  background: #1a2947;
-  box-shadow:
-    0 20px 60px rgb(0 0 0 / 40%),
-    inset 0 0 0 1px rgb(159 176 204 / 10%);
-  color: var(--night-text-soft);
-}
-
-/* A letter is folded in three. */
-.front::before,
-.lit::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    transparent calc(33.3% - 1px),
-    var(--fold) 33.3%,
-    var(--fold-light) calc(33.3% + 1px),
-    transparent calc(33.3% + 14px),
-    transparent calc(66.6% - 1px),
-    var(--fold) 66.6%,
-    var(--fold-light) calc(66.6% + 1px),
-    transparent calc(66.6% + 14px)
-  );
-}
-
-.lit {
-  /* Fibres, then the lines of the mould, then the light. */
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .06' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .80 0 0 0 0 .55 0 0 0 0 .16 0 0 0 .28 -.113'/%3E%3C/filter%3E%3Crect width='480' height='480' filter='url(%23f)'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(0deg, rgb(168 112 28 / 3.3%) 0 1px, transparent 1px 4px),
-    radial-gradient(90% 80% at 50% 42%, #fffaea, var(--light) 60%, #fbe5b2);
-}
-
-/* The lamp. lamp.ts moves the hole, and the paper inside it the other way. */
+/* The truths. lamp.ts moves the hole, and the copy inside it the other way. */
 
 .clip {
   position: absolute;
@@ -101,7 +43,6 @@
   /* So that the lit copy can take the size of the sheet, with cqw and cqh. */
   container-type: size;
   overflow: hidden;
-  border-radius: 2px;
   pointer-events: none;
 }
 
@@ -115,92 +56,25 @@
   border-radius: 50%;
   /* Transparent before the edge: WebKit draws a faint line where a mask is cut. */
   mask: radial-gradient(closest-side, #000 var(--clear), transparent 98%) no-repeat;
-  animation: lamp-on 0.6s;
 }
 
-[data-lamp="room"] .hole {
-  mask-image: radial-gradient(
-    closest-side,
-    #000 var(--clear),
-    rgb(0 0 0 / 72%) 87%,
-    transparent 98%
-  );
-}
-
+/* The front copy already prints the ordinary text: here it only takes its place. */
 .lit {
   position: absolute;
   top: var(--radius);
   left: var(--radius);
   width: 100cqw;
   height: 100cqh;
+  color: transparent;
 }
 
-/* The light gets warmer towards its edge. */
-.hole::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  /* Tints the paper and leaves the ink dark. */
-  mix-blend-mode: multiply;
-  background: radial-gradient(
-    closest-side,
-    transparent 40%,
-    rgb(255 200 90 / 30%) 84%,
-    rgb(222 146 36 / 50%)
-  );
+/* Without the drawn paper, the lit copy brings its own, with all its text. */
+[data-scene="css"] .lit {
+  background: var(--paper-lit);
+  color: var(--ink);
 }
 
-[data-lamp="room"] .hole::after {
-  background: radial-gradient(
-    closest-side,
-    transparent calc(var(--clear) * 0.55),
-    rgb(240 164 62 / 34%) var(--clear),
-    rgb(196 104 24 / 72%) 92%,
-    rgb(160 76 16 / 80%)
-  );
-}
-
-/* What leaks around the sheet, on the table and the envelope. */
-.halo {
-  position: absolute;
-  top: -450px;
-  left: -450px;
-  width: 900px;
-  height: 900px;
-  background: radial-gradient(
-    closest-side,
-    rgb(255 170 70 / 27%),
-    rgb(255 150 60 / 10%) 48%,
-    transparent 80%
-  );
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.6s;
-}
-
-[data-lamp="room"][data-room="night"] .halo {
-  opacity: 1;
-}
-
-/* The room before it goes dark: the lamp is still off. */
-[data-lamp="room"][data-room="day"] .hole {
-  opacity: 0;
-  animation: none;
-}
-
-@keyframes lamp-on {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes all-on {
-  from {
-    opacity: 0.3;
-  }
-}
-
-/* The handle, for fingers and for the keyboard */
+/* The handle, for fingers and for the keyboard: a small sun */
 
 .handle {
   position: absolute;
@@ -214,23 +88,23 @@
 
 .handle:focus-visible {
   border-radius: 50%;
+  outline-color: var(--ink);
 }
 
 .handle svg {
   display: block;
-  fill: var(--light);
-  stroke: var(--doubt);
-  stroke-width: 1.5;
+  fill: var(--sun);
 }
 
 .handle path {
   fill: none;
+  stroke: var(--ink);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-[data-lamp="room"][data-room="day"] .handle {
+[data-sun="rising"] .handle {
   opacity: 0;
 }
 
@@ -242,21 +116,29 @@
 }
 
 @media (width >= 900px) {
-  .stack {
-    --radius: 180px;
+  .letter {
+    margin: 0 0 76px;
   }
 
-  [data-lamp="room"] .stack {
+  .stack {
     --radius: 250px;
     --clear: 66%;
+    --leak: 60px;
+    --leak-down: 8px;
   }
 }
 
 /* The whole sheet is lit */
-[data-light="all"][data-room="night"] {
+
+@keyframes all-on {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-light="all"] {
   & .hole,
-  & .lit,
-  & .halo {
+  & .lit {
     /* biome-ignore lint/complexity/noImportantStyles: lamp.ts writes the transforms on the elements. */
     transform: none !important;
   }
@@ -265,13 +147,9 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    border-radius: 2px;
+    border-radius: 0;
     mask: none;
-    animation: all-on 0.4s;
-  }
-
-  & .hole::after {
-    display: none;
+    animation: all-on var(--light-all);
   }
 
   & .lit {
@@ -279,19 +157,12 @@
     left: 0;
   }
 
-  & .halo {
-    inset: 0;
-    width: auto;
-    height: auto;
-    background: none;
-    box-shadow:
-      0 0 26px rgb(255 205 120 / 55%),
-      0 0 90px rgb(255 170 70 / 30%),
-      0 0 260px rgb(255 150 60 / 16%);
-    opacity: 1;
-  }
-
   & .handle {
     visibility: hidden;
   }
+}
+
+/* The sun is not up yet. During the sunrise, lamp.ts writes the opacity. */
+:root:not([data-sun]) .hole {
+  opacity: 0;
 }

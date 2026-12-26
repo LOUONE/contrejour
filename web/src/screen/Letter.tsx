@@ -13,7 +13,10 @@ type Props = {
   parts: LampControls['parts'];
 };
 
-/** The front sheet, and over it the lit copy, seen through the hole that the lamp moves. */
+/**
+ * Three layers: the paper, which the scene draws, then the text, then a second copy of the text where
+ * only the truths have ink. You see this copy through the round hole that the lamp moves.
+ */
 export function Letter({ report, strings, selected, onSelect, parts }: Props) {
   // The lit copy covers the front one, so it must draw the focus ring in its place.
   const [focused, setFocused] = useState<string | null>(null);
@@ -30,21 +33,22 @@ export function Letter({ report, strings, selected, onSelect, parts }: Props) {
 
   return (
     <div className="stack" ref={parts.sheet} data-testid="sheet">
-      <div className="halo" ref={parts.halo} />
+      {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a canvas is not focusable without a tabindex. */}
+      <canvas className="paper" ref={parts.paper} aria-hidden="true" />
       <article className="front">
         <Sheet report={report} strings={strings} passages={{ ...passages, lit: false }} />
       </article>
       <div className="clip" aria-hidden="true" inert>
         <div className="hole" ref={parts.hole} data-testid="light">
-          <div className="lit" ref={parts.paper}>
+          <div className="lit" ref={parts.lit}>
             <Sheet report={report} strings={strings} passages={{ ...passages, lit: true }} />
           </div>
         </div>
       </div>
-      <button type="button" className="handle" ref={parts.handle} aria-label={strings.moveLamp}>
+      <button type="button" className="handle" ref={parts.handle} aria-label={strings.moveSun}>
         <svg viewBox="0 0 56 56" aria-hidden="true">
-          <circle cx="28" cy="28" r="27" />
-          <path d="M21 24l7-7 7 7M21 32l7 7 7-7" />
+          <circle cx="28" cy="28" r="15" />
+          <path d="M23 8l5-5 5 5M23 48l5 5 5-5M8 23l-5 5 5 5M48 23l5 5-5 5" />
         </svg>
       </button>
     </div>
