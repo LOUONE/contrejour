@@ -85,7 +85,11 @@ const checkReport = object(
         date: string,
         blocks: listOf(block),
       },
-      { cut: oneOf(true) },
+      {
+        cut: oneOf(true),
+        replyTo: object({ address: string }, { evidence: string }),
+        files: listOf(object({ name: string }, { evidence: string })),
+      },
     ),
     fingerprint: (value) => expect(value).toMatch(/^[0-9a-f]{32}$/),
   },

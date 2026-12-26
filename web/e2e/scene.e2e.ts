@@ -1,10 +1,13 @@
 import type { Browser, Page } from '@playwright/test';
+import { examples } from '../src/examples.ts';
 import {
   ARRIVES,
   capture,
   expect,
   expectLightOn,
   light,
+  mainOf,
+  rankOf,
   spot,
   test,
   withoutMotion,
@@ -214,8 +217,8 @@ test('at rest, the page draws nothing', async ({ page, open }) => {
   expect(await draws(page)).toBe(before);
 
   // And it wakes up.
-  await page.getByTestId('evidence').getByRole('button').nth(1).click();
-  await expectLightOn(page, spot(page, 'link'));
+  await page.getByTestId('evidence').getByRole('button').nth(rankOf('link-to-ip')).click();
+  await expectLightOn(page, spot(page, 'link-to-ip-1'));
   expect(await draws(page)).toBeGreaterThan(before);
   await expectRest(page);
 });
@@ -225,8 +228,10 @@ test('without WebGL2, the screen still says everything', async ({ page, open }) 
   await open();
   expect(await scene(page)).toBe('css');
   await expect(page.getByRole('heading', { name: 'Ne clique pas.' })).toBeVisible();
-  await expect(page.getByTestId('evidence').getByRole('button')).toHaveCount(4);
-  await expectLightOn(page, spot(page, 'sender'));
+  await expect(page.getByTestId('evidence').getByRole('button')).toHaveCount(
+    examples.fr.paypal.evidence.length,
+  );
+  await expectLightOn(page, spot(page, mainOf('paypal')));
   await expect(page.locator('.lit .truth').first()).toBeVisible();
   await page.keyboard.press('l');
   await expect(page.locator('html')).toHaveAttribute('data-light', 'all');
@@ -267,7 +272,7 @@ test('the sun rises once', async ({ page, open }) => {
   await recordSun(page);
   await open();
   await page.getByRole('button', { name: 'La newsletter' }).click();
-  await expectLightOn(page, spot(page, 'link'));
+  await expectLightOn(page, spot(page, mainOf('newsletter')));
   expect(await seenSun(page)).toEqual(['rising', 'up']);
 });
 
@@ -303,7 +308,7 @@ for (const width of [390, 1440]) {
       await route.fulfill({ response, body });
     });
     await open();
-    await expect(spot(page, 'sender')).toContainText('[U+202E][U+2066]long-');
+    await expect(spot(page, mainOf('paypal'))).toContainText('[U+202E][U+2066]long-');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const outside = await page.evaluate(
       () =>
@@ -350,8 +355,8 @@ test.describe('without a graphics card', () => {
     // Opening the page is not measured: to answer that it has no graphics card, Chromium first starts
     // its own software renderer, which takes 0.5 to 5 seconds on slow cores. From here on, it is us.
     await page.evaluate(() => Object.assign(window, { longest: 0 }));
-    await page.getByTestId('evidence').getByRole('button').nth(1).click();
-    await expectLightOn(page, spot(page, 'link'));
+    await page.getByTestId('evidence').getByRole('button').nth(rankOf('link-to-ip')).click();
+    await expectLightOn(page, spot(page, 'link-to-ip-1'));
     const longest = await page.evaluate(() => (window as unknown as { longest: number }).longest);
     expect(longest).toBeLessThan(500);
     await page.close();
