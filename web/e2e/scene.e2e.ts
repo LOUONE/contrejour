@@ -344,16 +344,16 @@ test.describe('without a graphics card', () => {
         last = now;
       }, 10);
     });
-    // The first page also starts the software renderer, to ask its name. This looks at the second.
-    for (const _visit of ['first', 'second']) {
-      await page.goto(`http://127.0.0.1:${site.port}/?lang=fr`);
-      await expect(page.locator('html')).toHaveAttribute('data-sun', 'up', ARRIVES);
-    }
+    await page.goto(`http://127.0.0.1:${site.port}/?lang=fr`);
+    await expect(page.locator('html')).toHaveAttribute('data-sun', 'up', ARRIVES);
     expect(await scene(page)).toBe('css');
+    // Opening the page is not measured: to answer that it has no graphics card, Chromium first starts
+    // its own software renderer, which takes 0.5 to 5 seconds on slow cores. From here on, it is us.
+    await page.evaluate(() => Object.assign(window, { longest: 0 }));
     await page.getByTestId('evidence').getByRole('button').nth(1).click();
     await expectLightOn(page, spot(page, 'link'));
     const longest = await page.evaluate(() => (window as unknown as { longest: number }).longest);
-    expect(longest).toBeLessThan(1_000);
+    expect(longest).toBeLessThan(500);
     await page.close();
   });
 });

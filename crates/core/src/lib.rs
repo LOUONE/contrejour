@@ -16,6 +16,7 @@ pub mod filetypes;
 pub mod headers;
 pub mod html;
 pub mod lexicon;
+pub mod links;
 pub mod lists;
 pub mod model;
 pub mod parse;
