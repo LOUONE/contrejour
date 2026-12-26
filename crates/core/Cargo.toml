@@ -13,6 +13,11 @@ serde.workspace = true
 serde_json.workspace = true
 unicode-normalization.workspace = true
 
+[features]
+# Chinese, Japanese and Korean charsets, with the tables of `encoding_rs`. Off, because they add
+# 98 KB to the WASM once compressed with brotli.
+asian-charsets = ["mail-parser/full_encoding"]
+
 [dev-dependencies]
 proptest.workspace = true
 
