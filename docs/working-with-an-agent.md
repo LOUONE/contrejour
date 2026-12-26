@@ -30,7 +30,7 @@ text of the site now says something weaker, and the [threat model](threat-model.
 
 Nine verdicts out of 2,113 differed between the Rust core and the Python reference. It came from the last
 digit of a sum. Once Rust added the numbers in the same order, all 2,113 agreed. The parity test was
-green, and the false alarms on honest mail had gone from 5 to 14.
+green, and the honest emails over the threshold had gone from 5 to 14.
 
 Ten honest emails go through the trees in exactly the same way, so they have the same score, and the
 threshold had been set on that score. Any difference in the last digit put all ten above it. The

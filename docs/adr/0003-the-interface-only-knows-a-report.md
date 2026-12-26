@@ -4,8 +4,8 @@ Date: 2026-12-25. Status: accepted.
 
 ## Context
 
-Phase 1 builds the main screen before the Rust core exists. The two must fit together in phase 4. The
-core reads a file written by a possible attacker, and the interface speaks two languages.
+The main screen was built before the Rust core existed, and the two had to fit together later. The core
+reads a file written by a possible attacker, and the interface speaks two languages.
 
 ## Choice
 
@@ -18,8 +18,8 @@ The core returns one object, a `Report` (`web/src/report.ts`), and the interface
 - **Positions by name.** Each piece of evidence has an id, and the text it is about carries the same
   id. The lamp uses it to find the passage.
 - **The sheet shows what a mail client would show**, so the text of the HTML part when there is one.
-  mailguard reads the plain text part instead. When the two differ, that is worth a piece of evidence:
-  phase 3 decides how.
+  The model reads the plain text part instead, like mailguard. An email where the two parts say
+  different things gets no evidence for it today.
 
 ## Refused
 
@@ -30,6 +30,6 @@ The core returns one object, a `Report` (`web/src/report.ts`), and the interface
 
 ## Consequences
 
-- The screen can be built and tested without the core, with made-up reports.
-- In phase 3 the Rust types must match `report.ts`. A test will read real reports with both.
+- The screen could be built and tested without the core, with made-up reports.
+- The Rust types must match `report.ts`. A test reads the same reports with both.
 - The sheet does not look exactly like the original email. Colours, tables and logos are lost.

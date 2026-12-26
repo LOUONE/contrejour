@@ -29,6 +29,6 @@ its own in 30 seconds.
 
 - The golden files show whether the Rust core and the Python code agree.
 - A new model means a new artifact, exported from mailguard and copied here.
-- Changes to mailguard go through a branch and a PR there, and never change how its served model
-  behaves.
-- The artifact does not exist yet. It comes in phase 2.
+- The model of the browser is not the one that mailguard serves. It is trained the same way on 2,000
+  terms instead of up to 50,000, so that it fits in a page. mailguard's ADR 0011 compares the two.
+- What we need from mailguard is added there without changing how its served model behaves.
