@@ -4,11 +4,15 @@ import type {
   Failed,
   FailureReason,
   Ready,
+  Refusal,
   WorkerResponse,
 } from './worker/messages.ts';
 
 export const TIMEOUT_MS = 5_000;
 export const MAX_BYTES = 25 * 1024 * 1024;
+
+/** The worker read the file and is ready for the next one. */
+const REFUSALS: readonly FailureReason[] = ['not-an-email', 'outlook-format'] satisfies Refusal[];
 
 const failed = (reason: FailureReason): Failed => ({ type: 'failed', reason });
 
@@ -42,14 +46,14 @@ export class Analyser {
     this.#startWorker();
   }
 
-  /** Reads and parses an email. Calls wait for each other, so there is one answer to expect. */
-  analyse(email: Blob, repeat = 1): Promise<Done | Failed> {
-    const result = this.#lastAnalysis.then(() => this.#analyseNow(email, repeat));
+  /** Reads and analyses an email. Calls wait for each other, so there is one answer to expect. */
+  analyse(email: File): Promise<Done | Failed> {
+    const result = this.#lastAnalysis.then(() => this.#analyseNow(email));
     this.#lastAnalysis = result;
     return result;
   }
 
-  async #analyseNow(email: Blob, repeat: number): Promise<Done | Failed> {
+  async #analyseNow(email: File): Promise<Done | Failed> {
     if (email.size > MAX_BYTES) return failed('too-large');
 
     let bytes: ArrayBuffer;
@@ -70,7 +74,7 @@ export class Analyser {
         this.#answer = null;
         resolve(result);
       };
-      const request: AnalyseRequest = { type: 'analyse', bytes, repeat };
+      const request: AnalyseRequest = { type: 'analyse', bytes, name: email.name };
       worker.postMessage(request, [bytes]);
     });
   }
@@ -97,7 +101,8 @@ export class Analyser {
         this.#answer?.(response);
         break;
       case 'failed':
-        this.#fail(response.reason);
+        if (REFUSALS.includes(response.reason)) this.#answer?.(response);
+        else this.#fail(response.reason);
         break;
     }
   }
