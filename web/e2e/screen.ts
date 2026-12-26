@@ -151,7 +151,9 @@ export async function expectNoViolation(page: Page, state?: string): Promise<voi
   await page.evaluate(() =>
     Promise.all(document.getAnimations().map(({ finished }) => finished)).then(() => undefined),
   );
-  const { violations } = await new AxeBuilder({ page }).analyze();
+  // axe has a rule about small targets, 24 px, and does not turn it on by default.
+  const rules = { 'target-size': { enabled: true } };
+  const { violations } = await new AxeBuilder({ page }).options({ rules }).analyze();
   const found = violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)]);
   expect(found, state).toEqual([]);
 }

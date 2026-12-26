@@ -41,6 +41,9 @@ The site is one HTML file, and its policy allows no address at all.
   with gzip. This is acceptable: people come here once in a while, for one email, and a file that did not
   change is not downloaded again. A test limits the file to 1.5 MB, and what comes before the first
   drawing to 210 KB.
+- Lighthouse gives a low score for speed on a phone. It simulates the network, and its simulation waits for
+  the whole file, although a browser draws the page before the end. With `--throttling-method=devtools`,
+  which really slows the network down, the score is high again.
 - Once the page has arrived, it needs no network. If it was cut on the way, it says that it cannot read.
 - No service worker, because it needs `'self'`. So opening the page again without a network is not
   guaranteed. Someone who needs it can save the file and open it from their disk.

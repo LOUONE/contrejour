@@ -12,7 +12,7 @@ default-src 'none';
 script-src 'sha256-YCo0XHDvKweQsNWexYcHDY1dlQJhF8xOYzLC6Vn7yWI=' 'wasm-unsafe-eval';
 worker-src blob:;
 font-src data:;
-style-src 'sha256-oox+NZvf4D8/LuZ6c+lv3lQ/b1dYZqAnq700YYlgqnk=';
+style-src 'sha256-kTI4sNBhMwqmWvGoLyLGxnVeIE2e2cXvGAavB0a4Nhw=';
 img-src data:;
 connect-src 'none';
 form-action 'none';
@@ -171,4 +171,4 @@ In bytes:
 
 | Raw | gzip | brotli |
 | --- | --- | --- |
-| 2678596 | 1081644 | 913607 |
+| 2678598 | 1081643 | 912512 |
