@@ -1,12 +1,13 @@
 import type { Language } from '../i18n.ts';
 
-const ISO = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/;
+const ISO = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)?$/;
 
 /** British English: the day comes before the month, as in French. */
 const LOCALES: Record<Language, string> = { fr: 'fr', en: 'en-GB' };
 
 /**
- * Writes the date of an email for the reader, in the time that the email says: the offset is not used.
+ * Writes the date of an email for the reader, in the time that the email says: the offset is not used, and
+ * it can be missing.
  * The year is there when it is not this one. Returns null for a date that cannot be read.
  */
 export function formatDate(iso: string, lang: Language, thisYear: number): string | null {

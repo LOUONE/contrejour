@@ -65,7 +65,7 @@ const fr = {
   empty: 'Cet email est vide.',
   onlyImages: 'Cet email ne contient que des images.',
   onlyFiles: 'Cet email ne contient que des fichiers joints.',
-  cut: "La suite de cet email n'est pas affichée.",
+  cut: "Cet email est trop long. La suite n'est pas affichée.",
   title: {
     alert: 'Ne clique pas.',
     doubt: "Vérifie avant d'agir.",
@@ -268,7 +268,7 @@ const en: Strings = {
   empty: 'This email is empty.',
   onlyImages: 'This email only contains images.',
   onlyFiles: 'This email only contains attached files.',
-  cut: 'The rest of this email is not shown.',
+  cut: 'This email is too long. The rest is not shown.',
   title: {
     alert: "Don't click.",
     doubt: 'Check before you act.',

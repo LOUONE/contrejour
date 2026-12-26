@@ -3,7 +3,7 @@ import { formatDate } from './date.ts';
 
 describe('formatDate', () => {
   it('writes the time of the email, not the one of the reader', () => {
-    for (const offset of ['Z', '+01:00', '-08:00', '+14:00']) {
+    for (const offset of ['', 'Z', '+01:00', '-08:00', '+14:00']) {
       expect(formatDate(`2027-01-14T08:42:07${offset}`, 'fr', 2027)).toBe('14 janv., 08:42');
       expect(formatDate(`2027-01-14T08:42:07${offset}`, 'en', 2027)).toBe('14 Jan, 08:42');
     }
@@ -19,7 +19,6 @@ describe('formatDate', () => {
     'yesterday',
     '14 Jan 2027 08:42',
     '2027-01-14',
-    '2027-01-14T08:42:07', // Without an offset.
     '2027-02-31T08:42:07Z',
     '2027-13-01T08:42:07Z',
     '2027-01-14T25:00:00Z',

@@ -102,8 +102,8 @@ export function Sheet({ report, strings, passages }: Props) {
       </div>
       {blocks.map(renderBlock)}
       {note && <p className="note">{note}</p>}
-      {cut && <p className="note">{strings.cut}</p>}
       {files.length > 0 && <ul className="files">{files.map(renderFile)}</ul>}
+      {cut && <p className="note">{strings.cut}</p>}
     </div>
   );
 }
