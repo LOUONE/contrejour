@@ -1,6 +1,6 @@
 # What can leave the page
 
-Written by `make e2e` on 2026-12-25. Do not edit it by hand.
+Written by `make e2e` on 2026-12-26. Do not edit it by hand.
 
 The page under test is the prototype of phase 0, from `web/dist-prototype`, served with the headers of
 `vercel.json`. It is not the page that we deploy.
@@ -165,5 +165,5 @@ Size in bytes:
 
 | Build | Files | Raw | gzip | brotli |
 | --- | --- | --- | --- | --- |
-| current | 4 | 585285 | 188452 | 158113 |
-| strict | 1 | 585200 | 189422 | 158042 |
+| current | 4 | 1379368 | 518916 | 430654 |
+| strict | 1 | 1379288 | 519161 | 432952 |
