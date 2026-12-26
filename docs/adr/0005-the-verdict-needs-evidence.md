@@ -1,75 +1,57 @@
 # 0005: The verdict needs evidence
 
-Date: 2026-12-26. Status: proposed.
+Date: 2026-12-26. Status: accepted.
 
 ## Context
 
 The model gives a score. The screen shows one of three levels, and a sentence that says why.
 
 - The training mail is in English, and its legitimate part is from 2002. On made-up personal emails
-  the score is often too high, more in French than in English (`docs/brief-notes.md`, rows 2 and 8).
+  the score is often too high (`docs/brief-notes.md`, rows 2 and 8).
 - A score has no sentence. "Check before you act" without a reason teaches nothing, and a person who
   sees it on the emails of friends stops reading it.
-- Some facts are hard to explain in an honest email: a link to an IP address, a program that looks
-  like a PDF. We call them strong. The others are weak.
+- Some facts are hard to explain in an honest email, like a program that looks like a PDF. We call
+  them strong. The others are weak.
 
-## Choice
+Three rules were measured side by side. "Over 1%" means over the threshold that was set so that at most
+1% of the legitimate validation emails pass it.
 
-`policy::level` in the core knows three rules, so that a script can measure them side by side.
-
-| Name | Alert | Doubt |
+| Rule | Alert | Doubt |
 |---|---|---|
 | `model` | score over 0.1% | score over 1% |
 | `brief` | over 0.1% **and** a strong piece | over 1%, **or** a strong piece |
 | `both` | over 0.1% **and** a strong piece | a strong piece, **or** over 1% **and** a weak piece that counts |
 
-"Over 1%" means over the threshold that at most 1% of the legitimate validation emails passed.
+The numbers, from `docs/reports/core.md`, with the three changes below. Read its limits first.
 
-The core uses `both` for now. It is one constant, `policy::RULE`.
-
-Two weak pieces never count:
-
-- `known-wording` comes from the score. Next to the score, it would count the same thing twice.
-- `remote-image` is in almost every newsletter. With it, "a weak piece" would be true nearly always,
-  and `both` would be `brief` again.
-
-They still appear in the list, because they are true and useful to know.
-
-## The numbers
-
-From `docs/reports/core.md`, on the validation emails of mailguard and on made-up personal emails.
-Read its limits first: the legitimate mail is from 2002, and the thresholds were chosen on these rows.
-
-| Rule | Phishing: alert | Phishing: doubt | Phishing: nothing | Legitimate: doubt | Personal, made up: doubt |
+| Rule | Phishing: alert | Phishing: doubt | Phishing: nothing | Legitimate: doubt | Personal, made up |
 |---|---|---|---|---|---|
-| `model` | 1184 of 1206 | 11 | 11 | 5 of 622 | 78 of 300, and 115 alerts |
-| `brief` | 376 of 1206 | 820 | 10 | 7 of 622 | 193 of 300 |
-| `both` | 376 of 1206 | 333 | 497 | 2 of 622 | 0 of 300 |
+| `model` | 1184 of 1206 | 11 | 11 | 14 of 622 | 115 alerts and 78 doubts of 300 |
+| `brief` | 372 of 1206 | 824 | 10 | 14 of 622 | 193 doubts of 300 |
+| `both` | 372 of 1206 | 306 | 528 | 9 of 622 | nothing on all 300 |
 
-No rule gives an alert on the 622 legitimate emails.
+No rule gives an alert on a legitimate email.
 
-- `both` never accuses a made-up personal email, and says "Nothing suspicious found" for 41% of the
-  phishing.
-- `brief` misses 10 phishing emails, and doubts 64% of the made-up personal emails.
-- No setting of the rule repairs this. The model has never seen a personal email of today, so its
-  score is high on most of them. Phase 5 measures the rules on a real mailbox of today.
-- `reply-elsewhere` fires more on legitimate mail (95 of 622) than on phishing (61 of 1206). It is
-  normal in mailing lists, so it is a poor reason for a doubt.
-- `link-to-ip` fires on 2 legitimate emails. In both, the text of the link already shows the numbers,
-  so nothing is hidden.
+## Choice
 
-**TODO: decide.**
+The core ships `both` (`policy::RULE`). The score alone never gives an alert or a doubt.
 
-- [ ] TODO: the rule that the core ships until phase 5 (`both` for now).
-- [ ] TODO: whether `reply-elsewhere` counts in a doubt.
-- [ ] TODO: whether a link that already shows its IP address stays a strong piece.
-- [ ] TODO: the final rule after phase 5, then the status "accepted".
+Three changes to the evidence. Each line is measured with the ones above it, under `both`.
 
-If the rule becomes `brief`, a doubt can come from the score alone. The screen then needs a sentence
-for it: 61 of these phishing emails have no evidence at all.
+| Change | Legitimate: doubt | Phishing: alert, doubt, nothing | Other effect |
+|---|---|---|---|
+| Before | 11 of 622 | 376, 333, 497 | |
+| `reply-elsewhere` stays in the list and no longer counts | 11 | 376, 302, 528 | It fires on 15% of legitimate mail and 5% of phishing |
+| `link-to-ip` is weak when the text of the link shows the same address. It still counts | 9 | 372, 306, 528 | Doubts on spam: 59 to 39 of 285 |
+| `known-wording` only when the text is in English | 9 | 372, 306, 528 | It fires on 970 phishing emails instead of 1099 |
+
+Two more weak pieces never count. `known-wording` comes from the score, so it would count the same thing
+twice. `remote-image` is in almost every newsletter.
 
 ## Refused
 
+- **`brief`.** It misses 10 phishing emails only, but it doubts 64% of the made-up personal emails, and
+  often without any reason to show.
 - **A percentage on the main screen.** People read 60% as "probably fine". The score stays in the
   technical details.
 - **Points for each piece of evidence, with a total.** It would be a second model, tuned by hand.
@@ -77,10 +59,14 @@ for it: 61 of these phishing emails have no evidence at all.
 
 ## Consequences
 
-- Every alert and every doubt of `both` has a sentence and a passage to look at, or a fact about the
-  headers or the files.
-- A phishing email with a high score and no evidence that counts gets "Nothing suspicious found", with the
-  sentence that this proves nothing. There are 487 of them in the 1206 of the validation emails.
-- An email with a weak piece and a low score also gets that level, and its list is not empty.
-- A strong piece alone gives a doubt, even when the score is low. A mistake in the list of brands is
-  then visible at once: the list must stay careful.
+- **528 of 1206 phishing emails (44%) get "Nothing suspicious found".** For 518 of them the score was
+  over 1%, and we stay silent because we have no reason to give. The screen must say that this level
+  proves nothing.
+- The first change removed no doubt on this legitimate mail, and cost 31 doubts on phishing. We keep it
+  because a reply to another domain is normal in a mailing list, so it is a poor reason.
+- The language test also silences English emails that are too short to tell.
+- The 1% threshold is exactly the score of 10 legitimate emails, and the last digits of a sum put them
+  above it. All 9 doubts on legitimate mail come from there. A threshold between two scores would
+  remove them, and it belongs in the export of mailguard.
+- A strong piece alone gives a doubt, even when the score is low. The list of brands must stay careful.
+- The survey of a mailbox of today (`docs/your-own-mail.md`) can show that this choice is wrong.

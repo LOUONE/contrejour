@@ -53,9 +53,9 @@ Date: {date}. Command: `make measure-core`. Written by `scripts/measure_core.py`
 
 - The two thresholds were chosen on these same validation rows. So the false alarms of the score are
   optimistic here.
-- The 1% threshold is exactly the score of some legitimate emails. Python and Rust put them a few
-  digits above it, so they count as "over 1%". The table of the score counts them. Without them, the
-  share of legitimate mail over the threshold is under 1%.
+- The 1% threshold is exactly the score of some legitimate emails. The last digits of a sum put them
+  just above it, in Python and in Rust, so they count as "over 1%". The table of the score counts
+  them. Without them, the share of legitimate mail over the threshold is under 1%.
 - The legitimate mail is from 2002. Modern brands, `dmarc` headers and newsletters full of images
   hardly appear in it. A kind that never fires on it is not proved harmless.
 - The probe and the golden emails are made up. A rate on them is a symptom, not an error rate. The
