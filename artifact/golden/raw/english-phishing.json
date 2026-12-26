@@ -1,0 +1,9 @@
+{
+ "name": "english-phishing",
+ "margin": 7.580622519029885,
+ "score": 0.9963442895833192,
+ "flagged": {
+  "1pct": true,
+  "01pct": true
+ }
+}

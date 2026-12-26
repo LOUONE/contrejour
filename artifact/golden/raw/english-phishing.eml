@@ -1,0 +1,6 @@
+From: "PayPal Security" <no-reply@secure-paypal.example>
+Reply-To: support@other.example
+Subject: Your mailbox is full
+Content-Type: text/html
+
+<p>Dear customer,</p><p>You have 5 pending messages. Upgrade your quota now at <a href="http://198.51.100.7/login.php?id=7e114e68">www.paypal.example</a></p>

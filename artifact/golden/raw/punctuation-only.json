@@ -1,0 +1,9 @@
+{
+ "name": "punctuation-only",
+ "margin": 1.070546201623197,
+ "score": 0.6923402937505545,
+ "flagged": {
+  "1pct": true,
+  "01pct": true
+ }
+}

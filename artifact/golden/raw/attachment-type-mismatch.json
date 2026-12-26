@@ -1,0 +1,9 @@
+{
+ "name": "attachment-type-mismatch",
+ "margin": 4.320004946652052,
+ "score": 0.9610344320082129,
+ "flagged": {
+  "1pct": true,
+  "01pct": true
+ }
+}
