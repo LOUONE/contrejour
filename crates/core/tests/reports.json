@@ -47,6 +47,11 @@
           "value": -0.224939
         },
         {
+          "feature": "text:letters",
+          "term": "où",
+          "value": 0.066634
+        },
+        {
           "feature": "urls__url_keyword_hits",
           "value": -0.052088
         },
@@ -57,6 +62,18 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.003052
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
         }
       ]
     }
@@ -119,6 +136,22 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.013145
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -205,6 +238,22 @@
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": 0.027474
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": -0.024405
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.013145
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.003717
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
         }
       ]
     }
@@ -239,6 +288,12 @@
               "text": "See the invoice."
             }
           ]
+        }
+      ],
+      "files": [
+        {
+          "name": "invoice.pdf.exe",
+          "evidence": "disguised-file-1"
         }
       ]
     },
@@ -278,6 +333,22 @@
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": -0.027908
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": -0.000789
         }
       ]
     }
@@ -301,6 +372,11 @@
               "text": "Here are the notes."
             }
           ]
+        }
+      ],
+      "files": [
+        {
+          "name": "notes.pdf"
         }
       ]
     },
@@ -340,6 +416,23 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "text:letters",
+          "term": "s.",
+          "value": 0.028077
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -363,6 +456,11 @@
               "text": "Here is the report."
             }
           ]
+        }
+      ],
+      "files": [
+        {
+          "name": "report.pdf"
         }
       ]
     },
@@ -402,6 +500,22 @@
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": -0.027908
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": -0.000789
         }
       ]
     }
@@ -455,6 +569,22 @@
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": -0.02929
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": -0.000789
         }
       ]
     }
@@ -556,12 +686,31 @@
           "value": 0.098788
         },
         {
+          "feature": "text:letters",
+          "term": "Your",
+          "value": 0.066189
+        },
+        {
+          "feature": "text:word",
+          "term": "Dear",
+          "value": 0.042862
+        },
+        {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.026745
         },
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": -0.023896
+        },
+        {
+          "feature": "text:letters",
+          "term": "our",
+          "value": 0.020071
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": -0.01949
         }
       ]
     }
@@ -624,6 +773,22 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.013145
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -686,6 +851,23 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "text:letters",
+          "term": "s.",
+          "value": 0.028077
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.003052
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
         }
       ]
     }
@@ -748,6 +930,22 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.013145
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -800,6 +998,16 @@
           "value": -0.218199
         },
         {
+          "feature": "text:letters",
+          "term": "you",
+          "value": 0.075345
+        },
+        {
+          "feature": "text:letters",
+          "term": "ou",
+          "value": 0.066634
+        },
+        {
           "feature": "urls__url_keyword_hits",
           "value": -0.051606
         },
@@ -810,6 +1018,14 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.030959
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.003052
         }
       ]
     }
@@ -863,6 +1079,22 @@
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": -0.02929
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": -0.000789
         }
       ]
     }
@@ -925,6 +1157,22 @@
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": -0.028336
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": -0.000789
         }
       ]
     }
@@ -993,12 +1241,32 @@
           "value": -0.206846
         },
         {
+          "feature": "text:letters",
+          "term": "your",
+          "value": 0.170241
+        },
+        {
+          "feature": "text:letters",
+          "term": "our",
+          "value": 0.100601
+        },
+        {
           "feature": "urls__url_keyword_hits",
           "value": -0.052088
         },
         {
+          "feature": "text:letters",
+          "term": "move",
+          "value": 0.0333
+        },
+        {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031402
+        },
+        {
+          "feature": "text:letters",
+          "term": "fir",
+          "value": 0.030005
         },
         {
           "feature": "lexicon__body_uppercase_ratio",
@@ -1043,6 +1311,10 @@
         "name": "PayPal Security",
         "host": "secure-paypal.example",
         "evidence": "brand-mismatch-1"
+      },
+      "replyTo": {
+        "address": "support@other.example",
+        "evidence": "reply-elsewhere-1"
       },
       "subject": "Your mailbox is full",
       "date": "",
@@ -1096,6 +1368,16 @@
           "value": 0.388384
         },
         {
+          "feature": "text:letters",
+          "term": "your",
+          "value": 0.140689
+        },
+        {
+          "feature": "text:letters",
+          "term": "our",
+          "value": 0.105761
+        },
+        {
           "feature": "urls__url_keyword_hits",
           "value": 0.097874
         },
@@ -1104,8 +1386,19 @@
           "value": 0.058807
         },
         {
-          "feature": "lexicon__body_uppercase_ratio",
-          "value": -0.013596
+          "feature": "text:word",
+          "term": "Dear",
+          "value": 0.03365
+        },
+        {
+          "feature": "text:letters",
+          "term": "You",
+          "value": 0.028699
+        },
+        {
+          "feature": "text:letters",
+          "term": "ou",
+          "value": 0.021906
         }
       ]
     }
@@ -1213,6 +1506,10 @@
         "host": "secure-paypal.example",
         "evidence": "brand-mismatch-1"
       },
+      "replyTo": {
+        "address": "desk@other.example",
+        "evidence": "reply-elsewhere-1"
+      },
       "subject": "Your account",
       "date": "2026-10-29T10:00:00Z",
       "blocks": [
@@ -1282,6 +1579,12 @@
           "host": "pixel.track.example",
           "evidence": "remote-image-1"
         }
+      ],
+      "files": [
+        {
+          "name": "invoice.pdf.exe",
+          "evidence": "disguised-file-1"
+        }
       ]
     },
     "fingerprint": "27a50b3dc9c587530d7739be610d39fb",
@@ -1310,6 +1613,11 @@
           "value": -0.201864
         },
         {
+          "feature": "text:letters",
+          "term": "your",
+          "value": 0.054484
+        },
+        {
           "feature": "urls__url_keyword_hits",
           "value": -0.052088
         },
@@ -1318,8 +1626,22 @@
           "value": 0.050723
         },
         {
+          "feature": "text:word",
+          "term": "Dear",
+          "value": 0.042862
+        },
+        {
           "feature": "lexicon__body_credential_cues",
           "value": -0.034202
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.023857
+        },
+        {
+          "feature": "text:letters",
+          "term": "De",
+          "value": -0.019501
         }
       ]
     }
@@ -1388,6 +1710,11 @@
           "value": -0.224939
         },
         {
+          "feature": "text:letters",
+          "term": "ou",
+          "value": 0.066634
+        },
+        {
           "feature": "urls__url_keyword_hits",
           "value": -0.052088
         },
@@ -1398,6 +1725,19 @@
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": -0.028336
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.005099
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002553
+        },
+        {
+          "feature": "text:letters",
+          "term": "de",
+          "value": 0.002364
         }
       ]
     }
@@ -1458,6 +1798,11 @@
           "value": -0.227641
         },
         {
+          "feature": "text:letters",
+          "term": "our",
+          "value": 0.061546
+        },
+        {
           "feature": "urls__url_keyword_hits",
           "value": -0.052088
         },
@@ -1468,6 +1813,19 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.02714
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.005883
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002553
+        },
+        {
+          "feature": "text:letters",
+          "term": "de",
+          "value": 0.002364
         }
       ]
     }
@@ -1530,6 +1888,23 @@
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": -0.02929
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.005099
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002553
+        },
+        {
+          "feature": "text:letters",
+          "term": "de",
+          "value": 0.002364
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -1598,6 +1973,22 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.003052
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -1666,8 +2057,27 @@
           "value": -0.052088
         },
         {
+          "feature": "text:letters",
+          "term": "move",
+          "value": 0.0333
+        },
+        {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.022462
+        },
+        {
+          "feature": "text:letters",
+          "term": "mov",
+          "value": 0.015169
+        },
+        {
+          "feature": "text:letters",
+          "term": "ove",
+          "value": 0.006072
         }
       ]
     }
@@ -1749,6 +2159,22 @@
         {
           "feature": "urls__url_max_host_entropy",
           "value": -0.024405
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.023399
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.003717
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": -0.000479
         }
       ]
     }
@@ -1818,6 +2244,22 @@
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": -0.027457
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": -0.024405
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.003717
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.003052
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
         }
       ]
     }
@@ -1916,12 +2358,30 @@
           "value": 0.098788
         },
         {
+          "feature": "text:letters",
+          "term": "Your",
+          "value": 0.066189
+        },
+        {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.026745
         },
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": -0.023896
+        },
+        {
+          "feature": "text:letters",
+          "term": "our",
+          "value": 0.020071
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": -0.01949
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": -0.011502
         }
       ]
     }
@@ -2029,6 +2489,23 @@
         {
           "feature": "urls__url_max_host_entropy",
           "value": -0.038148
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.023098
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": -0.023026
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": -0.009371
+        },
+        {
+          "feature": "text:letters",
+          "term": "Your",
+          "value": 0.005496
         }
       ]
     }
@@ -2145,6 +2622,23 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.026745
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.024142
+        },
+        {
+          "feature": "text:letters",
+          "term": "our",
+          "value": 0.015007
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": -0.009371
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": -0.00701
         }
       ]
     }
@@ -2218,6 +2712,23 @@
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": -0.022601
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.012114
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002553
+        },
+        {
+          "feature": "text:letters",
+          "term": "dé",
+          "value": 0.002364
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.002113
         }
       ]
     }
@@ -2280,6 +2791,22 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.013145
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -2350,6 +2877,23 @@
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": -0.027908
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.005099
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002553
+        },
+        {
+          "feature": "text:letters",
+          "term": "de",
+          "value": 0.002364
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -2431,6 +2975,21 @@
           "value": -0.214301
         },
         {
+          "feature": "text:letters",
+          "term": "our",
+          "value": 0.085646
+        },
+        {
+          "feature": "text:letters",
+          "term": "ou",
+          "value": 0.066634
+        },
+        {
+          "feature": "text:letters",
+          "term": "You",
+          "value": 0.059313
+        },
+        {
           "feature": "urls__url_keyword_hits",
           "value": -0.051606
         },
@@ -2441,6 +3000,10 @@
         {
           "feature": "urls__url_max_host_entropy",
           "value": -0.024405
+        },
+        {
+          "feature": "lexicon__body_uppercase_ratio",
+          "value": -0.021745
         }
       ]
     }
@@ -2503,6 +3066,22 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.013145
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -2565,6 +3144,22 @@
         {
           "feature": "lexicon__body_uppercase_ratio",
           "value": -0.027454
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": -0.000789
         }
       ]
     }
@@ -2627,6 +3222,22 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.003052
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -2689,6 +3300,22 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.013145
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -2741,6 +3368,11 @@
           "value": -0.223395
         },
         {
+          "feature": "text:letters",
+          "term": "--",
+          "value": 0.109389
+        },
+        {
           "feature": "urls__url_keyword_hits",
           "value": -0.052088
         },
@@ -2751,6 +3383,18 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.003052
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
         }
       ]
     }
@@ -2813,6 +3457,22 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.013145
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -2865,6 +3525,16 @@
           "value": -0.202396
         },
         {
+          "feature": "text:letters",
+          "term": "your",
+          "value": 0.117197
+        },
+        {
+          "feature": "text:letters",
+          "term": "our",
+          "value": 0.06093
+        },
+        {
           "feature": "urls__url_keyword_hits",
           "value": -0.052088
         },
@@ -2875,6 +3545,14 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.026745
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": -0.009371
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.00567
         }
       ]
     }
@@ -2896,6 +3574,10 @@
       "from": {
         "name": "The Director",
         "host": "example.org"
+      },
+      "replyTo": {
+        "address": "office@mailbox.example",
+        "evidence": "reply-elsewhere-1"
       },
       "subject": "Quick favour",
       "date": "2026-10-29T10:00:00Z",
@@ -2936,6 +3618,26 @@
           "value": -0.205583
         },
         {
+          "feature": "text:letters",
+          "term": "your",
+          "value": 0.139731
+        },
+        {
+          "feature": "text:letters",
+          "term": "our",
+          "value": 0.102922
+        },
+        {
+          "feature": "text:letters",
+          "term": "you",
+          "value": 0.053518
+        },
+        {
+          "feature": "text:letters",
+          "term": "ou",
+          "value": 0.052332
+        },
+        {
           "feature": "urls__url_keyword_hits",
           "value": -0.051606
         },
@@ -2944,8 +3646,9 @@
           "value": -0.031007
         },
         {
-          "feature": "lexicon__body_uppercase_ratio",
-          "value": -0.018139
+          "feature": "text:letters",
+          "term": "de",
+          "value": -0.02624
         }
       ]
     }
@@ -3008,6 +3711,22 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.003052
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -3070,6 +3789,22 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.031354
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.004671
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.003052
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
+        },
+        {
+          "feature": "lexicon__body_urgency_cues",
+          "value": 0.001708
         }
       ]
     }
@@ -3122,6 +3857,11 @@
           "value": -0.227641
         },
         {
+          "feature": "text:letters",
+          "term": "our",
+          "value": 0.06093
+        },
+        {
           "feature": "urls__url_keyword_hits",
           "value": -0.052088
         },
@@ -3132,6 +3872,18 @@
         {
           "feature": "urls__url_anchor_mismatches",
           "value": -0.02714
+        },
+        {
+          "feature": "urls__url_max_host_entropy",
+          "value": 0.005456
+        },
+        {
+          "feature": "lexicon__subject_uppercase_ratio",
+          "value": 0.003052
+        },
+        {
+          "feature": "lexicon__body_credential_cues",
+          "value": 0.002276
         }
       ]
     }

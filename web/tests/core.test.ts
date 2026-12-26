@@ -41,10 +41,7 @@ describe('the made-up emails', () => {
     expect(details).toEqual({
       score: near(expected.score),
       margin: near(expected.margin),
-      contributions: expected.contributions.map(({ feature, value }) => ({
-        feature,
-        value: near(value),
-      })),
+      contributions: expected.contributions.map((it) => ({ ...it, value: near(it.value) })),
     });
   });
 });

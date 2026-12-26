@@ -16,6 +16,10 @@ pub const MAX_TEXT_CHARS: usize = 20_000;
 /// Words that name the training mail or its owner.
 const CORPUS_WORDS: [&str; 5] = ["jose", "nazario", "monkey", "spamassassin", "taint"];
 
+/// What the model reads in place of an email address, and of a link.
+pub(crate) const ADDRESS_MARK: &str = "emailaddress";
+pub(crate) const LINK_MARK: &str = "urladdress";
+
 #[must_use]
 pub fn scrubbed_text(email: &Email) -> String {
     scrub(first_chars(&email.body_text()), &email.to)
@@ -62,13 +66,19 @@ fn replace_addresses(text: &str) -> String {
             continue;
         }
         if let Some(after) = after.strip_prefix('@').and_then(after_domain) {
-            out.push_str(" emailaddress ");
+            push_mark(&mut out, ADDRESS_MARK);
             rest = after;
         } else {
             out.push_str(local);
         }
     }
     out
+}
+
+fn push_mark(out: &mut String, mark: &str) {
+    out.push(' ');
+    out.push_str(mark);
+    out.push(' ');
 }
 
 fn is_in_local_part(c: char) -> bool {
@@ -97,7 +107,7 @@ fn replace_urls(text: &str) -> String {
     let mut rest = text;
     while let Some((before, _, after)) = split_at_url(rest, |c| !is_space(c)) {
         out.push_str(before);
-        out.push_str(" urladdress ");
+        push_mark(&mut out, LINK_MARK);
         rest = after;
     }
     out.push_str(rest);

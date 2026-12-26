@@ -33,6 +33,9 @@ const MAX_SHOWN_CHARS: usize = 80;
 #[derive(Debug, Default)]
 pub(crate) struct Marks {
     pub sender: Option<usize>,
+    pub reply: Option<usize>,
+    /// For each attached file.
+    pub files: Vec<Option<usize>>,
     /// For each link of the page.
     pub links: Vec<Option<usize>>,
     /// By host.
@@ -138,14 +141,15 @@ impl Collector {
 
     fn files(&mut self, email: &Email) {
         for file in &email.attachments {
-            if let Some((shown, real)) = files::disguise(file) {
+            let id = files::disguise(file).and_then(|(shown, real)| {
                 let name = file.filename.as_deref().unwrap_or("");
                 self.add(Finding::DisguisedFile {
                     name: crop(name, MAX_VALUE_CHARS).to_owned(),
                     shown: crop(&shown, MAX_SHOWN_CHARS).to_owned(),
                     real,
-                });
-            }
+                })
+            });
+            self.marks.files.push(id);
         }
     }
 
@@ -163,7 +167,7 @@ impl Collector {
         };
         let sender = email.from_address.as_deref().and_then(domain_of);
         if differs(domain_of(reply).as_deref(), sender.as_deref()) {
-            self.add(Finding::ReplyElsewhere {
+            self.marks.reply = self.add(Finding::ReplyElsewhere {
                 address: crop(reply, MAX_VALUE_CHARS).to_owned(),
             });
         }

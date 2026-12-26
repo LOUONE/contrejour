@@ -172,13 +172,37 @@ pub struct Sender {
     pub evidence: Option<String>,
 }
 
+/// Where an answer would go.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ReplyTo {
+    pub address: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub evidence: Option<String>,
+}
+
+/// An attached file. Its content is never shown.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AttachedFile {
+    /// Empty when the email gives no name.
+    pub name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub evidence: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Sheet {
     pub from: Sender,
+    /// Only when it is not the address of the sender.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reply_to: Option<ReplyTo>,
     pub subject: String,
-    /// As the core received it. The interface writes it for the reader.
+    /// `2026-10-29T10:00:00+01:00`: the clock of the sender. Without an offset when the email gives no
+    /// zone that we know, and empty when there is no date or an impossible one.
     pub date: String,
     pub blocks: Vec<Block>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub files: Vec<AttachedFile>,
     /// Something was too long and is not shown. Left out when false.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub cut: bool,
@@ -187,7 +211,12 @@ pub struct Sheet {
 /// One feature of the model, and how much it moved the score, in log-odds.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Contribution {
+    /// A name of ours. For the text, `text:word` (a word, or two words in a row) or `text:letters` (a
+    /// few characters in a row, inside one word).
     pub feature: String,
+    /// The piece of the email behind a `text:` feature, as it is written there.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub term: Option<String>,
     pub value: f64,
 }
 
@@ -196,7 +225,8 @@ pub struct Contribution {
 pub struct Details {
     pub score: f64,
     pub margin: f64,
-    /// The strongest first, up or down. The words are not here.
+    /// The strongest first, up or down. A word that the email does not have can move the margin too, and
+    /// it is not here.
     pub contributions: Vec<Contribution>,
 }
 

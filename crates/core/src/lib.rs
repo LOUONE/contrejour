@@ -11,6 +11,7 @@ pub mod attachments;
 pub mod brand;
 pub mod calibration;
 pub mod chars;
+mod contributions;
 pub mod email;
 pub mod entropy;
 pub mod evidence;

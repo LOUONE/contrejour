@@ -180,6 +180,12 @@ impl Model {
         &self.layout.structured
     }
 
+    /// Whether a column holds a word or a pair of words. The columns after them hold runs of characters.
+    #[must_use]
+    pub fn is_word_column(&self, column: usize) -> bool {
+        (self.layout.word_columns.0..self.layout.word_columns.1).contains(&column)
+    }
+
     /// How many characters of the body were read in training.
     #[must_use]
     pub fn max_text_chars(&self) -> usize {
