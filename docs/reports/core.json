@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-26",
+  "levels": {
+    "phishing": {
+      "alert": 372,
+      "doubt": 337,
+      "nothing": 497
+    },
+    "honest": {
+      "alert": 0,
+      "doubt": 0,
+      "nothing": 622
+    },
+    "personal": {
+      "alert": 0,
+      "doubt": 0,
+      "nothing": 300
+    }
+  }
+}

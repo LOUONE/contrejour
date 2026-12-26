@@ -12,6 +12,7 @@ and in `docs/reports/core.md`: they are the same text.
 from __future__ import annotations
 
 import datetime
+import json
 import multiprocessing
 import sys
 from collections.abc import Callable, Sequence
@@ -166,6 +167,24 @@ def write_report(groups: dict[str, list[Row]], failed: int) -> str:
     return "\n".join(lines) + "\n"
 
 
+def write_numbers(groups: dict[str, list[Row]]) -> str:
+    """The numbers that the page about the method shows, so that nobody copies them by hand."""
+    names = {
+        "phishing": "phishing, validation",
+        "honest": "ham, validation",
+        "personal": "personal probe, made up",
+    }
+    levels = {
+        key: {
+            level: sum(row["levels"]["both"] == level for row in groups[name])
+            for level in ("alert", "doubt", "nothing")
+        }
+        for key, name in names.items()
+    }
+    date = datetime.date.today().isoformat()
+    return json.dumps({"date": date, "levels": levels}, indent=2) + "\n"
+
+
 def main() -> None:
     if not parity.CLI.exists():
         sys.exit("run `make measure-core`, which builds the Rust program first")
@@ -188,6 +207,7 @@ def main() -> None:
             failed += left_out
     text = write_report(groups, failed)
     REPORT.write_text(text, encoding="utf-8")
+    REPORT.with_suffix(".json").write_text(write_numbers(groups), encoding="utf-8")
     print(text, end="")
 
 
