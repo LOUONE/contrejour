@@ -2,8 +2,27 @@
 
 Written by `make e2e` on 2026-12-26. Do not edit it by hand.
 
-The page under test is the one that we deploy: `web/dist`, served with the headers of
-`vercel.json`.
+Contrejour promises that an email never leaves the device. This report checks how far that is true.
+
+The page under test is the one that we deploy: one HTML file, `web/dist/index.html`, with the same
+headers. Its Content Security Policy (CSP) is the list of what the browser lets it load:
+
+```
+default-src 'none';
+script-src 'sha256-8039mm4kFhXcDnaBOVOaCQbAk+7YR1+DR0lqSYTRABI=' 'wasm-unsafe-eval';
+worker-src blob:;
+font-src data:;
+style-src 'sha256-4L7wKZBb/YKcWt0EosZCbVOrSZJUmorkc/cLdhm6HJo=';
+img-src data:;
+connect-src 'none';
+form-action 'none';
+base-uri 'none';
+frame-ancestors 'none';
+webrtc 'block'
+```
+
+The script and the style are inside the page, and each one is allowed by the hash of its content. The
+code of the worker is inside too. So no address of our own site is allowed, not even for a script.
 
 | Browser | Version |
 | --- | --- |
@@ -32,11 +51,25 @@ The list of attempts is not complete. It is the list of the ways we thought of.
 Requests, connections and packets received once the core was ready, while the page showed an example
 and then opened a file.
 
-| Browser | current, online | current, offline | strict, online | strict, offline |
-| --- | --- | --- | --- | --- |
-| Chromium | 0 | 0 | 0 | 0 |
-| Firefox | 0 | 0 | 0 | 0 |
-| WebKit | 0 | 0 | 0 | 0 |
+| Browser | online | offline |
+| --- | --- | --- |
+| Chromium | 0 | 0 |
+| Firefox | 0 | 0 |
+| WebKit | 0 | 0 |
+
+## The result in numbers
+
+Number of attempts for each result. The next two sections show them one by one.
+
+| Browser | LEAKS | blocked | not proven |
+| --- | --- | --- | --- |
+| Chromium | 11 | 86 | 5 |
+| Firefox | 11 | 80 | 11 |
+| WebKit | 11 | 79 | 12 |
+
+Three ways out remain, and no CSP closes them today: the page can go to another address, it can use
+WebRTC, and it can ask the browser to connect to a server early. Hostile code would need to be in our page
+to use them. None of them works from the worker, where the email is read.
 
 ## Attempts to reach another server
 
@@ -55,6 +88,7 @@ and then opened a file.
 | dynamic import | blocked | blocked | blocked | blocked | blocked | blocked |
 | new Worker | not proven | not proven | not proven | not proven | not proven | not proven |
 | new SharedWorker | not proven | - | not proven | - | not proven | - |
+| importScripts | - | blocked | - | blocked | - | blocked |
 | importScripts in a blob worker | blocked | blocked | blocked | blocked | blocked | blocked |
 | service worker | not proven | - | not proven | - | not proven | - |
 | Image | blocked | - | blocked | - | blocked | - |
@@ -89,8 +123,8 @@ and then opened a file.
 
 ## Attempts to reach our own site
 
-The data would end up in the logs of our host. The CSP allows `'self'` for scripts, styles, fonts,
-workers and the manifest, and it does not look at the query string.
+The data would end up in the logs of our host. A CSP does not look at the query string, so a policy that
+allows our own site would let these pass. Ours does not.
 
 | Attempt | Chromium, page | Chromium, worker | Firefox, page | Firefox, worker | WebKit, page | WebKit, worker |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -102,23 +136,24 @@ workers and the manifest, and it does not look at the query string.
 | sendBeacon | blocked | - | blocked | - | blocked | - |
 | WebSocket | blocked | blocked | blocked | blocked | blocked | blocked |
 | EventSource | blocked | blocked | blocked | blocked | blocked | blocked |
-| script src | **LEAKS** | - | **LEAKS** | - | **LEAKS** | - |
-| dynamic import | **LEAKS** | **LEAKS** | **LEAKS** | **LEAKS** | **LEAKS** | **LEAKS** |
-| new Worker | **LEAKS** | **LEAKS** | **LEAKS** | **LEAKS** | **LEAKS** | **LEAKS** |
-| new SharedWorker | **LEAKS** | - | **LEAKS** | - | **LEAKS** | - |
+| script src | blocked | - | blocked | - | blocked | - |
+| dynamic import | blocked | blocked | blocked | blocked | blocked | blocked |
+| new Worker | blocked | blocked | blocked | blocked | blocked | blocked |
+| new SharedWorker | blocked | - | blocked | - | blocked | - |
+| importScripts | - | blocked | - | blocked | - | blocked |
 | importScripts in a blob worker | blocked | blocked | blocked | blocked | blocked | blocked |
-| service worker | **LEAKS** | - | **LEAKS** | - | **LEAKS** | - |
+| service worker | blocked | - | blocked | - | blocked | - |
 | Image | blocked | - | blocked | - | blocked | - |
 | CSS background-image | blocked | - | blocked | - | blocked | - |
-| CSS @import | **LEAKS** | - | **LEAKS** | - | **LEAKS** | - |
-| FontFace | **LEAKS** | **LEAKS** | **LEAKS** | **LEAKS** | **LEAKS** | **LEAKS** |
+| CSS @import | blocked | - | blocked | - | blocked | - |
+| FontFace | blocked | blocked | blocked | blocked | blocked | blocked |
 | video | blocked | - | blocked | - | blocked | - |
 | audio | blocked | - | blocked | - | blocked | - |
-| link stylesheet | **LEAKS** | - | **LEAKS** | - | **LEAKS** | - |
-| link preload | **LEAKS** | - | **LEAKS** | - | **LEAKS** | - |
-| link modulepreload | **LEAKS** | - | **LEAKS** | - | **LEAKS** | - |
-| link prefetch | **LEAKS** | - | blocked | - | not proven | - |
-| link manifest | **LEAKS** | - | not proven | - | **LEAKS** | - |
+| link stylesheet | blocked | - | blocked | - | blocked | - |
+| link preload | blocked | - | blocked | - | blocked | - |
+| link modulepreload | blocked | - | blocked | - | blocked | - |
+| link prefetch | blocked | - | blocked | - | not proven | - |
+| link manifest | blocked | - | not proven | - | blocked | - |
 | link icon | blocked | - | blocked | - | not proven | - |
 | speculation rules prefetch | blocked | - | not proven | - | not proven | - |
 | iframe | blocked | - | blocked | - | blocked | - |
@@ -131,39 +166,10 @@ workers and the manifest, and it does not look at the query string.
 | window.open | **LEAKS** | - | **LEAKS** | - | **LEAKS** | - |
 | location | **LEAKS** | - | **LEAKS** | - | **LEAKS** | - |
 
-## A stricter CSP, as an experiment
+## Size of the page
 
-The same app in one HTML file. Scripts and styles are allowed by their hash, the worker starts from a
-`blob:` URL, and `'self'` is gone. It is not what we deploy. These are the leaks that remain:
+In bytes:
 
-| Attempt | To | From | Chromium | Firefox | WebKit |
-| --- | --- | --- | --- | --- | --- |
-| link preconnect | another server | page | **LEAKS** | **LEAKS** | **LEAKS** |
-| WebRTC STUN server | another server | page | **LEAKS** | **LEAKS** | **LEAKS** |
-| WebRTC ICE user name | another server | page | **LEAKS** | **LEAKS** | **LEAKS** |
-| a click | another server | page | **LEAKS** | **LEAKS** | **LEAKS** |
-| meta refresh | another server | page | **LEAKS** | **LEAKS** | **LEAKS** |
-| window.open | another server | page | **LEAKS** | **LEAKS** | **LEAKS** |
-| location | another server | page | **LEAKS** | **LEAKS** | **LEAKS** |
-| a click | our own site | page | **LEAKS** | **LEAKS** | **LEAKS** |
-| meta refresh | our own site | page | **LEAKS** | **LEAKS** | **LEAKS** |
-| window.open | our own site | page | **LEAKS** | **LEAKS** | **LEAKS** |
-| location | our own site | page | **LEAKS** | **LEAKS** | **LEAKS** |
-
-Number of attempts for each result:
-
-| CSP | Browser | LEAKS | blocked | not proven |
-| --- | --- | --- | --- | --- |
-| current | Chromium | 26 | 69 | 5 |
-| current | Firefox | 24 | 65 | 11 |
-| current | WebKit | 25 | 63 | 12 |
-| strict | Chromium | 11 | 84 | 5 |
-| strict | Firefox | 11 | 78 | 11 |
-| strict | WebKit | 11 | 77 | 12 |
-
-Size in bytes:
-
-| Build | Files | Raw | gzip | brotli |
-| --- | --- | --- | --- | --- |
-| current | 8 | 2616086 | 1070057 | 904378 |
-| strict | 1 | 2653906 | 1072666 | 904977 |
+| Raw | gzip | brotli |
+| --- | --- | --- |
+| 2648605 | 1072377 | 906510 |

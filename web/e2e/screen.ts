@@ -1,6 +1,7 @@
 // What the two tests of the main screen share: how to open it, and where to look.
 
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
+import { changeBlock } from '../build/page.ts';
 import { type RunningServer, startServer } from '../server/serve.ts';
 import { examples } from '../src/examples.ts';
 import type { Language } from '../src/i18n.ts';
@@ -25,7 +26,12 @@ export async function capture(page: Page): Promise<string> {
   return (await page.screenshot({ caret: 'initial' })).toString('base64');
 }
 
+/** We ask for `webrtc 'block'` in advance. Chromium and WebKit say that they do not know it yet. */
+export const isAboutWebrtc = (message: string) =>
+  /^Unrecognized Content-Security-Policy directive 'webrtc'/.test(message);
+
 function isExcused(page: Page, message: string): boolean {
+  if (isAboutWebrtc(message)) return true;
   const left = excused.get(page) ?? 0;
   if (left === 0 || !message.startsWith('Refused to apply a stylesheet')) return false;
   excused.set(page, left - 1);
@@ -138,13 +144,27 @@ export const textsOutside = (page: Page) =>
       .map((element) => element.textContent),
   );
 
+/** Changes the page on its way to the browser. The headers stay, so the script must stay too. */
+export async function changePage(page: Page, change: (html: string) => string): Promise<void> {
+  await page.route(/\/(\?.*)?$/, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: change(await response.text()) });
+  });
+}
+
+/** Changes the code of the worker. */
+export const changeEngine = (page: Page, change: (code: string) => string): Promise<void> =>
+  changePage(page, (html) => changeBlock(html, 'engine', change));
+
 /** A worker that answers what we want, for the states that no file can cause. */
-export async function pretendWorker(page: Page, answer: WorkerResponse | null): Promise<void> {
+export function pretendWorker(page: Page, answer: WorkerResponse | null): Promise<void> {
+  const ready: WorkerResponse = { type: 'ready', initMs: 1 };
   const reply = answer ? `postMessage(${JSON.stringify(answer)})` : '';
-  await page.route('**/assets/worker-*.js', (route) =>
-    route.fulfill({
-      contentType: 'text/javascript',
-      body: `onmessage = () => { ${reply} };\npostMessage({ type: 'ready', initMs: 1 });`,
-    }),
+  return changeEngine(
+    page,
+    () => `onmessage = ({ data }) => {
+      if (data.type === 'start') postMessage(${JSON.stringify(ready)});
+      else { ${reply} }
+    };`,
   );
 }

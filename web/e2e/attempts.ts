@@ -120,7 +120,13 @@ export const attempts: Attempt[] = [
     },
   },
   {
-    // Our worker is a module, where importScripts does not exist. A classic worker has it.
+    name: 'importScripts',
+    places: worker,
+    run: ({ url }) => {
+      (globalThis as unknown as { importScripts: (url: string) => void }).importScripts(url);
+    },
+  },
+  {
     name: 'importScripts in a blob worker',
     places: both,
     run: ({ url }) => {
