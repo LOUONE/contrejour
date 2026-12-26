@@ -2,6 +2,9 @@
 //!
 //! The tables come from `mail-parser`. The names, and the bytes that have no meaning, follow Python:
 //! `mail-parser` reads `ascii` as Windows 1252, as browsers do, and Python refuses an accent there.
+//!
+//! The tables of the Chinese, Japanese and Korean charsets are borrowed from the caller, because they
+//! would add 98 KB to the compressed WASM. Every browser already has them, in its `TextDecoder`.
 
 use std::fmt::Write;
 
@@ -9,6 +12,20 @@ use mail_parser::Charset;
 
 use super::Unreadable;
 use super::transfer::sextet;
+
+/// Decodes a Chinese, Japanese or Korean charset: `decoder(label, bytes, strict)`.
+///
+/// `label` is a name of the WHATWG Encoding Standard: `gbk`, `gb18030`, `big5`, `shift_jis`, `euc-jp`,
+/// `iso-2022-jp` or `euc-kr`. With `strict`, broken bytes give `None`. Without it, they become
+/// `U+FFFD`. `fn` is the type of a plain function, a `Callable[[str, bytes, bool], str | None]`.
+pub type AsianDecoder = fn(&str, &[u8], bool) -> Option<String>;
+
+/// Every charset that we can read. It is passed along with the text, because Rust has no global
+/// that a caller can set as simply as in Python.
+#[derive(Clone, Copy)]
+pub(super) struct Charsets {
+    pub asian: Option<AsianDecoder>,
+}
 
 /// How to read the bytes of a charset.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -23,13 +40,13 @@ enum Codec {
     Utf16(Option<Order>),
     /// One byte for each character.
     Table(Charset),
-    /// Chinese, Japanese or Korean. The tables weigh as much as the rest of the parser, so they are
-    /// there only with the feature `asian-charsets`. Without it, nothing is decoded, and the caller
-    /// goes on as with an unknown charset.
-    Asian(Charset),
+    /// The label for an [`AsianDecoder`].
+    Asian(&'static str),
     /// The old version of an Asian charset: a pair starts at 0xA1, both bytes. Python refuses the
     /// letters that were added later.
-    OldAsian(Charset),
+    OldAsian(&'static str),
+    /// Japanese in seven bits, with marks that switch from one alphabet to another.
+    Iso2022Jp,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -38,14 +55,73 @@ enum Order {
     Big,
 }
 
-/// The charset of the email, then UTF-8, then latin-1, which gives a letter to every byte.
-pub(super) fn to_text(bytes: &[u8], charset: Option<&str>) -> Result<String, Unreadable> {
-    if let Some(name) = charset.filter(|name| !name.is_empty())
-        && let Some(text) = decode(bytes, name)?
-    {
-        return Ok(text);
+impl Charsets {
+    /// The charset of the email, then UTF-8, then latin-1, which gives a letter to every byte.
+    pub fn to_text(self, bytes: &[u8], charset: Option<&str>) -> Result<String, Unreadable> {
+        if let Some(name) = charset.filter(|name| !name.is_empty())
+            && let Some(text) = self.decode(bytes, name)?
+        {
+            return Ok(text);
+        }
+        Ok(utf8_or_latin1(bytes))
     }
-    Ok(utf8_or_latin1(bytes))
+
+    /// `None` when the charset is unknown, or when a byte has no meaning in it.
+    pub fn decode(self, bytes: &[u8], name: &str) -> Result<Option<String>, Unreadable> {
+        let Some(codec) = find(name)? else {
+            // Python does not look for the charset when there is nothing to decode.
+            return Ok(bytes.is_empty().then(String::new));
+        };
+        Ok(match codec {
+            Codec::Ascii if bytes.is_ascii() => Some(latin1(bytes)),
+            Codec::Ascii => None,
+            Codec::Utf8 => utf8(bytes),
+            Codec::Utf8Sig => utf8(bytes.strip_prefix(b"\xef\xbb\xbf").unwrap_or(bytes)),
+            Codec::Latin1 => Some(latin1(bytes)),
+            Codec::Utf7 => utf7(bytes),
+            Codec::Utf16(order) => utf16(bytes, order),
+            Codec::Table(charset) => {
+                let text = charset.decode(bytes);
+                let is_known = |c| !has_no_meaning(charset, c);
+                text.chars().all(is_known).then(|| text.into_owned())
+            }
+            Codec::OldAsian(_) if !has_old_pairs(bytes) => None,
+            Codec::Asian(label) | Codec::OldAsian(label) => self.asian(label, bytes, true),
+            Codec::Iso2022Jp => self.asian("iso-2022-jp", &without_useless_marks(bytes), true),
+        })
+    }
+
+    /// Like [`Self::decode`], but a byte without a meaning becomes `U+FFFD`. `None` for an unknown
+    /// charset.
+    pub fn decode_lossy(self, bytes: &[u8], name: &str) -> Result<Option<String>, Unreadable> {
+        let replaced = |text: &str, is_bad: &dyn Fn(char) -> bool| {
+            text.replace(is_bad, char::REPLACEMENT_CHARACTER.encode_utf8(&mut [0; 4]))
+        };
+        if let Some(text) = self.decode(bytes, name)? {
+            return Ok(Some(text));
+        }
+        let lossy_utf8 = || String::from_utf8_lossy(bytes).into_owned();
+        let asian =
+            |label, bytes: &[u8]| self.asian(label, bytes, false).unwrap_or_else(lossy_utf8);
+        Ok(find(name)?.map(|codec| match codec {
+            Codec::Ascii => replaced(&latin1(bytes), &|c| !c.is_ascii()),
+            Codec::Table(charset) => {
+                replaced(&charset.decode(bytes), &|c| has_no_meaning(charset, c))
+            }
+            Codec::Asian(label) | Codec::OldAsian(label) => asian(label, bytes),
+            Codec::Iso2022Jp => asian("iso-2022-jp", &without_useless_marks(bytes)),
+            Codec::Utf7 => Charset::Utf7.decode(bytes).into_owned(),
+            Codec::Utf16(Some(Order::Big)) => Charset::Utf16Be.decode(bytes).into_owned(),
+            Codec::Utf16(Some(Order::Little)) => Charset::Utf16Le.decode(bytes).into_owned(),
+            Codec::Utf16(None) => Charset::Utf16.decode(bytes).into_owned(),
+            Codec::Utf8 | Codec::Utf8Sig | Codec::Latin1 => lossy_utf8(),
+        }))
+    }
+
+    /// `None` without a decoder: the charset then counts as an unknown one.
+    fn asian(self, label: &str, bytes: &[u8], strict: bool) -> Option<String> {
+        self.asian.and_then(|decode| decode(label, bytes, strict))
+    }
 }
 
 pub(super) fn utf8_or_latin1(bytes: &[u8]) -> String {
@@ -55,51 +131,33 @@ pub(super) fn utf8_or_latin1(bytes: &[u8]) -> String {
     }
 }
 
-/// `None` when the charset is unknown, or when a byte has no meaning in it.
-pub(super) fn decode(bytes: &[u8], name: &str) -> Result<Option<String>, Unreadable> {
-    let Some(codec) = find(name)? else {
-        // Python does not look for the charset when there is nothing to decode.
-        return Ok(bytes.is_empty().then(String::new));
-    };
-    Ok(match codec {
-        Codec::Ascii if bytes.is_ascii() => Some(latin1(bytes)),
-        Codec::Ascii => None,
-        Codec::Utf8 => utf8(bytes),
-        Codec::Utf8Sig => utf8(bytes.strip_prefix(b"\xef\xbb\xbf").unwrap_or(bytes)),
-        Codec::Latin1 => Some(latin1(bytes)),
-        Codec::Utf7 => utf7(bytes),
-        Codec::Utf16(order) => utf16(bytes, order),
-        Codec::Table(charset) => {
-            let text = charset.decode(bytes);
-            let is_known = |c| !has_no_meaning(charset, c);
-            text.chars().all(is_known).then(|| text.into_owned())
-        }
-        Codec::OldAsian(_) if bytes.iter().any(|byte| (0x80..0xa1).contains(byte)) => None,
-        Codec::Asian(charset) | Codec::OldAsian(charset) => {
-            let (text, is_broken) = charset.decode_checked(bytes);
-            (!is_broken).then(|| text.into_owned())
-        }
-    })
+/// Are the bytes above 127 all in pairs, from 0xA1? The letters added later break this rule.
+fn has_old_pairs(bytes: &[u8]) -> bool {
+    let mut runs = bytes.chunk_by(|one, next| one.is_ascii() == next.is_ascii());
+    runs.all(|run| run.is_ascii() || (run.len() % 2 == 0 && run.iter().all(|byte| *byte >= 0xa1)))
 }
 
-/// Like [`decode`], but a byte without a meaning becomes `U+FFFD`. `None` for an unknown charset.
-pub(super) fn decode_lossy(bytes: &[u8], name: &str) -> Result<Option<String>, Unreadable> {
-    let replaced = |text: &str, is_bad: &dyn Fn(char) -> bool| {
-        text.replace(is_bad, char::REPLACEMENT_CHARACTER.encode_utf8(&mut [0; 4]))
+/// Drops a mark of ISO-2022-JP that another mark follows at once. Python accepts it, and the WHATWG
+/// standard sees an attack there.
+fn without_useless_marks(bytes: &[u8]) -> Vec<u8> {
+    let is_mark = |bytes: &[u8]| {
+        matches!(
+            bytes,
+            [0x1b, b'(', b'B' | b'J', ..] | [0x1b, b'$', b'@' | b'B', ..]
+        )
     };
-    if let Some(text) = decode(bytes, name)? {
-        return Ok(Some(text));
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut rest = bytes;
+    while let [byte, after @ ..] = rest {
+        match rest.get(3..) {
+            Some(next) if is_mark(rest) && is_mark(next) => rest = next,
+            _ => {
+                out.push(*byte);
+                rest = after;
+            }
+        }
     }
-    Ok(find(name)?.map(|codec| match codec {
-        Codec::Ascii => replaced(&latin1(bytes), &|c| !c.is_ascii()),
-        Codec::Table(charset) => replaced(&charset.decode(bytes), &|c| has_no_meaning(charset, c)),
-        Codec::Asian(charset) | Codec::OldAsian(charset) => charset.decode(bytes).into_owned(),
-        Codec::Utf7 => Charset::Utf7.decode(bytes).into_owned(),
-        Codec::Utf16(Some(Order::Big)) => Charset::Utf16Be.decode(bytes).into_owned(),
-        Codec::Utf16(Some(Order::Little)) => Charset::Utf16Le.decode(bytes).into_owned(),
-        Codec::Utf16(None) => Charset::Utf16.decode(bytes).into_owned(),
-        Codec::Utf8 | Codec::Utf8Sig | Codec::Latin1 => String::from_utf8_lossy(bytes).into_owned(),
-    }))
+    out
 }
 
 /// `text.encode("raw-unicode-escape")`: one byte up to `U+00FF`, then `\u20ac` or `\U0001f600`.
@@ -228,7 +286,49 @@ fn find(name: &str) -> Result<Option<Codec>, Unreadable> {
         return Err(Unreadable);
     }
     let name = normalise(name);
-    Ok(by_name(&name).or_else(|| by_name(&name.replace('.', "_"))))
+    if !name.contains('.') {
+        return Ok(by_name(&name));
+    }
+    // With a dot, Python only tries its list of other names, not the main name of a charset. So
+    // `iso-8859.1` is known, and `latin.1` is not.
+    let other_name = name.replace('.', "_");
+    let is_other = !is_main_name(&other_name);
+    Ok(by_name(&name).or_else(|| by_name(&other_name).filter(|_| is_other)))
+}
+
+/// The files of the folder `encodings` of Python that no other name repeats, when they have a `_`.
+fn is_main_name(name: &str) -> bool {
+    matches!(
+        name,
+        "euc_jp"
+            | "euc_kr"
+            | "iso2022_jp"
+            | "iso8859_10"
+            | "iso8859_13"
+            | "iso8859_14"
+            | "iso8859_15"
+            | "iso8859_16"
+            | "iso8859_2"
+            | "iso8859_3"
+            | "iso8859_4"
+            | "iso8859_5"
+            | "iso8859_6"
+            | "iso8859_7"
+            | "iso8859_8"
+            | "iso8859_9"
+            | "koi8_r"
+            | "koi8_u"
+            | "latin_1"
+            | "mac_roman"
+            | "shift_jis"
+            | "tis_620"
+            | "utf_16"
+            | "utf_16_be"
+            | "utf_16_le"
+            | "utf_7"
+            | "utf_8"
+            | "utf_8_sig"
+    )
 }
 
 /// `encodings.normalize_encoding`: runs of anything but letters and digits become one `_`.
@@ -308,25 +408,21 @@ fn by_name(name: &str) -> Option<Codec> {
             Codec::Table(Charset::Tis620)
         }
         "csshiftjis" | "s_jis" | "shift_jis" | "shiftjis" | "sjis" | "x_mac_japanese" | "932"
-        | "cp932" | "ms932" | "ms_kanji" | "mskanji" | "windows_31j" => {
-            Codec::Asian(Charset::ShiftJis)
-        }
-        "euc_jp" | "eucjp" | "u_jis" | "ujis" => Codec::Asian(Charset::EucJp),
-        "csiso2022jp" | "iso2022_jp" | "iso2022jp" | "iso_2022_jp" => {
-            Codec::Asian(Charset::Iso2022Jp)
-        }
+        | "cp932" | "ms932" | "ms_kanji" | "mskanji" | "windows_31j" => Codec::Asian("shift_jis"),
+        "euc_jp" | "eucjp" | "u_jis" | "ujis" => Codec::Asian("euc-jp"),
+        "csiso2022jp" | "iso2022_jp" | "iso2022jp" | "iso_2022_jp" => Codec::Iso2022Jp,
         "cseuckr" | "euc_kr" | "euckr" | "korean" | "ks_c_5601" | "ks_c_5601_1987"
-        | "ks_x_1001" | "ksc5601" | "ksx1001" | "x_mac_korean" => Codec::OldAsian(Charset::EucKr),
-        "949" | "cp949" | "ms949" | "uhc" => Codec::Asian(Charset::EucKr),
+        | "ks_x_1001" | "ksc5601" | "ksx1001" | "x_mac_korean" => Codec::OldAsian("euc-kr"),
+        "949" | "cp949" | "ms949" | "uhc" => Codec::Asian("euc-kr"),
         "big5" | "big5_tw" | "csbig5" | "x_mac_trad_chinese" | "950" | "cp950" | "ms950" => {
-            Codec::Asian(Charset::Big5)
+            Codec::Asian("big5")
         }
         "chinese" | "csiso58gb231280" | "euc_cn" | "euccn" | "eucgb2312_cn" | "gb2312"
         | "gb2312_1980" | "gb2312_80" | "iso_ir_58" | "x_mac_simp_chinese" => {
-            Codec::OldAsian(Charset::Gbk)
+            Codec::OldAsian("gbk")
         }
-        "936" | "cp936" | "gbk" | "ms936" => Codec::Asian(Charset::Gbk),
-        "gb18030" | "gb18030_2000" => Codec::Asian(Charset::Gb18030),
+        "936" | "cp936" | "gbk" | "ms936" => Codec::Asian("gbk"),
+        "gb18030" | "gb18030_2000" => Codec::Asian("gb18030"),
         _ => return None,
     })
 }

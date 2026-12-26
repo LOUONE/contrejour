@@ -4,7 +4,8 @@
 //! In RFC 2231, a long name comes in pieces, `name*0=`, `name*1=`, and a name with accents looks like
 //! `name*=utf-8''caf%C3%A9.pdf`.
 
-use super::{Unreadable, charset, strip};
+use super::charset::{Charsets, raw_unicode_escape};
+use super::{Unreadable, strip};
 
 /// The value of a parameter.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -20,14 +21,14 @@ pub(super) enum Value {
 
 impl Value {
     /// The text of a name or of a boundary. A byte that the charset does not know becomes `U+FFFD`.
-    pub fn collapse(self) -> Result<String, Unreadable> {
+    pub fn collapse(self, charsets: Charsets) -> Result<String, Unreadable> {
         match self {
             // The quotes were already removed once. Python does it again, so we do too.
             Self::Plain(text) => Ok(unquote(&text)),
             Self::Encoded { charset, text } => {
-                let bytes = charset::raw_unicode_escape(&text);
+                let bytes = raw_unicode_escape(&text);
                 let charset = charset.as_deref().unwrap_or("us-ascii");
-                let decoded = charset::decode_lossy(&bytes, charset)?;
+                let decoded = charsets.decode_lossy(&bytes, charset)?;
                 Ok(decoded.unwrap_or_else(|| unquote(&text)))
             }
         }
@@ -54,15 +55,15 @@ pub(super) fn first_word(value: &[u8]) -> String {
 }
 
 /// `charset=` of a `Content-Type`, in lower case. `None` when it is missing or not ASCII.
-pub(super) fn charset(header: &[u8]) -> Result<Option<String>, Unreadable> {
+pub(super) fn charset(header: &[u8], charsets: Charsets) -> Result<Option<String>, Unreadable> {
     let name = match get(header, "charset") {
         None => return Ok(None),
         Some(Value::Plain(name)) => name,
         Some(Value::Encoded { charset, text }) => {
             let charset = charset.filter(|it| !it.is_empty());
             let charset = charset.as_deref().unwrap_or("us-ascii");
-            let bytes = charset::raw_unicode_escape(&text);
-            charset::decode(&bytes, charset)?.unwrap_or(text)
+            let bytes = raw_unicode_escape(&text);
+            charsets.decode(&bytes, charset)?.unwrap_or(text)
         }
     };
     Ok(name.is_ascii().then(|| name.to_lowercase()))

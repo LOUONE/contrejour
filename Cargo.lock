@@ -42,6 +42,7 @@ name = "contrejour-cli"
 version = "0.1.0"
 dependencies = [
  "contrejour-core",
+ "encoding_rs",
  "serde_json",
 ]
 
@@ -49,6 +50,7 @@ dependencies = [
 name = "contrejour-core"
 version = "0.1.0"
 dependencies = [
+ "encoding_rs",
  "mail-parser",
  "proptest",
  "serde",
@@ -146,7 +148,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6379255df2007202a5aa9999f2fccbff6d74607e04a5692d708eda01c366a1c7"
 dependencies = [
  "encodify",
- "encoding_rs",
  "hashify",
  "memchr",
  "simdutf8",

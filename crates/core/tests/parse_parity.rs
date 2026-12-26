@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use contrejour_core::email::Email;
-use contrejour_core::parse::parse_email;
+use contrejour_core::parse::{parse_email, parse_email_with};
 use proptest::collection::vec;
 use proptest::prelude::*;
 use serde::Deserialize;
@@ -16,14 +16,16 @@ use serde_json::Value;
 
 /// Cases where we do not follow Python, each one with its reason.
 const DIFFERENT: &[(&str, &str)] = &[
-    ("asian-gb2312", ASIAN),
-    ("asian-big5", ASIAN),
-    ("asian-shift_jis", ASIAN),
-    ("asian-euc-jp", ASIAN),
-    ("asian-iso-2022-jp", ASIAN),
-    ("asian-euc-kr", ASIAN),
     ("rare-cp437", RARE),
     ("rare-utf-32", RARE),
+    (
+        "asian-rare-letter",
+        "a few rare letters are not the same in the tables of Python and of the browsers",
+    ),
+    (
+        "asian-korean-in-pieces",
+        "Python joins the pieces of a rare Korean syllable, and the browsers do not",
+    ),
     (
         "name-in-broken-utf-7",
         "one more or one less U+FFFD in the name of a file",
@@ -33,11 +35,21 @@ const DIFFERENT: &[(&str, &str)] = &[
         "parts are not opened below 100 levels, and Python stops at about 1,000",
     ),
 ];
-const ASIAN: &str = "the tables are heavy, so they need the feature `asian-charsets`";
 const RARE: &str = "a charset that no mail program writes, read as an unknown one";
 
 fn here() -> &'static Path {
     Path::new(env!("CARGO_MANIFEST_DIR"))
+}
+
+/// The tables that a browser has in `TextDecoder`. Both follow the WHATWG Encoding Standard.
+fn decode_asian(label: &str, bytes: &[u8], strict: bool) -> Option<String> {
+    let encoding = encoding_rs::Encoding::for_label(label.as_bytes())?;
+    let (text, is_broken) = encoding.decode_without_bom_handling(bytes);
+    (!(strict && is_broken)).then(|| text.into_owned())
+}
+
+fn parse(raw: &[u8]) -> Email {
+    parse_email_with(raw, decode_asian)
 }
 
 /// The fields that differ, with both values. All the emails of this file are made up.
@@ -87,7 +99,7 @@ fn golden_files() {
         // The JSON next to the raw file has the score only. The parsed email is with the features.
         let json = fs::read(folder.join(format!("features/{name}.json"))).unwrap();
         let golden: Golden = serde_json::from_slice(&json).unwrap();
-        let found = parse_email(&fs::read(&path).unwrap());
+        let found = parse(&fs::read(&path).unwrap());
         wrong.extend(differences(name, &found, &golden.email));
         count += 1;
     }
@@ -112,7 +124,7 @@ fn check_vectors(file: &str, at_least: usize) {
     let cases = cases(file);
     assert!(cases.len() >= at_least, "{file} is nearly empty");
     let found = cases.iter().flat_map(|case| {
-        let found = parse_email(&from_base64(&case.raw));
+        let found = parse(&from_base64(&case.raw));
         differences(&case.name, &found, &case.email)
     });
     assert_no_difference(cases.len(), found.collect());
@@ -140,6 +152,31 @@ fn random_emails() {
     check_vectors("random.json", 400);
 }
 
+#[test]
+fn asian_charsets() {
+    check_vectors("asian.json", 6);
+}
+
+/// Without a decoder, an Asian charset is read like an unknown one: UTF-8, then latin-1.
+#[test]
+fn without_a_decoder() {
+    for case in cases("asian.json") {
+        let raw = from_base64(&case.raw);
+        let name = b"charset=".as_slice();
+        let at = raw.windows(name.len()).position(|it| it == name);
+        let Some(at) = at else { continue };
+        let mut unknown = raw.clone();
+        unknown.splice(at + name.len()..at + name.len(), *b"x-unknown-");
+        let found = parse_email(&raw);
+        assert_eq!(
+            found.text_body,
+            parse_email(&unknown).text_body,
+            "{}",
+            case.name
+        );
+    }
+}
+
 /// The list of reasons must stay true: each case differs, and nothing else is in the file.
 #[test]
 fn known_differences() {
@@ -148,10 +185,9 @@ fn known_differences() {
     for case in &cases {
         let reason = DIFFERENT.iter().find(|(name, _)| *name == case.name);
         let (_, reason) = reason.unwrap_or_else(|| panic!("{} has no reason", case.name));
-        let found = parse_email(&from_base64(&case.raw));
-        let is_same = differences(&case.name, &found, &case.email).is_empty();
-        let has_tables = cfg!(feature = "asian-charsets") && *reason == ASIAN;
-        assert_eq!(is_same, has_tables, "{}: {reason}", case.name);
+        let found = parse(&from_base64(&case.raw));
+        let differences = differences(&case.name, &found, &case.email);
+        assert!(!differences.is_empty(), "{} agrees: {reason}", case.name);
     }
 }
 
@@ -200,12 +236,12 @@ proptest! {
 
     #[test]
     fn no_panic_on_any_bytes(raw in vec(any::<u8>(), 0..1_000)) {
-        let _ = parse_email(&raw);
+        let _ = parse(&raw);
     }
 
     #[test]
     fn no_panic_on_pieces_of_email(pieces in vec(piece(), 0..60)) {
-        let _ = parse_email(&pieces.concat());
+        let _ = parse(&pieces.concat());
     }
 }
 
@@ -310,7 +346,7 @@ fn hostile(repeats: usize) -> Vec<(&'static str, Vec<u8>)> {
 fn time_is_linear_on_hostile_input() {
     let time = |raw: &[u8]| {
         let start = Instant::now();
-        let _ = parse_email(raw);
+        let _ = parse(raw);
         start.elapsed()
     };
     let small = hostile(10_000);

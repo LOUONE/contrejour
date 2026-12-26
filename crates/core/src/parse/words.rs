@@ -1,6 +1,6 @@
 //! Encoded words in a header: `=?utf-8?q?caf=C3=A9?=`. A port of `decode_header` in `email/header.py`.
 
-use super::charset::{raw_unicode_escape, to_text};
+use super::charset::{Charsets, raw_unicode_escape};
 use super::params::hex_byte;
 use super::transfer::base64;
 use super::{Unreadable, strip};
@@ -9,15 +9,15 @@ use crate::chars::is_space;
 /// The text of a header, from the bytes of the file.
 ///
 /// With one byte above 127, Python does not look for encoded words any more.
-pub(super) fn decode_raw(value: &[u8]) -> Result<String, Unreadable> {
+pub(super) fn decode_raw(value: &[u8], charsets: Charsets) -> Result<String, Unreadable> {
     match std::str::from_utf8(value) {
-        Ok(text) if text.is_ascii() => decode(text),
-        _ => Ok(strip(&to_text(value, None)?).to_owned()),
+        Ok(text) if text.is_ascii() => decode(text, charsets),
+        _ => Ok(strip(&charsets.to_text(value, None)?).to_owned()),
     }
 }
 
 /// The same for a text that was already decoded, such as the name of a file.
-pub(super) fn decode(value: &str) -> Result<String, Unreadable> {
+pub(super) fn decode(value: &str, charsets: Charsets) -> Result<String, Unreadable> {
     if next_word(value, &mut Marks::default()).is_none() {
         return Ok(strip(value).to_owned());
     }
@@ -43,7 +43,7 @@ pub(super) fn decode(value: &str) -> Result<String, Unreadable> {
     }
     let texts = chunks
         .iter()
-        .map(|(bytes, charset)| to_text(bytes, charset.as_deref()));
+        .map(|(bytes, charset)| charsets.to_text(bytes, charset.as_deref()));
     let text = texts.collect::<Result<String, _>>()?;
     Ok(strip(&text).to_owned())
 }

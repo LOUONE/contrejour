@@ -11,6 +11,8 @@ publish = false
 
 [workspace.dependencies]
 contrejour-core = { path = "crates/core" }
+# Only for the CLI and the tests: a browser has the same tables in `TextDecoder`.
+encoding_rs = "0.8.44"
 mail-parser = "=1.0.6"
 proptest = { version = "1.12.0", default-features = false, features = ["std"] }
 serde = { version = "1.0.230", features = ["derive"] }

@@ -61,9 +61,8 @@ parity:
 	CONTREJOUR_ARTIFACT=$(CURDIR)/artifact cargo test --locked --release -p contrejour-core
 
 # Totals only, on the validation rows of mailguard. It reads real emails, so they are on one machine only.
-# To count the Asian charsets too: make parity-raw FEATURES=contrejour-core/asian-charsets
 parity-raw:
-	cargo build --locked --release -p contrejour-cli --features "$(FEATURES)"
+	cargo build --locked --release -p contrejour-cli
 	cd $(MAILGUARD) && MAILGUARD_DATA_DIR=$(HOME)/mailguard-data uv run python $(CURDIR)/scripts/parity_raw.py
 
 size: build-web build-prototype
