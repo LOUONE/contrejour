@@ -14,7 +14,7 @@ use contrejour_core::html::read_html;
 use contrejour_core::model::Model;
 use serde::Deserialize;
 
-/// The gate of the phase.
+/// How far a value may be from the one that Python wrote.
 const TOLERANCE: f64 = 1e-6;
 
 #[derive(Deserialize)]

@@ -32,6 +32,8 @@ describe.each(LANGUAGES)('the examples in %s', (lang) => {
     expect(parcel.evidence.map(({ finding }) => finding.kind)).toEqual([
       'link-elsewhere',
       'deadline',
+      // The model learnt from English mail, so it only speaks about the wording of an English text.
+      ...(lang === 'en' ? ['known-wording'] : []),
     ]);
     for (const { strength } of parcel.evidence) expect(strength).toBe('weak');
     // Far from the threshold, so that a small change of the model does not change the level.

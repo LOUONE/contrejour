@@ -1,6 +1,6 @@
 # What the core says, measured
 
-Date: 2026-12-26. Command: `make measure-core`. Written by `scripts/measure_core.py`, not by hand.
+Date: 2026-12-27. Command: `make measure-core`. Written by `scripts/measure_core.py`, not by hand.
 
 ## Read this first
 
@@ -11,7 +11,7 @@ Date: 2026-12-26. Command: `make measure-core`. Written by `scripts/measure_core
 - The probe and the golden emails are made up. A rate on them is a symptom, not an error rate. The
   probe is in English only, from 12 short texts.
 
-The rules `model`, `brief` and `both` are in `docs/adr/0005-the-verdict-needs-evidence.md`.
+The rules `model`, `either` and `both` are in `docs/adr/0005-the-verdict-needs-evidence.md`.
 
 ## The groups
 
@@ -32,7 +32,7 @@ Left out, because mailguard could not score them: 0.
 | Rule | alert | doubt | nothing |
 | --- | --- | --- | --- |
 | model | 0 of 622 (0.00%) | 5 of 622 (0.80%) | 617 of 622 (99.20%) |
-| brief | 0 of 622 (0.00%) | 5 of 622 (0.80%) | 617 of 622 (99.20%) |
+| either | 0 of 622 (0.00%) | 5 of 622 (0.80%) | 617 of 622 (99.20%) |
 | both | 0 of 622 (0.00%) | 0 of 622 (0.00%) | 622 of 622 (100.00%) |
 
 ### phishing, validation
@@ -40,7 +40,7 @@ Left out, because mailguard could not score them: 0.
 | Rule | alert | doubt | nothing |
 | --- | --- | --- | --- |
 | model | 1184 of 1206 (98.18%) | 11 of 1206 (0.91%) | 11 of 1206 (0.91%) |
-| brief | 372 of 1206 (30.85%) | 824 of 1206 (68.33%) | 10 of 1206 (0.83%) |
+| either | 372 of 1206 (30.85%) | 824 of 1206 (68.33%) | 10 of 1206 (0.83%) |
 | both | 372 of 1206 (30.85%) | 337 of 1206 (27.94%) | 497 of 1206 (41.21%) |
 
 ### spam, validation
@@ -48,7 +48,7 @@ Left out, because mailguard could not score them: 0.
 | Rule | alert | doubt | nothing |
 | --- | --- | --- | --- |
 | model | 11 of 285 (3.86%) | 7 of 285 (2.46%) | 267 of 285 (93.68%) |
-| brief | 3 of 285 (1.05%) | 53 of 285 (18.60%) | 229 of 285 (80.35%) |
+| either | 3 of 285 (1.05%) | 53 of 285 (18.60%) | 229 of 285 (80.35%) |
 | both | 3 of 285 (1.05%) | 39 of 285 (13.68%) | 243 of 285 (85.26%) |
 
 ### personal probe, made up
@@ -56,7 +56,7 @@ Left out, because mailguard could not score them: 0.
 | Rule | alert | doubt | nothing |
 | --- | --- | --- | --- |
 | model | 115 of 300 (38.33%) | 78 of 300 (26.00%) | 107 of 300 (35.67%) |
-| brief | 0 of 300 (0.00%) | 193 of 300 (64.33%) | 107 of 300 (35.67%) |
+| either | 0 of 300 (0.00%) | 193 of 300 (64.33%) | 107 of 300 (35.67%) |
 | both | 0 of 300 (0.00%) | 0 of 300 (0.00%) | 300 of 300 (100.00%) |
 
 ### golden, made up
@@ -64,7 +64,7 @@ Left out, because mailguard could not score them: 0.
 | Rule | alert | doubt | nothing |
 | --- | --- | --- | --- |
 | model | 36 of 41 (87.80%) | 3 of 41 (7.32%) | 2 of 41 (4.88%) |
-| brief | 5 of 41 (12.20%) | 34 of 41 (82.93%) | 2 of 41 (4.88%) |
+| either | 5 of 41 (12.20%) | 34 of 41 (82.93%) | 2 of 41 (4.88%) |
 | both | 5 of 41 (12.20%) | 4 of 41 (9.76%) | 32 of 41 (78.05%) |
 
 ## The score and the evidence

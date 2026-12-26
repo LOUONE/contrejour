@@ -1,8 +1,8 @@
 # Working with a coding agent
 
 I built Contrejour with Claude Code. I set the goal and the
-rules, chose between the versions it showed me, and tested on my phone. Near the end I let it take the
-remaining technical decisions, as long as each one was written down with its reasons.
+rules, chose between the versions it showed me, and tried the page online. Near the end I let it take the
+remaining technical decisions. Those that are hard to undo are written down with their reasons.
 
 This page is about what went wrong, because that is the part I learnt from.
 

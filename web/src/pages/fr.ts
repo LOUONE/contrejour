@@ -80,7 +80,7 @@ export const fr = ({ date, phishing, honest, personal }: Numbers): PageTexts =>
         {
           title: 'Le modèle ne décide pas seul',
           blocks: [
-            'Un modèle statistique lit aussi le texte et donne un score entre 0 et 1. Il a appris sur un ensemble de 14 084 emails publics. Ses emails honnêtes datent de 2002. Ils sont en anglais, et viennent surtout de listes de discussion.',
+            'Un modèle statistique lit aussi le texte et donne un score entre 0 et 1. Il a appris sur 9 858 emails publics. Ses emails honnêtes datent de 2002. Ils sont en anglais, et viennent surtout de listes de discussion.',
             `Il ne connaît donc pas ta boîte. Sur ${count(personal.total)} messages personnels inventés pour le tester, il en trouve beaucoup trop suspects. Pour cette raison, son score ne déclenche jamais un avertissement sans un indice que tu peux voir. Tu le trouves dans les détails techniques, à titre d'information.`,
           ],
         },

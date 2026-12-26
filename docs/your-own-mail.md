@@ -13,8 +13,9 @@ Take legitimate mail only. Leave out the spam folder and the mail that you sent,
 second run. Otherwise you cannot tell a false alarm from a good catch.
 
 - **Gmail.** Open <https://takeout.google.com>, deselect everything, then select Mail. In "All Mail data
-  included", choose the labels you want, for example Inbox. You receive an archive with one `.mbox`
-  file per label.
+  included", untick "Include all messages in Mail" and choose the labels you want, for example Inbox. You
+  receive an archive with one `.mbox` file per label. If you take several labels, a message can be counted
+  twice.
 - **Proton Mail.** Use the Proton Mail Export Tool, from Proton's website. It writes one `.eml` file per
   message, and small `.json` files that the survey skips.
 

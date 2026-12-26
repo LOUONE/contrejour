@@ -19,7 +19,7 @@ Three rules were measured side by side. "Over 1%" means over the threshold that 
 | Rule | Alert | Doubt |
 |---|---|---|
 | `model` | score over 0.1% | score over 1% |
-| `brief` | over 0.1% **and** a strong piece | over 1%, **or** a strong piece |
+| `either` | over 0.1% **and** a strong piece | over 1%, **or** a strong piece |
 | `both` | over 0.1% **and** a strong piece | a strong piece, **or** over 1% **and** a weak piece that counts |
 
 The numbers come from `docs/reports/core.md`. Read its limits first.
@@ -27,7 +27,7 @@ The numbers come from `docs/reports/core.md`. Read its limits first.
 | Rule | Phishing: alert, doubt, nothing (of 1206) | Legitimate: doubt (of 622) | Personal, made up (of 300) |
 |---|---|---|---|
 | `model` | 1184, 11, 11 | 5 | 115 alerts, 78 doubts |
-| `brief` | 372, 824, 10 | 5 | 193 doubts |
+| `either` | 372, 824, 10 | 5 | 193 doubts |
 | `both` | 372, 337, 497 | 0 | nothing |
 
 No rule gives an alert on a legitimate email.
@@ -46,7 +46,7 @@ Three details of the evidence were measured too:
 
 ## Refused
 
-- **`brief`.** It misses 10 phishing emails only, but it doubts 64% of the made-up personal emails, and
+- **`either`.** It misses 10 phishing emails only, but it doubts 64% of the made-up personal emails, and
   often without any reason to show.
 - **Not counting `reply-elsewhere`.** A reply to another domain is normal on a mailing list: it is on 15%
   of the legitimate mail and 5% of the phishing. We tried it. It removed no false doubt and lost 31 good

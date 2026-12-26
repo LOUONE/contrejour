@@ -31,7 +31,7 @@ pub fn answer(model: &Model, raw: &[u8]) -> Result<Value, UnknownFeature> {
         "flagged": { "1pct": flagged.one_percent, "01pct": flagged.tenth_percent },
         "levels": {
             "model": level(Rule::Model, flagged, &evidence),
-            "brief": level(Rule::Brief, flagged, &evidence),
+            "either": level(Rule::Either, flagged, &evidence),
             "both": level(Rule::Both, flagged, &evidence),
         },
         "kinds": kinds,

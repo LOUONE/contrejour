@@ -17,8 +17,8 @@ When you are not sure about an email, the usual advice is to look at the sender 
 make that hard, above all on a phone. The other option is to upload the email to a website, which means
 giving a private message to a stranger.
 
-So this one runs on your side. The page is a single file of 1.1 MB with the program and the model inside.
-Once it is open you can turn the wifi off, and it still works.
+So this one runs on your side. The page is a single file, 1.1 MB once compressed, with the program and the
+model inside. Once it is open you can turn the wifi off, and it still works.
 
 ## What it finds
 

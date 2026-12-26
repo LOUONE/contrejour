@@ -10,9 +10,9 @@ use crate::report::{Evidence, Finding, Level, Strength};
 pub enum Rule {
     /// The score decides alone.
     Model,
-    /// The rule of the brief: an alert needs a strong piece of evidence, a doubt needs the score or a
+    /// An alert needs a strong piece of evidence, a doubt needs the score or a
     /// strong piece.
-    Brief,
+    Either,
     /// The score never speaks alone: a doubt needs evidence too.
     Both,
 }
@@ -31,7 +31,7 @@ pub fn level(rule: Rule, flagged: Flagged, evidence: &[Evidence]) -> Level {
     let alert = flagged.tenth_percent && (strong || rule == Rule::Model);
     let doubt = match rule {
         Rule::Model => flagged.one_percent,
-        Rule::Brief => flagged.one_percent || strong,
+        Rule::Either => flagged.one_percent || strong,
         Rule::Both => strong || (flagged.one_percent && weak),
     };
     if alert {
@@ -77,7 +77,7 @@ mod tests {
                 host: "a.example".to_owned(),
             })
         };
-        // Over 1%, over 0.1%, the evidence, then the levels of `Model`, `Brief` and `Both`.
+        // Over 1%, over 0.1%, the evidence, then the levels of `Model`, `Either` and `Both`.
         let cases = [
             (false, false, vec![], [Nothing, Nothing, Nothing]),
             (false, false, vec![weak()], [Nothing, Nothing, Nothing]),
@@ -108,7 +108,7 @@ mod tests {
                 tenth_percent,
             };
             let found =
-                [Rule::Model, Rule::Brief, Rule::Both].map(|rule| level(rule, flagged, &evidence));
+                [Rule::Model, Rule::Either, Rule::Both].map(|rule| level(rule, flagged, &evidence));
             assert_eq!(found, expected, "{flagged:?} {evidence:?}");
         }
     }

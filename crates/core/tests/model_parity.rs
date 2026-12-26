@@ -21,7 +21,7 @@ use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 
-/// The gate of the phase is 1e-6. We ask for more, to see a small mistake before it grows.
+/// 1e-6 would be enough. We ask for more, to see a small mistake before it grows.
 const TOLERANCE: f64 = 1e-9;
 
 fn tests_folder() -> PathBuf {

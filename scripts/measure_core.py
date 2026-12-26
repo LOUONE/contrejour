@@ -41,7 +41,7 @@ KINDS = (
     "known-wording",
     "remote-image",
 )
-RULES = ("model", "brief", "both")
+RULES = ("model", "either", "both")
 LEVELS = ("alert", "doubt", "nothing")
 
 Row = dict[str, Any]
@@ -59,7 +59,7 @@ Date: {date}. Command: `make measure-core`. Written by `scripts/measure_core.py`
 - The probe and the golden emails are made up. A rate on them is a symptom, not an error rate. The
   probe is in English only, from {templates} short texts.
 
-The rules `model`, `brief` and `both` are in `docs/adr/0005-the-verdict-needs-evidence.md`."""
+The rules `model`, `either` and `both` are in `docs/adr/0005-the-verdict-needs-evidence.md`."""
 
 
 def measure(raws: Sequence[bytes], pool: Pool) -> tuple[list[Row], int]:

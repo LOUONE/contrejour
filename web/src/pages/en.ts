@@ -63,7 +63,7 @@ export const en = ({ date, phishing, honest, personal }: Numbers): PageTexts => 
       {
         title: 'The model does not decide alone',
         blocks: [
-          'A statistical model also reads the text and gives a score between 0 and 1. It learnt from a set of 14,084 public emails. Its honest emails are from 2002. They are in English, and mostly come from mailing lists.',
+          'A statistical model also reads the text and gives a score between 0 and 1. It learnt from 9,858 public emails. Its honest emails are from 2002. They are in English, and mostly come from mailing lists.',
           `So it does not know your mailbox. On ${count(personal.total)} personal messages made up to test it, it finds far too many suspicious. For that reason, its score never raises a warning without a clue that you can see. You can read it in the technical details.`,
         ],
       },
