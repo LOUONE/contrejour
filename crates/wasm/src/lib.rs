@@ -1,5 +1,7 @@
 //! The only door between JavaScript and the Rust core.
 
+pub mod text_decoder;
+
 use wasm_bindgen::prelude::wasm_bindgen;
 
 /// Summarises a raw email and returns the summary as JSON.
