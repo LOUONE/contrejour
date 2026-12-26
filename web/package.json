@@ -9,6 +9,7 @@
   },
   "scripts": {
     "build": "vite build",
+    "build:prototype": "vite build prototype --config vite.config.ts --outDir ../dist-prototype --emptyOutDir",
     "test": "vitest run",
     "lint": "biome check . && npm run types",
     "types": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json && tsc --noEmit -p tsconfig.node.json",
@@ -16,13 +17,21 @@
     "serve": "node server/serve.ts",
     "setup:e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium firefox webkit",
     "e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test -c e2e/playwright.config.ts",
+    "shots": "PLAYWRIGHT_BROWSERS_PATH=0 node e2e/shots.ts",
     "size": "node scripts/size.ts"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-mono": "6.0.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "6.0.0",
+    "@fontsource-variable/besley": "6.0.0",
+    "@fontsource-variable/martian-mono": "6.0.0",
+    "@fontsource-variable/schibsted-grotesk": "6.0.0",
+    "@fontsource-variable/spline-sans-mono": "6.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.12",
     "@playwright/test": "1.66.1",
     "@types/node": "24.19.5",

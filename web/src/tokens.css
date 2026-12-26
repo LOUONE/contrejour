@@ -1,0 +1,26 @@
+/*
+  This file is still to write. Look at docs/design.md, declare these variables on :root,
+  then run `make test-web`: the tests check that they all exist and that the text is readable.
+
+  Colours, as #rrggbb:
+  --table            the table under the sheet, so the background of the page
+  --sheet            the paper of the email, unlit
+  --ink              the main text
+  --ink-soft         the secondary text
+  --pattern          the pattern inside the envelope
+  --alert            the alert level and the strong evidence
+  --doubt            the doubt level and the weak evidence
+  --night            the dark room
+  --light            the paper when the light goes through it
+  --night-text       the main text in the dark room
+  --night-text-soft  the secondary text in the dark room
+  --night-alert      the alert colour in the dark room
+  --night-doubt      the doubt colour in the dark room
+
+  Fonts:
+  --font-text        the font of the text, with its fallbacks
+  --font-mono        the font of the addresses, with its fallbacks
+  --mono-size        the size of the addresses next to the text, in em
+  --title-weight     the weight of the titles
+  --title-tracking   the letter spacing of the titles, in em
+*/

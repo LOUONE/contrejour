@@ -146,6 +146,9 @@ export default class ZeroNetworkReport implements Reporter {
 
 Written by \`make e2e\` on ${new Date().toISOString().slice(0, 10)}. Do not edit it by hand.
 
+The page under test is the prototype of phase 0, from \`web/dist-prototype\`, served with the headers of
+\`vercel.json\`. It is not the page that we deploy.
+
 ${table(['Browser', 'Version'], versions)}
 
 These are the builds that come with Playwright. WebKit is the engine of Safari, not Safari itself.

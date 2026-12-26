@@ -1,4 +1,4 @@
-import type { FailureReason } from './worker/messages.ts';
+import type { FailureReason } from '../src/worker/messages.ts';
 
 export const EXAMPLE_RUNS = 50;
 

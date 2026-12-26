@@ -8,7 +8,7 @@ WASM_IN := target/wasm32-unknown-unknown/release/contrejour_wasm.wasm
 WASM_DIR := web/src/generated
 WASM_OUT := $(WASM_DIR)/contrejour_wasm_bg.wasm
 
-.PHONY: help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web setup-e2e e2e serve serve-lan size text check
+.PHONY: help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web build-prototype setup-e2e e2e e2e-screen e2e-network shots serve serve-lan size text check
 
 help:
 	@echo "contrejour, available targets:"
@@ -18,10 +18,12 @@ help:
 	@echo "  format   Fix the format"
 	@echo "  test     Run all tests"
 	@echo "  setup-e2e  Download the three test browsers into web/node_modules"
-	@echo "  e2e      Build, then try to send data out of the page, in three browsers"
+	@echo "  e2e      Build, test the main screen, then try to send data out of the prototype, in three browsers"
+	@echo "  e2e-screen, e2e-network  Only one half of e2e"
+	@echo "  shots    Build, then write captures of the main screen to web/shots"
 	@echo "  serve    Build, then serve the site on this machine only"
 	@echo "  serve-lan  The same, open to the local network, to test on a phone"
-	@echo "  size     Print the raw, gzip and brotli size of the WASM and of web/dist"
+	@echo "  size     Print the raw, gzip and brotli size of the WASM and of the two web builds"
 	@echo "  text     Fail on long dashes in tracked files"
 	@echo "  check    Everything CI runs"
 
@@ -46,7 +48,7 @@ test: test-rust test-web
 test-rust:
 	cargo test --locked --workspace
 
-size: build-web
+size: build-web build-prototype
 	@echo "WASM alone"
 	@printf "raw     %8d bytes\n" $$(wc -c < $(WASM_OUT))
 	@printf "gzip    %8d bytes\n" $$(gzip -9 -n -c $(WASM_OUT) | wc -c)
@@ -72,20 +74,35 @@ lint-web: wasm
 build-web: wasm
 	cd web && npm run build
 
+# The page of phase 0. The network test drives it. It is not deployed.
+build-prototype: wasm
+	cd web && npm run build:prototype
+
 # Some tests read the built files.
-test-web: build-web
+test-web: build-web build-prototype
 	cd web && npm test
 
 # Browsers stay in web/node_modules: the shared cache of Playwright belongs to other projects too.
 # `make setup` deletes web/node_modules, so run setup-e2e again after it.
-setup-e2e e2e: export PLAYWRIGHT_BROWSERS_PATH := 0
+setup-e2e e2e e2e-screen e2e-network shots: export PLAYWRIGHT_BROWSERS_PATH := 0
 
 setup-e2e:
 	cd web && npm run setup:e2e
 
 # Not part of check: it takes more than a minute. It writes docs/reports/zero-network.md.
-e2e: build-web
+e2e: build-web build-prototype
 	cd web && npm run e2e
+
+# CI runs the two halves on two machines. The browsers draw this screen without a graphics card there,
+# so it also asks for fewer of them at the same time.
+e2e-screen: build-web
+	cd web && npm run e2e -- screen $(if $(WORKERS),--workers=$(WORKERS))
+
+e2e-network: build-prototype
+	cd web && npm run e2e -- zero-network
+
+shots: build-web
+	cd web && npm run --silent shots
 
 serve: build-web
 	cd web && npm run --silent serve

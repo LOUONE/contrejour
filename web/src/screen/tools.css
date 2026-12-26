@@ -1,0 +1,88 @@
+.tools {
+  position: relative;
+  /* Above the glow of the lamp, and above all the rest on a phone, where the button floats. */
+  z-index: 4;
+  margin: 12px 0 8px;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  font-size: 15px;
+}
+
+.examples .choice[aria-pressed="true"] {
+  font-weight: 650;
+}
+
+/* Near the thumb. */
+.light-button {
+  position: fixed;
+  z-index: 9;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 25px;
+  background: var(--ink);
+  box-shadow: 0 8px 24px rgb(14 26 51 / 35%);
+  color: var(--sheet);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition:
+    background-color 0.5s,
+    color 0.5s;
+}
+
+.light-button:focus-visible {
+  border-radius: 25px;
+}
+
+[data-room="night"] .light-button {
+  background: var(--light);
+  color: var(--ink);
+}
+
+.light-button kbd {
+  padding: 2px 6px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: 500 12px var(--font-mono);
+  opacity: 0.8;
+}
+
+@media (width < 900px), (pointer: coarse) {
+  .light-button span {
+    display: none;
+  }
+}
+
+@media (width >= 900px) {
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin: 0 0 14px;
+  }
+
+  .examples {
+    column-gap: 18px;
+    font-size: 16px;
+  }
+
+  .light-button {
+    position: static;
+    min-height: 44px;
+    padding: 0 16px 0 18px;
+    border-radius: 22px;
+    box-shadow: none;
+    transform: none;
+  }
+}

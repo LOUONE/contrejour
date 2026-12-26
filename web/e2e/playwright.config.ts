@@ -6,6 +6,8 @@ export default defineConfig({
   testMatch: '*.e2e.ts',
   outputDir: '../node_modules/.cache/playwright',
   timeout: 300_000,
+  // A browser that has just started can be slow to draw, see ARRIVES in screen.e2e.ts.
+  expect: { timeout: 15_000 },
   fullyParallel: true,
   workers: 6,
   // A failed attempt must be looked at, not tried again until it passes.

@@ -1,0 +1,88 @@
+.evidence {
+  margin-top: 32px;
+}
+
+.evidence h2 {
+  margin-bottom: 6px;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.evidence li {
+  border-top: 1px solid color-mix(in srgb, var(--fg) 22%, transparent);
+}
+
+.evidence button {
+  position: relative;
+  display: block;
+  /* The lit row starts a little before the mark. */
+  width: calc(100% + 12px);
+  min-height: 44px;
+  margin-inline-start: -12px;
+  padding: 12px 0 12px 42px;
+  overflow-wrap: anywhere;
+}
+
+.evidence-text {
+  display: block;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.evidence code {
+  display: block;
+  margin-top: 3px;
+}
+
+.evidence [data-strength="strong"] code {
+  color: var(--fg-alert);
+}
+
+.evidence [data-strength="weak"] code {
+  color: var(--fg-doubt);
+}
+
+/* The mark on the left: a full line for strong, dots for weak. */
+.evidence button::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 12px;
+  width: 16px;
+  transform: translateY(-50%);
+}
+
+.evidence [data-strength="strong"]::before {
+  border-top: 5px solid var(--fg-alert);
+}
+
+.evidence [data-strength="weak"]::before {
+  border-top: 3px dotted var(--fg-doubt);
+}
+
+/* The passage under the light: its row is lit like the paper, and its mark grows. Bold text would
+   move the lines. */
+.evidence [aria-pressed="true"] {
+  background: linear-gradient(90deg, var(--row-light, var(--light)), transparent);
+}
+
+/* Mixed with the night and not transparent, or the glow of the lamp would show through and take
+   contrast away. */
+[data-room="night"] .evidence {
+  --row-light: color-mix(in srgb, var(--light) 12%, var(--night));
+}
+
+.evidence [aria-pressed="true"]::before {
+  width: 20px;
+  border-top-width: 10px;
+}
+
+.evidence [data-strength="weak"][aria-pressed="true"]::before {
+  border-top-width: 5px;
+}
+
+@media (width >= 900px) {
+  .evidence {
+    margin-top: 30px;
+  }
+}

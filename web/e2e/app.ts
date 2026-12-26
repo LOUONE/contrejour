@@ -1,5 +1,5 @@
 import { type BrowserContext, type BrowserType, expect, type Page } from '@playwright/test';
-import { strings } from '../src/strings.ts';
+import { strings } from '../prototype/strings.ts';
 
 /**
  * Starts the browser with a normal profile, in a new temporary folder.

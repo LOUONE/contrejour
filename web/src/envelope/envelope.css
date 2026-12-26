@@ -1,0 +1,63 @@
+.envelope svg {
+  display: block;
+  height: auto;
+  /* The body covers the last pixel, so no line shows between the two. */
+  margin-bottom: -1px;
+  color: var(--pattern);
+  transition: color 0.5s;
+}
+
+.envelope-inside {
+  fill: #c3d0e4;
+  transition: fill 0.5s;
+}
+
+.envelope-pocket {
+  fill: #edf1f7;
+  transition: fill 0.5s;
+}
+
+.envelope-body {
+  position: relative;
+  padding: 6px 20px 18px;
+  border-radius: 0 0 4px 4px;
+  background: #edf1f7;
+  box-shadow: 0 18px 26px -10px color-mix(in srgb, var(--ink) 20%, transparent);
+  transition:
+    background-color 0.5s,
+    box-shadow 0.5s;
+}
+
+[data-room="night"] {
+  & .envelope svg {
+    color: #3d5c9f;
+  }
+
+  & .envelope-inside {
+    fill: #16264a;
+  }
+
+  & .envelope-pocket {
+    fill: #1a2947;
+  }
+
+  & .envelope-body {
+    background: #1a2947;
+    box-shadow: 0 18px 26px -10px transparent;
+  }
+}
+
+@media (min-width: 900px) {
+  .envelope-body {
+    padding: 2px 48px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope svg,
+  .envelope-inside,
+  .envelope-pocket,
+  .envelope-body {
+    transition: none;
+  }
+}
