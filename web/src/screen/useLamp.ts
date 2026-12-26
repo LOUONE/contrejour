@@ -5,6 +5,14 @@ import { Lamp } from './lamp.ts';
 
 const NARROW = '(width < 900px)';
 
+/** Brings an element into view, unless all of it already is. */
+export function scrollIfHidden(element: Element, block: ScrollLogicalPosition): void {
+  const { top, bottom } = element.getBoundingClientRect();
+  if (top >= 0 && bottom <= innerHeight) return;
+  const lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  element.scrollIntoView({ block, behavior: lessMotion ? 'auto' : 'smooth' });
+}
+
 type LampState = {
   /** The evidence the light rests on. */
   home: string | null;
@@ -83,12 +91,8 @@ export function useLamp({ home, allLit, host, layout }: LampState) {
     },
     /** On a narrow screen the list is below the sheet, so the passage can be out of view. */
     scrollTo(evidence: string) {
-      if (!matchMedia(NARROW).matches) return;
       const spot = lamp.current?.spot(evidence);
-      const box = spot?.getBoundingClientRect();
-      if (!box || (box.top >= 0 && box.bottom <= innerHeight)) return;
-      const lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      spot?.scrollIntoView({ block: 'center', behavior: lessMotion ? 'auto' : 'smooth' });
+      if (spot && matchMedia(NARROW).matches) scrollIfHidden(spot, 'center');
     },
   };
 }

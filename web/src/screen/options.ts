@@ -3,6 +3,7 @@ import type { Language } from '../i18n.ts';
 
 export type Options = {
   lang: Language;
+  /** The first email on the sheet. */
   email: ExampleName;
   /** The whole sheet is lit, not only the round of the sun. */
   allLit: boolean;

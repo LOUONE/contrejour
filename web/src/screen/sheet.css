@@ -39,8 +39,13 @@
   white-space: nowrap;
 }
 
+/* Our words, not those of the email. */
 .front .date,
-[data-scene="css"] .date {
+.front .note,
+.front [data-missing],
+[data-scene="css"] .date,
+[data-scene="css"] .note,
+[data-scene="css"] [data-missing] {
   color: var(--ink-soft);
 }
 
@@ -121,6 +126,48 @@
   text-decoration-color: var(--truth-weak);
 }
 
+.files {
+  white-space: normal;
+}
+
+/* The clip, then the name, and the truth under the name. */
+.files li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  justify-items: start;
+  padding-block: 8px;
+  border-top: 1px solid transparent;
+}
+
+.front .files li,
+[data-scene="css"] .files li {
+  border-color: color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.files .truth {
+  grid-column: 2;
+}
+
+.file-name {
+  margin-inline: -4px;
+  padding-inline: 4px;
+}
+
+.paper-clip {
+  width: 14px;
+  height: 18px;
+  margin-top: 4px;
+  fill: none;
+  stroke: transparent;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.front .paper-clip,
+[data-scene="css"] .paper-clip {
+  stroke: var(--ink);
+}
+
 .image {
   position: relative;
   display: grid;
@@ -158,6 +205,11 @@
 
 .lit .image[data-strength="weak"] {
   outline-color: var(--truth-weak);
+}
+
+/* An empty sheet, after a failure. */
+.blank {
+  min-height: 300px;
 }
 
 /* With everything lit, the sun no longer points at the chosen passage. */

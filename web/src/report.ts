@@ -1,7 +1,6 @@
 /**
  * What the engine tells the interface about one email. The Rust core builds the same shape, in
- * crates/core/src/report.rs, and tests on both sides compare them. The screen still shows the made-up
- * reports of examples.ts.
+ * crates/core/src/report.rs, and tests on both sides compare them.
  *
  * Every string in a report except the ids comes from the email, so from a possible attacker. It is
  * shown as text, never as HTML, and a link is never clickable.
@@ -47,9 +46,14 @@ export type Block =
 
 export type Sheet = {
   from: { name: string; host: string; evidence?: string };
+  /** Only when a reply would go to another address than the sender's. */
+  replyTo?: { address: string; evidence?: string };
   subject: string;
+  /** ISO 8601 with an offset, or empty. */
   date: string;
   blocks: Block[];
+  /** The attached files, by name. Their content is never read. */
+  files?: { name: string; evidence?: string }[];
   /** The email was too long, and its end is not here. */
   cut?: true;
 };
@@ -74,6 +78,6 @@ export type Report = {
   sheet: Sheet;
   /** 32 hexadecimal digits that depend on the email only. They draw the pattern of its envelope. */
   fingerprint: string;
-  /** Missing in the made-up examples, or when the model does not fit the core. */
+  /** Missing when the model does not fit the core. */
   details?: Details;
 };

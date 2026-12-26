@@ -129,17 +129,16 @@ export class Lamp {
     this.#goHome(evidence, GLIDE);
   }
 
-  /** The passage of this evidence, or else the first line that only the light shows. */
-  spot(evidence: string | null): Element | null {
+  /** The passage of this evidence, or else the first line that only the light shows, or the sheet. */
+  spot(evidence: string | null): Element {
     const { sheet } = this.#parts;
     const own = evidence && sheet.querySelector(`[data-spot="${CSS.escape(evidence)}"]`);
-    return own || sheet.querySelector('.truth');
+    return own || sheet.querySelector('.truth') || sheet;
   }
 
   #goHome(evidence: string | null, pace: number): void {
     this.#home = evidence;
-    const box = this.spot(evidence)?.getBoundingClientRect();
-    if (!box) return;
+    const box = this.spot(evidence).getBoundingClientRect();
     this.#sides = { x: 1, y: 1 };
     this.#aim(this.#onSheet(box.x + box.width / 2, box.y + box.height / 2), pace);
   }

@@ -30,16 +30,27 @@ describe.each(LANGUAGES)('the sentences in %s', (lang) => {
   });
 });
 
+describe.each(LANGUAGES)('the failures in %s', (lang) => {
+  it.each(Object.entries(translations[lang].failure))('are explained for %s', (_reason, texts) => {
+    for (const sentence of Object.values(texts)) {
+      expect(sentence).toMatch(/^\p{Lu}.*\.$/u);
+      expect(sentence).not.toMatch(/!|\bsafe\b|\bsûre?\b/);
+    }
+  });
+});
+
 /** The ids that the sheet points to. */
 function usedIds({ sheet }: Report): string[] {
   const inBlocks = sheet.blocks.flatMap((block) =>
     block.type === 'image' ? [block.evidence] : block.segments.map(({ evidence }) => evidence),
   );
-  return [sheet.from.evidence, ...inBlocks].filter((id) => id !== undefined);
+  const used = [sheet.from.evidence, ...inBlocks].filter((id) => id !== undefined);
+  // The words of known phishing emails are in several places.
+  return [...new Set(used)];
 }
 
 describe.each(LANGUAGES)('the examples in %s', (lang) => {
-  it.each(EMAILS)('link each piece of evidence of %s to one passage', (email) => {
+  it.each(EMAILS)('link each piece of evidence of %s to a passage', (email) => {
     const report = examples[lang][email];
     const ids = report.evidence.map(({ id }) => id);
     expect(usedIds(report).sort()).toEqual(ids.sort());

@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Analyser } from './analyser.ts';
 import './tokens.css';
 import { Screen } from './screen/Screen.tsx';
 
@@ -19,9 +20,14 @@ async function stylesheet(): Promise<void> {
   });
 }
 
+/** The page is usable before the core has loaded: its worker starts after the first paint. */
+const firstPaint = () => new Promise<void>((done) => requestAnimationFrame(() => setTimeout(done)));
+
 await stylesheet();
+// Here and not in a component, so that there is only one.
+const analyser = firstPaint().then(() => new Analyser());
 createRoot(root).render(
   <StrictMode>
-    <Screen />
+    <Screen analyser={analyser} />
   </StrictMode>,
 );

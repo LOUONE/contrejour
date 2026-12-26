@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { visible } from './visible.ts';
+import { shortName, visible } from './visible.ts';
 
 const code = (character: string) =>
   (character.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0');
@@ -38,5 +38,20 @@ describe('visible', () => {
 
   it('shows a joiner that joins no emoji', () => {
     expect(visible('pay\u200Dpal')).toBe('pay[U+200D]pal');
+  });
+});
+
+describe('shortName', () => {
+  it('keeps both ends of a long name', () => {
+    expect(shortName('facture.eml')).toBe('facture.eml');
+    const long = shortName(`relance-${'tres-'.repeat(40)}importante.pdf.eml`);
+    expect(long).toBe('relance-tres-tres-tr\u2026ante.pdf.eml');
+  });
+
+  it('shows hidden characters, and never cuts an emoji', () => {
+    expect(shortName('a\u202Elme.exe')).toBe('a[U+202E]lme.exe');
+    expect(shortName('\u{1F600}'.repeat(50))).toBe(
+      `${'\u{1F600}'.repeat(20)}\u2026${'\u{1F600}'.repeat(12)}`,
+    );
   });
 });
