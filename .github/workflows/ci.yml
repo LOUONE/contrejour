@@ -83,7 +83,7 @@ jobs:
       matrix:
         include:
           - name: Zero network
-            target: e2e-network
+            target: e2e-network WORKERS=3
           - name: Main screen
             target: e2e-screen WORKERS=2
     env:
@@ -107,5 +107,5 @@ jobs:
         run: npx playwright install --with-deps chromium firefox webkit
       - run: make ${{ matrix.target }}
       - name: Print the report
-        if: always() && matrix.target == 'e2e-network'
+        if: always() && matrix.name == 'Zero network'
         run: cat docs/reports/zero-network.md

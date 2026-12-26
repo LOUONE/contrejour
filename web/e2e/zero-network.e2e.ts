@@ -74,7 +74,9 @@ test('the leaks are exactly the known ones', async ({ playwright, browserName },
   // The positive control: the same page, without the CSP.
   const open = await startServer({ port: 0, root: app.root, csp: false });
   const attacker = await startAttacker();
-  const browser = await launch(playwright[browserName]);
+  // The landscape sends nothing, but six tabs that draw it without a graphics card starve the worker.
+  // Without motion it is drawn once.
+  const browser = await launch(playwright[browserName], { reducedMotion: 'reduce' });
   const version = browser.browser()?.version();
   const results = await runAttempts(browser, { csp, open }, attacker);
   await browser.close();

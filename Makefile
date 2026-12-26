@@ -120,7 +120,7 @@ e2e-screen: build-web
 	cd web && npm run e2e -- screen scene open one-file $(if $(WORKERS),--workers=$(WORKERS))
 
 e2e-network: build-web
-	cd web && npm run e2e -- zero-network
+	cd web && npm run e2e -- zero-network $(if $(WORKERS),--workers=$(WORKERS))
 
 shots: build-web
 	cd web && npm run --silent shots

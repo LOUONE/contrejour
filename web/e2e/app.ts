@@ -5,8 +5,10 @@ import { type BrowserContext, type BrowserType, expect, type Page } from '@playw
  * Playwright's usual contexts are private windows, where Chromium does not follow `preconnect` or
  * `manifest` links: two leaks would stay hidden.
  */
-export const launch = (browserType: BrowserType): Promise<BrowserContext> =>
-  browserType.launchPersistentContext('');
+export const launch = (
+  browserType: BrowserType,
+  options: { reducedMotion?: 'reduce' } = {},
+): Promise<BrowserContext> => browserType.launchPersistentContext('', options);
 
 /** The worker has loaded the core and the model. */
 export const engineReady = (tab: Page): Promise<void> =>
