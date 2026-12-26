@@ -14,13 +14,6 @@ use serde::Deserialize;
 /// The gate of the phase.
 const TOLERANCE: f64 = 1e-6;
 
-/// To write: the functions behind these two columns. Until then they are stubs, so their values
-/// come from Python, here and nowhere else. When `make to-write` is green, empty this list.
-const NOT_WRITTEN_YET: [&str; 2] = [
-    "urls__url_max_host_entropy",
-    "headers__hdr_display_name_brand_mismatch",
-];
-
 #[derive(Deserialize)]
 struct Golden {
     name: String,
@@ -75,17 +68,7 @@ fn from_the_email_to_the_score() {
     let (model, golden) = artifact();
     for case in &golden {
         let name = &case.name;
-        let (mut structured, text) = model_inputs(&case.email, &read_html(&case.email.html_body));
-        for (column, value) in &mut structured {
-            if NOT_WRITTEN_YET.contains(column) {
-                *value = case
-                    .features
-                    .structured
-                    .get(*column)
-                    .copied()
-                    .unwrap_or(0.0);
-            }
-        }
+        let (structured, text) = model_inputs(&case.email, &read_html(&case.email.html_body));
         assert_eq!(text, case.scrubbed_text, "{name}");
 
         let found = model.explain(&structured, &text).unwrap();

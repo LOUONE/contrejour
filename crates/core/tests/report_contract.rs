@@ -104,8 +104,8 @@ fn the_file_in_git_is_up_to_date() {
     assert!(
         found == in_git,
         "tests/reports.json is not up to date. First difference: {different:?}.\n\
-         If you changed the core on purpose, or if you just wrote `shannon_entropy` or \
-         `brand_mismatch`, this is normal: run this test again with CONTREJOUR_WRITE_REPORTS=1."
+         If you changed the core on purpose, this is normal: run this test again with \
+         CONTREJOUR_WRITE_REPORTS=1."
     );
     // What Rust wrote, Rust can read.
     let again: BTreeMap<String, Report> = serde_json::from_str(&in_git).unwrap();

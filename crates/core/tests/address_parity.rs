@@ -9,7 +9,7 @@ use std::fs;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
-use contrejour_core::brand::brands_in;
+use contrejour_core::brand::{brand_mismatch, brands_in};
 use contrejour_core::email::{Attachment, Email, Header};
 use contrejour_core::filetypes::sniff;
 use contrejour_core::html::{Anchor, read_html};
@@ -21,20 +21,7 @@ use proptest::prelude::*;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 
-/// Columns that the golden test leaves out, each one for a reason that will go away.
-const NOT_YET: &[(&str, &str)] = &[
-    ("urls__url_max_host_entropy", "to write: shannon_entropy"),
-    (
-        "headers__hdr_display_name_brand_mismatch",
-        "to write: brand_mismatch",
-    ),
-];
-
 type Features = Vec<(&'static str, f64)>;
-
-fn is_left_out(column: &str) -> bool {
-    NOT_YET.iter().any(|(name, _)| *name == column)
-}
 
 // 1. Vectors.
 
@@ -48,7 +35,7 @@ fn check<I: DeserializeOwned>(file: &str, answer: impl Fn(I) -> Value) {
     let mut wrong = Vec::new();
     for (input, expected) in &cases {
         let found = answer(serde_json::from_value(input.clone()).unwrap());
-        if found != *expected {
+        if !is_same(&found, expected) {
             wrong.push(format!("{input}\n  rust   {found}\n  python {expected}"));
         }
     }
@@ -63,12 +50,28 @@ fn check<I: DeserializeOwned>(file: &str, answer: impl Fn(I) -> Value) {
     println!("{file}: {total} cases");
 }
 
+/// Equal, except for the last digits of an entropy: `log2` comes from the system, and CI has another
+/// one than the machine that wrote the vectors.
+fn is_same(found: &Value, expected: &Value) -> bool {
+    match (found, expected) {
+        (Value::Object(one), Value::Object(other)) => {
+            one.len() == other.len()
+                && one
+                    .iter()
+                    .all(|(name, it)| other.get(name).is_some_and(|that| is_same(it, that)))
+        }
+        (Value::Number(one), Value::Number(other)) if one.is_f64() && other.is_f64() => {
+            matches!((one.as_f64(), other.as_f64()), (Some(a), Some(b)) if (a - b).abs() < 1e-14)
+        }
+        _ => found == expected,
+    }
+}
+
 /// Python wrote the features without prefix, and without the zeros.
 fn as_python(features: Features) -> Value {
     let found: BTreeMap<&str, f64> = features
         .into_iter()
         .filter(|(_, value)| *value != 0.0)
-        .filter(|(name, _)| !is_left_out(name))
         .map(|(name, value)| (name.split_once("__").unwrap().1, value))
         .collect();
     json!(found)
@@ -155,6 +158,16 @@ fn brands() {
 }
 
 #[test]
+fn brand_mismatches() {
+    check(
+        "brand_mismatch.json",
+        |(name, domain): (Option<String>, Option<String>)| {
+            json!(brand_mismatch(name.as_deref(), domain.as_deref()))
+        },
+    );
+}
+
+#[test]
 fn header_features() {
     check("header_features.json", |email: Email| {
         as_python(headers::features(&email))
@@ -232,7 +245,7 @@ fn golden_emails() {
                 .as_f64()
                 .unwrap_or(0.0);
             assert!(
-                is_left_out(column) || (found - expected).abs() < 1e-12,
+                (found - expected).abs() < 1e-12,
                 "{}, {column}: found {found}, expected {expected}",
                 case["name"]
             );

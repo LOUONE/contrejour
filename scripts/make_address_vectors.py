@@ -5,9 +5,6 @@
 One file per function, one `[input, output]` per line. The traps chosen by hand come first, then
 random texts built from pieces that matter, always the same ones. Nothing here comes from a real
 email.
-
-`shannon_entropy` and `brand_mismatch` are missing on purpose: they are not written yet, and they have
-their own tests.
 """
 
 from __future__ import annotations
@@ -27,7 +24,6 @@ from mailguard.parsing.filetypes import sniff
 from mailguard.parsing.html import Anchor
 
 OUT = Path(__file__).resolve().parent.parent / "crates/core/tests/vectors/addresses"
-NOT_WRITTEN = {"url_max_host_entropy", "hdr_display_name_brand_mismatch"}
 NOT_IN_THE_MODEL = {"url_max_length", "hdr_defects"}
 
 URLS = [
@@ -237,8 +233,9 @@ def suffix_hosts(maker: Maker) -> list[str]:
 
 def shared(features: dict[str, float]) -> dict[str, float]:
     """What Rust must find. A zero is left out, as in the golden files."""
-    left_out = NOT_WRITTEN | NOT_IN_THE_MODEL
-    return {name: value for name, value in features.items() if value and name not in left_out}
+    return {
+        name: value for name, value in features.items() if value and name not in NOT_IN_THE_MODEL
+    }
 
 
 def url_features(links: list[str], anchors: list[list[str]]) -> dict[str, float]:
@@ -381,12 +378,29 @@ def file_vectors(maker: Maker) -> None:
     write("sniff", sniff, BYTES + mixed)
 
 
+def entropy_and_brand_vectors(maker: Maker) -> None:
+    """Many hosts: one more bit of rounding in the sum shows on a few of them only."""
+    letters = "abcdefghijklmnopqrstuvwxyz0123456789-."
+    hosts = [
+        "".join(maker.random.choices(letters, k=maker.random.randint(1, 60))) + ".example"
+        for _ in range(2000)
+    ]
+    others = maker.texts(HOST_PIECES, 500, 9)
+    write("shannon_entropy", urls.shannon_entropy, ["", "aaaa", "\u00e9t\u00e9", *hosts, *others])
+
+    names = [None, *NAMES, *maker.texts(NAME_PIECES, 500, 6)]
+    domains = [None, "", "paypal.com", "secure-paypal.example", "wells-fargo.com", "evil.example"]
+    pairs = [(name, domain) for name in names for domain in domains]
+    write("brand_mismatch", headers.brand_mismatch, pairs)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     maker = Maker(20261226)
     address_vectors(maker)
     header_vectors(maker)
     file_vectors(maker)
+    entropy_and_brand_vectors(maker)  # Last, so that the other files keep their random texts.
 
 
 if __name__ == "__main__":
