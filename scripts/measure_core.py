@@ -53,9 +53,6 @@ Date: {date}. Command: `make measure-core`. Written by `scripts/measure_core.py`
 
 - The two thresholds were chosen on these same validation rows. So the false alarms of the score are
   optimistic here.
-- The 1% threshold is exactly the score of some legitimate emails. The last digits of a sum put them
-  just above it, in Python and in Rust, so they count as "over 1%". The table of the score counts
-  them. Without them, the share of legitimate mail over the threshold is under 1%.
 - The legitimate mail is from 2002. Modern brands, `dmarc` headers and newsletters full of images
   hardly appear in it. A kind that never fires on it is not proved harmless.
 - The probe and the golden emails are made up. A rate on them is a symptom, not an error rate. The
@@ -71,8 +68,6 @@ def measure(raws: Sequence[bytes], pool: Pool) -> tuple[list[Row], int]:
     rows = parity.rust_side([raw for raw, _ in kept], "levels")
     if len(rows) != len(kept):
         raise ValueError
-    for row, (_, scored) in zip(rows, kept, strict=True):
-        row["on_threshold"] = parity.is_on_threshold(scored)
     return rows, len(raws) - len(kept)
 
 
@@ -122,10 +117,6 @@ def score_and_evidence(groups: dict[str, list[Row]]) -> list[str]:
     # Over 1%, `both` says nothing only when no evidence counts.
     questions: dict[str, Callable[[Row], bool]] = {
         "score over 1%": over,
-        # Both thresholds are the score of an email, and the last digits of a sum put others above it.
-        "over 1%, by the last digits only": lambda r: (
-            over(r) and r["on_threshold"] and not r["flagged"]["01pct"]
-        ),
         "score over 0.1%": lambda r: r["flagged"]["01pct"],
         "over 1%, and no evidence that counts": lambda r: (
             over(r) and r["levels"]["both"] == "nothing"
@@ -188,7 +179,7 @@ def main() -> None:
     golden = sorted((parity.ARTIFACT / "golden/raw").glob("*.eml"))
     emails["golden, made up"] = [path.read_bytes() for path in golden]
 
-    parity.start_worker(parity.ARTIFACT)  # `is_on_threshold` needs the thresholds here too.
+    parity.start_worker(parity.ARTIFACT)
     groups: dict[str, list[Row]] = {}
     failed = 0
     with multiprocessing.Pool(initializer=parity.start_worker, initargs=(parity.ARTIFACT,)) as pool:

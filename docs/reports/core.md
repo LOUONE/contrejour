@@ -6,9 +6,6 @@ Date: 2026-12-26. Command: `make measure-core`. Written by `scripts/measure_core
 
 - The two thresholds were chosen on these same validation rows. So the false alarms of the score are
   optimistic here.
-- The 1% threshold is exactly the score of some legitimate emails. The last digits of a sum put them
-  just above it, in Python and in Rust, so they count as "over 1%". The table of the score counts
-  them. Without them, the share of legitimate mail over the threshold is under 1%.
 - The legitimate mail is from 2002. Modern brands, `dmarc` headers and newsletters full of images
   hardly appear in it. A kind that never fires on it is not proved harmless.
 - The probe and the golden emails are made up. A rate on them is a symptom, not an error rate. The
@@ -34,9 +31,9 @@ Left out, because mailguard could not score them: 0.
 
 | Rule | alert | doubt | nothing |
 | --- | --- | --- | --- |
-| model | 0 of 622 (0.00%) | 14 of 622 (2.25%) | 608 of 622 (97.75%) |
-| brief | 0 of 622 (0.00%) | 14 of 622 (2.25%) | 608 of 622 (97.75%) |
-| both | 0 of 622 (0.00%) | 9 of 622 (1.45%) | 613 of 622 (98.55%) |
+| model | 0 of 622 (0.00%) | 5 of 622 (0.80%) | 617 of 622 (99.20%) |
+| brief | 0 of 622 (0.00%) | 5 of 622 (0.80%) | 617 of 622 (99.20%) |
+| both | 0 of 622 (0.00%) | 0 of 622 (0.00%) | 622 of 622 (100.00%) |
 
 ### phishing, validation
 
@@ -44,7 +41,7 @@ Left out, because mailguard could not score them: 0.
 | --- | --- | --- | --- |
 | model | 1184 of 1206 (98.18%) | 11 of 1206 (0.91%) | 11 of 1206 (0.91%) |
 | brief | 372 of 1206 (30.85%) | 824 of 1206 (68.33%) | 10 of 1206 (0.83%) |
-| both | 372 of 1206 (30.85%) | 306 of 1206 (25.37%) | 528 of 1206 (43.78%) |
+| both | 372 of 1206 (30.85%) | 337 of 1206 (27.94%) | 497 of 1206 (41.21%) |
 
 ### spam, validation
 
@@ -68,16 +65,15 @@ Left out, because mailguard could not score them: 0.
 | --- | --- | --- | --- |
 | model | 36 of 41 (87.80%) | 3 of 41 (7.32%) | 2 of 41 (4.88%) |
 | brief | 5 of 41 (12.20%) | 34 of 41 (82.93%) | 2 of 41 (4.88%) |
-| both | 5 of 41 (12.20%) | 3 of 41 (7.32%) | 33 of 41 (80.49%) |
+| both | 5 of 41 (12.20%) | 4 of 41 (9.76%) | 32 of 41 (78.05%) |
 
 ## The score and the evidence
 
 | Emails | ham, validation | phishing, validation | spam, validation | personal probe, made up | golden, made up |
 | --- | --- | --- | --- | --- | --- |
-| score over 1% | 14 of 622 (2.25%) | 1195 of 1206 (99.09%) | 18 of 285 (6.32%) | 193 of 300 (64.33%) | 39 of 41 (95.12%) |
-| over 1%, by the last digits only | 10 of 622 (1.61%) | 0 of 1206 (0.00%) | 0 of 285 (0.00%) | 0 of 300 (0.00%) | 0 of 41 (0.00%) |
+| score over 1% | 5 of 622 (0.80%) | 1195 of 1206 (99.09%) | 18 of 285 (6.32%) | 193 of 300 (64.33%) | 39 of 41 (95.12%) |
 | score over 0.1% | 0 of 622 (0.00%) | 1184 of 1206 (98.18%) | 11 of 285 (3.86%) | 115 of 300 (38.33%) | 36 of 41 (87.80%) |
-| over 1%, and no evidence that counts | 5 of 622 (0.80%) | 518 of 1206 (42.95%) | 14 of 285 (4.91%) | 193 of 300 (64.33%) | 31 of 41 (75.61%) |
+| over 1%, and no evidence that counts | 5 of 622 (0.80%) | 487 of 1206 (40.38%) | 14 of 285 (4.91%) | 193 of 300 (64.33%) | 30 of 41 (73.17%) |
 | over 1%, and no evidence at all | 3 of 622 (0.48%) | 101 of 1206 (8.37%) | 9 of 285 (3.16%) | 160 of 300 (53.33%) | 28 of 41 (68.29%) |
 | under 1%, and a strong piece | 0 of 622 (0.00%) | 1 of 1206 (0.08%) | 38 of 285 (13.33%) | 0 of 300 (0.00%) | 0 of 41 (0.00%) |
 | at least one strong piece | 0 of 622 (0.00%) | 373 of 1206 (30.93%) | 41 of 285 (14.39%) | 0 of 300 (0.00%) | 5 of 41 (12.20%) |

@@ -40,7 +40,7 @@ you change a rule after reading the first half, the second one tells you if the 
 - **95% interval**: the share that other mail like yours could have. 0 of 100 gives 0% to 3.7%, so a
   small mailbox proves little. It is too narrow when a few senders wrote most of the messages.
 - **evidence**: how many messages have each kind, and how many pieces there are in all. A message has at
-  most five of one kind. `reply-elsewhere`, `known-wording` and `remote-image` never change a level.
+  most five of one kind. `known-wording` and `remote-image` never change a level.
 - **time**: per message, with every core of the computer busy. One message alone is faster.
 
 The totals still say something about you, like how many messages you keep. Read them before you share
