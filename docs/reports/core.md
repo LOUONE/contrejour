@@ -6,12 +6,11 @@ Date: 2026-12-26. Command: `make measure-core`. Written by `scripts/measure_core
 
 - The two thresholds were chosen on these same validation rows. So the false alarms of the score are
   optimistic here.
+- The 1% threshold is exactly the score of some legitimate emails. Python and Rust put them a few
+  digits above it, so they count as "over 1%". The table of the score says how many. Without them, the
+  share of legitimate mail over the threshold is under 1%.
 - The legitimate mail is from 2002. Modern brands, `dmarc` headers and newsletters full of images
   hardly appear in it. A kind that never fires on it is not proved harmless.
-- Two features come from Python until they are written in Rust:
-  `urls__url_max_host_entropy` and
-  `headers__hdr_display_name_brand_mismatch`. They are used for the score. The kind `known-wording`
-  still depends on a score without them. It never counts in a level.
 - The probe and the golden emails are made up. A rate on them is a symptom, not an error rate. The
   probe is in English only, from 12 short texts.
 
@@ -35,9 +34,9 @@ Left out, because mailguard could not score them: 0.
 
 | Rule | alert | doubt | nothing |
 | --- | --- | --- | --- |
-| model | 0 of 622 (0.00%) | 5 of 622 (0.80%) | 617 of 622 (99.20%) |
-| brief | 0 of 622 (0.00%) | 7 of 622 (1.13%) | 615 of 622 (98.87%) |
-| both | 0 of 622 (0.00%) | 2 of 622 (0.32%) | 620 of 622 (99.68%) |
+| model | 0 of 622 (0.00%) | 14 of 622 (2.25%) | 608 of 622 (97.75%) |
+| brief | 0 of 622 (0.00%) | 16 of 622 (2.57%) | 606 of 622 (97.43%) |
+| both | 0 of 622 (0.00%) | 11 of 622 (1.77%) | 611 of 622 (98.23%) |
 
 ### phishing, validation
 
@@ -75,10 +74,11 @@ Left out, because mailguard could not score them: 0.
 
 | Emails | ham, validation | phishing, validation | spam, validation | personal probe, made up | golden, made up |
 | --- | --- | --- | --- | --- | --- |
-| score over 1% | 5 of 622 (0.80%) | 1195 of 1206 (99.09%) | 18 of 285 (6.32%) | 193 of 300 (64.33%) | 39 of 41 (95.12%) |
+| score over 1% | 14 of 622 (2.25%) | 1195 of 1206 (99.09%) | 18 of 285 (6.32%) | 193 of 300 (64.33%) | 39 of 41 (95.12%) |
+| over 1%, by the last digits only | 10 of 622 (1.61%) | 0 of 1206 (0.00%) | 0 of 285 (0.00%) | 0 of 300 (0.00%) | 0 of 41 (0.00%) |
 | score over 0.1% | 0 of 622 (0.00%) | 1184 of 1206 (98.18%) | 11 of 285 (3.86%) | 115 of 300 (38.33%) | 36 of 41 (87.80%) |
 | over 1%, and no evidence that counts | 5 of 622 (0.80%) | 487 of 1206 (40.38%) | 14 of 285 (4.91%) | 193 of 300 (64.33%) | 30 of 41 (73.17%) |
-| over 1%, and no evidence at all | 3 of 622 (0.48%) | 61 of 1206 (5.06%) | 4 of 285 (1.40%) | 135 of 300 (45.00%) | 22 of 41 (53.66%) |
+| over 1%, and no evidence at all | 3 of 622 (0.48%) | 62 of 1206 (5.14%) | 4 of 285 (1.40%) | 135 of 300 (45.00%) | 22 of 41 (53.66%) |
 | under 1%, and a strong piece | 2 of 622 (0.32%) | 1 of 1206 (0.08%) | 58 of 285 (20.35%) | 0 of 300 (0.00%) | 0 of 41 (0.00%) |
 | at least one strong piece | 2 of 622 (0.32%) | 377 of 1206 (31.26%) | 61 of 285 (21.40%) | 0 of 300 (0.00%) | 6 of 41 (14.63%) |
 
@@ -95,7 +95,7 @@ Left out, because mailguard could not score them: 0.
 | asks-secrets | 1 of 622 (0.16%) | 45 of 1206 (3.73%) | 1 of 285 (0.35%) | 0 of 300 (0.00%) | 4 of 41 (9.76%) |
 | deadline | 1 of 622 (0.16%) | 76 of 1206 (6.30%) | 17 of 285 (5.96%) | 0 of 300 (0.00%) | 4 of 41 (9.76%) |
 | reply-elsewhere | 95 of 622 (15.27%) | 61 of 1206 (5.06%) | 35 of 285 (12.28%) | 0 of 300 (0.00%) | 2 of 41 (4.88%) |
-| known-wording | 0 of 622 (0.00%) | 1102 of 1206 (91.38%) | 10 of 285 (3.51%) | 58 of 300 (19.33%) | 14 of 41 (34.15%) |
+| known-wording | 0 of 622 (0.00%) | 1099 of 1206 (91.13%) | 10 of 285 (3.51%) | 58 of 300 (19.33%) | 14 of 41 (34.15%) |
 | remote-image | 31 of 622 (4.98%) | 639 of 1206 (52.99%) | 53 of 285 (18.60%) | 0 of 300 (0.00%) | 1 of 41 (2.44%) |
 
 ## The links to an IP address

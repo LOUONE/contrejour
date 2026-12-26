@@ -52,12 +52,11 @@ Date: {date}. Command: `make measure-core`. Written by `scripts/measure_core.py`
 
 - The two thresholds were chosen on these same validation rows. So the false alarms of the score are
   optimistic here.
+- The 1% threshold is exactly the score of some legitimate emails. Python and Rust put them a few
+  digits above it, so they count as "over 1%". The table of the score counts them. Without them, the
+  share of legitimate mail over the threshold is under 1%.
 - The legitimate mail is from 2002. Modern brands, `dmarc` headers and newsletters full of images
   hardly appear in it. A kind that never fires on it is not proved harmless.
-- Two features come from Python until they are written in Rust:
-  `{features[0]}` and
-  `{features[1]}`. They are used for the score. The kind `known-wording`
-  still depends on a score without them. It never counts in a level.
 - The probe and the golden emails are made up. A rate on them is a symptom, not an error rate. The
   probe is in English only, from {templates} short texts.
 
@@ -68,11 +67,11 @@ def measure(raws: Sequence[bytes], pool: Pool) -> tuple[list[Row], int]:
     """The answers of Rust, and how many emails mailguard could not score. These are left out."""
     python = pool.map(parity.safe_python_side, raws, chunksize=16)
     kept = [(raw, row) for raw, row in zip(raws, python, strict=True) if "error" not in row]
-    rows = parity.rust_side(
-        parity.CLI, parity.ARTIFACT, [raw for raw, _ in kept], [row for _, row in kept], "levels"
-    )
+    rows = parity.rust_side([raw for raw, _ in kept], "levels")
     if len(rows) != len(kept):
         raise ValueError
+    for row, (_, scored) in zip(rows, kept, strict=True):
+        row["on_threshold"] = parity.is_on_threshold(scored)
     return rows, len(raws) - len(kept)
 
 
@@ -122,6 +121,10 @@ def score_and_evidence(groups: dict[str, list[Row]]) -> list[str]:
     # Over 1%, `both` says nothing only when no evidence counts.
     questions: dict[str, Callable[[Row], bool]] = {
         "score over 1%": over,
+        # Both thresholds are the score of an email, and the last digits of a sum put others above it.
+        "over 1%, by the last digits only": lambda r: (
+            over(r) and r["on_threshold"] and not r["flagged"]["01pct"]
+        ),
         "score over 0.1%": lambda r: r["flagged"]["01pct"],
         "over 1%, and no evidence that counts": lambda r: (
             over(r) and r["levels"]["both"] == "nothing"
@@ -156,7 +159,6 @@ def write_report(groups: dict[str, list[Row]], failed: int) -> str:
     lines = [
         INTRODUCTION.format(
             date=datetime.date.today().isoformat(),
-            features=parity.FROM_PYTHON,
             templates=len(TOPICS),
         ),
         "\n## The groups\n",
@@ -173,8 +175,8 @@ def write_report(groups: dict[str, list[Row]], failed: int) -> str:
 
 
 def main() -> None:
-    if not parity.CLI.exists() or not (parity.ARTIFACT / "model.json").exists():
-        sys.exit("run `make measure-core`, with CONTREJOUR_ARTIFACT when artifact/ is elsewhere")
+    if not parity.CLI.exists():
+        sys.exit("run `make measure-core`, which builds the Rust program first")
     frame = load_development(get_settings().data_dir / "processed")
     frame = frame.loc[frame["split"] == "val", ["label", "raw"]]
     emails = {
@@ -185,6 +187,7 @@ def main() -> None:
     golden = sorted((parity.ARTIFACT / "golden/raw").glob("*.eml"))
     emails["golden, made up"] = [path.read_bytes() for path in golden]
 
+    parity.start_worker(parity.ARTIFACT)  # `is_on_threshold` needs the thresholds here too.
     groups: dict[str, list[Row]] = {}
     failed = 0
     with multiprocessing.Pool(initializer=parity.start_worker, initargs=(parity.ARTIFACT,)) as pool:

@@ -5,24 +5,19 @@
 use std::collections::BTreeMap;
 use std::net::Ipv4Addr;
 
-use contrejour_core::analyse::report;
+use contrejour_core::analyse::{model_inputs, report};
+use contrejour_core::html::read_html;
 use contrejour_core::model::{Model, UnknownFeature};
 use contrejour_core::parse::parse_email;
 use contrejour_core::policy::{Rule, level};
 use contrejour_core::report::{Evidence, Finding, Strength};
-use contrejour_core::scrub::scrubbed_text;
 use serde_json::{Value, json};
 
-use crate::{Request, structured_features};
-
-pub fn answer(model: &Model, request: &Request) -> Result<Value, UnknownFeature> {
-    let email = parse_email(&request.raw);
-    // The flags come from the features of Python, where the ones of Rust are not written yet. The
-    // report below still has the stubs in its score, so we take only its evidence. One kind depends
-    // on that score: `known-wording`, which never counts in a level.
-    let structured = structured_features(&email, &request.from_python);
-    let flagged = model.explain(&structured, &scrubbed_text(&email))?.flagged;
-    let evidence = report(&email, model, &request.raw).evidence;
+pub fn answer(model: &Model, raw: &[u8]) -> Result<Value, UnknownFeature> {
+    let email = parse_email(raw);
+    let (structured, text) = model_inputs(&email, &read_html(&email.html_body));
+    let flagged = model.explain(&structured, &text)?.flagged;
+    let evidence = report(&email, model, raw).evidence;
 
     let mut kinds: BTreeMap<&str, usize> = BTreeMap::new();
     for piece in &evidence {
