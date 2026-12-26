@@ -1,7 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { translations } from '../src/i18n.ts';
-import type { Evidence, Finding, Report, Secret } from '../src/report.ts';
+import type {
+  Contribution,
+  Evidence,
+  Finding,
+  Report,
+  Secret,
+  TextFeature,
+} from '../src/report.ts';
 
 /**
  * Written by the Rust core: `cargo test -p contrejour-core --test report_contract` keeps it up to
@@ -73,6 +80,21 @@ const block: Check = (value) => {
   else object({ type: string, segments: listOf(segment) })(value);
 };
 
+/** ISO 8601, with an offset when it is known. Or nothing. */
+const DATE = /^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)?)?$/;
+
+const TEXT_FEATURES: string[] = ['text:word', 'text:letters'] satisfies TextFeature[];
+
+/** The names are ours: small letters, and no number of a column. Only a piece of text has a term. */
+const contribution: Check = (value) => {
+  const { feature, term } = value as Contribution;
+  expect(feature).toMatch(/^(text:[a-z]+|[a-z]+__[a-z_]+)$/);
+  if (TEXT_FEATURES.includes(feature)) {
+    object({ feature: string, term: string, value: number })(value);
+    expect(term).not.toBe('');
+  } else object({ feature: string, value: number })(value);
+};
+
 const checkReport = object(
   {
     level: oneOf('alert', 'doubt', 'nothing'),
@@ -82,10 +104,14 @@ const checkReport = object(
       {
         from: object({ name: string, host: string }, { evidence: string }),
         subject: string,
-        date: string,
+        date: (value) => expect(value).toMatch(DATE),
         blocks: listOf(block),
       },
-      { cut: oneOf(true) },
+      {
+        replyTo: object({ address: string }, { evidence: string }),
+        files: listOf(object({ name: string }, { evidence: string })),
+        cut: oneOf(true),
+      },
     ),
     fingerprint: (value) => expect(value).toMatch(/^[0-9a-f]{32}$/),
   },
@@ -93,7 +119,7 @@ const checkReport = object(
     details: object({
       score: number,
       margin: number,
-      contributions: listOf(object({ feature: string, value: number })),
+      contributions: listOf(contribution),
     }),
   },
 );
@@ -113,11 +139,18 @@ describe('the reports of the Rust core', () => {
     expect(main).toBe(evidence[0]?.id ?? null);
   });
 
+  it('puts the reply and the files on the sheet, with their evidence', () => {
+    const { sheet } = reports['every-kind'] as Report;
+    expect(sheet.replyTo).toEqual({ address: 'desk@other.example', evidence: 'reply-elsewhere-1' });
+    expect(sheet.files).toEqual([{ name: 'invoice.pdf.exe', evidence: 'disguised-file-1' }]);
+  });
+
   it('refuses another shape', () => {
     const report = reports['every-kind'] as Report;
     expect(() => checkReport({ ...report, extra: 1 })).toThrow();
     expect(() => checkReport({ ...report, level: 'safe' })).toThrow();
     expect(() => checkReport({ ...report, sheet: { ...report.sheet, date: null } })).toThrow();
+    expect(() => checkReport({ ...report, sheet: { ...report.sheet, date: '29 Oct' } })).toThrow();
   });
 });
 

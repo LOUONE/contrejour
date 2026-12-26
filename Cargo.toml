@@ -35,3 +35,7 @@ codegen-units = 1
 panic = "abort"
 # Keeps the `target_features` section, which wasm-bindgen reads. The Makefile removes the names.
 strip = "debuginfo"
+
+# The tests on random emails are ten times slower without it, and CI runs them all.
+[profile.test]
+opt-level = 1

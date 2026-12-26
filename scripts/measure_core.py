@@ -25,7 +25,8 @@ from mailguard.web.data import load_development
 
 REPORT = parity.ROOT / "docs/reports/core.md"
 
-# In the order of the list on the screen. A star marks a strong kind.
+# In the order of the list on the screen. A star marks a strong kind. `link-to-ip` is weak when the text
+# of the link shows the address: the last table of the report tells them apart.
 KINDS = (
     "brand-mismatch*",
     "link-to-ip*",
@@ -54,10 +55,6 @@ Date: {date}. Command: `make measure-core`. Written by `scripts/measure_core.py`
   optimistic here.
 - The legitimate mail is from 2002. Modern brands, `dmarc` headers and newsletters full of images
   hardly appear in it. A kind that never fires on it is not proved harmless.
-- Two features come from Python until they are written in Rust:
-  `{features[0]}` and
-  `{features[1]}`. They are used for the score. The kind `known-wording`
-  still depends on a score without them. It never counts in a level.
 - The probe and the golden emails are made up. A rate on them is a symptom, not an error rate. The
   probe is in English only, from {templates} short texts.
 
@@ -68,9 +65,7 @@ def measure(raws: Sequence[bytes], pool: Pool) -> tuple[list[Row], int]:
     """The answers of Rust, and how many emails mailguard could not score. These are left out."""
     python = pool.map(parity.safe_python_side, raws, chunksize=16)
     kept = [(raw, row) for raw, row in zip(raws, python, strict=True) if "error" not in row]
-    rows = parity.rust_side(
-        parity.CLI, parity.ARTIFACT, [raw for raw, _ in kept], [row for _, row in kept], "levels"
-    )
+    rows = parity.rust_side([raw for raw, _ in kept], "levels")
     if len(rows) != len(kept):
         raise ValueError
     return rows, len(raws) - len(kept)
@@ -138,12 +133,12 @@ def score_and_evidence(groups: dict[str, list[Row]]) -> list[str]:
 
 
 def links_to_ip(groups: dict[str, list[Row]]) -> list[str]:
-    """Why an honest email may have one. These are the only reasons that the program counts."""
+    """An honest email may have one. An email can have links of both strengths."""
     questions: dict[str, Callable[[Row], bool]] = {
         "a link to an IP address": fires("link-to-ip"),
-        "its text already shows the numbers": lambda r: r["ip_shown"],
+        "strong: its text does not show the address": lambda r: r["ip_hidden"],
+        "weak: its text already shows it": lambda r: r["ip_shown"],
         "the address is private, like 192.168.x.x": lambda r: r["ip_private"],
-        "neither": lambda r: fires("link-to-ip")(r) and not r["ip_shown"] and not r["ip_private"],
     }
     lines = [
         (question, *(str(sum(map(test, rows))) for rows in groups.values()))
@@ -156,7 +151,6 @@ def write_report(groups: dict[str, list[Row]], failed: int) -> str:
     lines = [
         INTRODUCTION.format(
             date=datetime.date.today().isoformat(),
-            features=parity.FROM_PYTHON,
             templates=len(TOPICS),
         ),
         "\n## The groups\n",
@@ -173,8 +167,8 @@ def write_report(groups: dict[str, list[Row]], failed: int) -> str:
 
 
 def main() -> None:
-    if not parity.CLI.exists() or not (parity.ARTIFACT / "model.json").exists():
-        sys.exit("run `make measure-core`, with CONTREJOUR_ARTIFACT when artifact/ is elsewhere")
+    if not parity.CLI.exists():
+        sys.exit("run `make measure-core`, which builds the Rust program first")
     frame = load_development(get_settings().data_dir / "processed")
     frame = frame.loc[frame["split"] == "val", ["label", "raw"]]
     emails = {
@@ -185,6 +179,7 @@ def main() -> None:
     golden = sorted((parity.ARTIFACT / "golden/raw").glob("*.eml"))
     emails["golden, made up"] = [path.read_bytes() for path in golden]
 
+    parity.start_worker(parity.ARTIFACT)
     groups: dict[str, list[Row]] = {}
     failed = 0
     with multiprocessing.Pool(initializer=parity.start_worker, initargs=(parity.ARTIFACT,)) as pool:

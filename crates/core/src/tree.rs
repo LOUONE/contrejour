@@ -1,4 +1,4 @@
-//! One decision tree. The walk down the tree is still to write.
+//! One decision tree, and the walk from its root to a leaf.
 
 use serde::Deserialize;
 
@@ -166,8 +166,20 @@ impl Tree {
     }
 
     /// What this tree says about one email: the value of the leaf where it arrives.
+    ///
+    /// The walk ends because [`Tree::check`] refuses a child that does not come after its parent. In a
+    /// tree that passed it, nothing is missing either, so the 0 is never used.
     #[must_use]
-    pub fn value(&self, _features: &[f64]) -> f64 {
-        0.0 // TODO: write this function.
+    pub fn value(&self, features: &[f64]) -> f64 {
+        let mut place = self.root();
+        loop {
+            match place {
+                Child::Leaf(leaf) => return self.leaf_value.get(leaf).copied().unwrap_or(0.0),
+                Child::Node(node) => match self.next(node, features) {
+                    Some(child) => place = child,
+                    None => return 0.0,
+                },
+            }
+        }
     }
 }

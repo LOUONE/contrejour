@@ -1,10 +1,13 @@
 //! Parity A: from a parsed email to the score, compared with Python at each step.
 //!
-//! The emails are those of the toy artifact, or of the folder in `CONTREJOUR_ARTIFACT`.
+//! The same emails with the toy model and with the real one.
+
+mod common;
 
 use std::collections::BTreeMap;
-use std::path::PathBuf;
+use std::path::Path;
 
+use common::artifacts;
 use contrejour_core::analyse::{model_inputs, report};
 use contrejour_core::email::Email;
 use contrejour_core::html::read_html;
@@ -13,13 +16,6 @@ use serde::Deserialize;
 
 /// The gate of the phase.
 const TOLERANCE: f64 = 1e-6;
-
-/// To write: the functions behind these two columns. Until then they are stubs, so their values
-/// come from Python, here and nowhere else. When `make to-write` is green, empty this list.
-const NOT_WRITTEN_YET: [&str; 2] = [
-    "urls__url_max_host_entropy",
-    "headers__hdr_display_name_brand_mismatch",
-];
 
 #[derive(Deserialize)]
 struct Golden {
@@ -50,11 +46,7 @@ impl ByColumn {
     }
 }
 
-fn artifact() -> (Model, Vec<Golden>) {
-    let folder = std::env::var_os("CONTREJOUR_ARTIFACT").map_or_else(
-        || PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/toy"),
-        PathBuf::from,
-    );
+fn read_artifact(folder: &Path) -> (Model, Vec<Golden>) {
     let read = |name: &str| std::fs::read(folder.join(name)).unwrap();
     let model = Model::load(&read("model.json"), &read("vocab.bin")).unwrap();
     let golden = std::fs::read_dir(folder.join("golden/features"))
@@ -72,20 +64,16 @@ fn assert_close(what: &str, found: f64, expected: f64) {
 
 #[test]
 fn from_the_email_to_the_score() {
-    let (model, golden) = artifact();
+    for artifact in artifacts() {
+        check_scores(&artifact);
+    }
+}
+
+fn check_scores(artifact: &Path) {
+    let (model, golden) = read_artifact(artifact);
     for case in &golden {
         let name = &case.name;
-        let (mut structured, text) = model_inputs(&case.email, &read_html(&case.email.html_body));
-        for (column, value) in &mut structured {
-            if NOT_WRITTEN_YET.contains(column) {
-                *value = case
-                    .features
-                    .structured
-                    .get(*column)
-                    .copied()
-                    .unwrap_or(0.0);
-            }
-        }
+        let (structured, text) = model_inputs(&case.email, &read_html(&case.email.html_body));
         assert_eq!(text, case.scrubbed_text, "{name}");
 
         let found = model.explain(&structured, &text).unwrap();
@@ -110,7 +98,13 @@ fn from_the_email_to_the_score() {
 /// not give would count as zero.
 #[test]
 fn the_columns_are_those_of_the_model() {
-    let (model, golden) = artifact();
+    for artifact in artifacts() {
+        check_columns(&artifact);
+    }
+}
+
+fn check_columns(artifact: &Path) {
+    let (model, golden) = read_artifact(artifact);
     let (structured, _) = model_inputs(&Email::default(), &read_html(""));
     let names: Vec<&str> = structured.iter().map(|(name, _)| *name).collect();
     assert_eq!(names, model.structured_names());

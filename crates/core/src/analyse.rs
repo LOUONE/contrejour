@@ -1,15 +1,13 @@
 //! From an email and a model to the object that the interface shows.
 
+use crate::contributions::{rounded, strongest};
 use crate::email::Email;
 use crate::html::{Collector, HtmlContent, each_token};
 use crate::model::{Explanation, Flagged, Model};
 use crate::page::{Page, PageBuilder};
-use crate::report::{Contribution, Details, Report};
+use crate::report::{Details, Report};
 use crate::vocabulary::Fnv1a;
 use crate::{evidence, features, policy, scrub, sheet};
-
-/// How many features the technical details show.
-const MAX_CONTRIBUTIONS: usize = 8;
 
 /// Everything that we say about an email. `raw` is the file as received, for its fingerprint.
 ///
@@ -18,7 +16,8 @@ const MAX_CONTRIBUTIONS: usize = 8;
 #[must_use]
 pub fn report(email: &Email, model: &Model, raw: &[u8]) -> Report {
     let (html, page) = read_body(email);
-    let explanation = explain(email, &html, model);
+    let (structured, text) = model_inputs(email, &html);
+    let explanation = model.explain(&structured, &text).ok();
     let flagged = explanation.as_ref().map_or(
         Flagged {
             one_percent: false,
@@ -36,7 +35,7 @@ pub fn report(email: &Email, model: &Model, raw: &[u8]) -> Report {
         sheet: sheet::write(email, &page, shown, &evidence, &marks),
         evidence,
         fingerprint: fingerprint(raw),
-        details: explanation.map(|it| details(model, &it)),
+        details: explanation.map(|it| details(model, &it, &text)),
     }
 }
 
@@ -49,11 +48,6 @@ pub fn model_inputs(email: &Email, html: &HtmlContent) -> (Vec<(&'static str, f6
         features::structured(email, html, body),
         scrub::scrub(body, &email.to),
     )
-}
-
-fn explain(email: &Email, html: &HtmlContent, model: &Model) -> Option<Explanation> {
-    let (structured, text) = model_inputs(email, html);
-    model.explain(&structured, &text).ok()
 }
 
 /// Reads the HTML once, for the features and for the sheet.
@@ -70,30 +64,12 @@ fn read_body(email: &Email) -> (HtmlContent, Page) {
     (collector.finish(), builder.finish())
 }
 
-fn details(model: &Model, explanation: &Explanation) -> Details {
-    let mut contributions: Vec<Contribution> = model
-        .structured_names()
-        .iter()
-        .zip(&explanation.contributions)
-        .map(|(feature, value)| Contribution {
-            feature: feature.clone(),
-            value: rounded(*value),
-        })
-        .filter(|it| it.value != 0.0)
-        .collect();
-    contributions.sort_by(|one, other| other.value.abs().total_cmp(&one.value.abs()));
-    contributions.truncate(MAX_CONTRIBUTIONS);
+fn details(model: &Model, explanation: &Explanation, text: &str) -> Details {
     Details {
         score: rounded(explanation.score),
         margin: rounded(explanation.margin),
-        contributions,
+        contributions: strongest(model, explanation, text),
     }
-}
-
-/// Six decimals. The last ones of an `f64` change from one processor to the next.
-fn rounded(value: f64) -> f64 {
-    // `+ 0.0` turns `-0.0` into `0.0`.
-    (value * 1e6).round() / 1e6 + 0.0
 }
 
 /// 32 hexadecimal digits for the pattern of the envelope. This is not a cryptographic hash: somebody

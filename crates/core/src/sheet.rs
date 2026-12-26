@@ -6,7 +6,7 @@ use std::collections::HashSet;
 use crate::email::Email;
 use crate::evidence::{MAX_VALUE_CHARS, Marks, crop};
 use crate::page::{Item, Page, Run};
-use crate::report::{Block, Evidence, Segment, Sender, Sheet};
+use crate::report::{AttachedFile, Block, Evidence, ReplyTo, Segment, Sender, Sheet};
 
 /// In characters, for all the blocks together.
 pub const MAX_CHARS: usize = 20_000;
@@ -14,6 +14,9 @@ pub const MAX_BLOCKS: usize = 400;
 
 /// For the subject, the name of the sender and the date.
 pub const MAX_LINE_CHARS: usize = 500;
+
+/// The files that the sheet lists.
+pub const MAX_FILES: usize = 20;
 
 /// The start of the page, within the limits.
 pub(crate) struct Shown {
@@ -106,16 +109,19 @@ pub(crate) fn write(
     let date = email.date.as_deref().unwrap_or("");
     let is_long = |text: &str| crop(text, MAX_LINE_CHARS).len() < text.len();
     let line = |text: &str| crop(text, MAX_LINE_CHARS).to_owned();
+    let (files, all_files) = writer.files(email);
     Sheet {
         from: Sender {
             name: line(name),
             host: crop(from.rsplit('@').next().unwrap_or(""), MAX_VALUE_CHARS).to_owned(),
             evidence: writer.id(marks.sender),
         },
+        reply_to: writer.reply_to(email),
         subject: line(&email.subject),
         date: line(date),
         blocks,
-        cut: shown.cut || is_long(&email.subject) || is_long(name) || is_long(date),
+        files,
+        cut: shown.cut || !all_files || is_long(&email.subject) || is_long(name) || is_long(date),
     }
 }
 
@@ -144,6 +150,32 @@ struct Writer<'a> {
 impl Writer<'_> {
     fn id(&self, place: Option<usize>) -> Option<String> {
         Some(self.evidence.get(place?)?.id.clone())
+    }
+
+    fn reply_to(&self, email: &Email) -> Option<ReplyTo> {
+        let address = email.reply_to.as_deref()?;
+        (email.from_address.as_deref() != Some(address)).then(|| ReplyTo {
+            address: crop(address, MAX_VALUE_CHARS).to_owned(),
+            evidence: self.id(self.marks.reply),
+        })
+    }
+
+    /// The first files, and whether they are all there with their whole names.
+    fn files(&self, email: &Email) -> (Vec<AttachedFile>, bool) {
+        let name = |place: usize| {
+            let file = email.attachments.get(place);
+            file.and_then(|it| it.filename.as_deref()).unwrap_or("")
+        };
+        let count = email.attachments.len().min(MAX_FILES);
+        let files = (0..count).map(|place| AttachedFile {
+            name: crop(name(place), MAX_VALUE_CHARS).to_owned(),
+            evidence: self.id(self.marks.files.get(place).copied().flatten()),
+        });
+        let is_whole = |place| crop(name(place), MAX_VALUE_CHARS).len() == name(place).len();
+        (
+            files.collect(),
+            count == email.attachments.len() && (0..count).all(is_whole),
+        )
     }
 
     fn block(&self, item: Item, paint: &[Option<usize>]) -> Block {

@@ -21,7 +21,10 @@ export type Secret = 'password' | 'card' | 'code' | 'identity';
  */
 export type Finding =
   | { kind: 'brand-mismatch'; brand: string; address: string }
-  /** `shown` is the domain that the link names, or its text. Empty when the link is a picture. */
+  /**
+   * `shown` is the domain that the link names, or its text. Empty when the link is a picture. Weak when
+   * the text of the link already shows this very address, strong otherwise.
+   */
   | { kind: 'link-to-ip'; shown: string; host: string }
   /** `decoy` stands before the `@` of the link. */
   | { kind: 'link-with-decoy'; decoy: string; host: string }
@@ -47,10 +50,20 @@ export type Block =
 
 export type Sheet = {
   from: { name: string; host: string; evidence?: string };
+  /** Only when a reply would go to another address than the sender's. */
+  replyTo?: { address: string; evidence?: string };
   subject: string;
+  /**
+   * `2026-10-29T10:00:00+01:00`, or `Z` for a zero offset: the clock of the sender. Without an offset
+   * when the email gives no zone that we know. Empty when there is no date, or an impossible one.
+   */
   date: string;
   blocks: Block[];
-  /** The email was too long, and its end is not here. */
+  /**
+   * The attached files, by name. Their content is never shown. At most 20, and a name may be empty.
+   */
+  files?: { name: string; evidence?: string }[];
+  /** Something was too long, and its end is not here: the text, a name, or the list of files. */
   cut?: true;
 };
 
@@ -58,9 +71,30 @@ export type Sheet = {
 export type Details = {
   score: number;
   margin: number;
-  /** The strongest first. How much each feature of the model moved the margin, up or down. */
-  contributions: { feature: string; value: number }[];
+  /**
+   * How much each feature of the model moved the margin, up or down. The strongest first, 12 at most.
+   * Many small ones are missing, and so are the words that the email does not have.
+   */
+  contributions: Contribution[];
 };
+
+/** A piece of text of the email, as it is written there. */
+export type TextFeature =
+  /** A word, or two words in a row. */
+  | 'text:word'
+  /** A few characters in a row, inside one word. */
+  | 'text:letters';
+
+/**
+ * `feature` is a name of ours, never a text of the email: `urls__url_count`, `headers__hdr_date_missing`.
+ * The model reads every link as one same word, every address as another one, and every number as a zero.
+ * The terms with one of them are added up in `text:link`, `text:address` and `text:number`.
+ *
+ * `term` comes from the email, like every other string: `{ feature: 'text:word', term: 'verify' }`.
+ */
+export type Contribution =
+  | { feature: TextFeature; term: string; value: number }
+  | { feature: string; term?: undefined; value: number };
 
 export type Report = {
   level: Level;
