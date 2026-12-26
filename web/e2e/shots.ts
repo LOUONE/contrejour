@@ -131,7 +131,13 @@ const STATES: Record<string, State> = {
     before: (page) => pretendWorker(page, null),
     open: (page) => openFile(page, plain('Hello')),
   },
-  offline: { open: (page) => page.context().setOffline(true) },
+  offline: {
+    async open(page) {
+      // Before that, the page still needs the network for its worker.
+      await page.locator('html[data-engine="ready"]').waitFor();
+      await page.context().setOffline(true);
+    },
+  },
 };
 
 /** One capture of the top of the page for each state, and one of its end. */
