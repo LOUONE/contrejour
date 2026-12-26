@@ -107,10 +107,6 @@
   stroke-linejoin: round;
 }
 
-[data-sun="rising"] .handle {
-  opacity: 0;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .handle:not(:focus-visible) {
     opacity: 0;
@@ -167,5 +163,10 @@
 
 /* The sun is not up yet. During the sunrise, lamp.ts writes the opacity. */
 :root:not([data-sun]) .hole {
+  opacity: 0;
+}
+
+/* Before the end of the sunrise, the handle has no place yet. */
+:root:not([data-sun="up"]) .handle {
   opacity: 0;
 }

@@ -204,6 +204,7 @@ export class Scene {
         uTime: this.#waterTime,
         uText: bands,
         uFeather: feather,
+        uFold: wide ? 0 : innerHeight,
         uBoat: wide && sheet.x > ROOM_FOR_BOAT ? sheet.x * 0.5 : -1,
       });
       this.#worldDrawn = true;

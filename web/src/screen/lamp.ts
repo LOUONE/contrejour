@@ -34,6 +34,9 @@ const ARROWS: Record<string, Point> = {
   ArrowDown: { x: 0, y: KEY_STEP },
 };
 
+/** A finger that moved more than this did not tap. */
+const TAP_REACH = 10;
+
 const HALF_HANDLE = 28;
 /** From the centre of the light to the centre of the handle, on each axis. */
 const REACH = 97;
@@ -257,11 +260,21 @@ export class Lamp {
       },
       { signal },
     );
-    // When a finger scrolls, the browser sends pointercancel. So this is a tap.
+    // A tap. When a finger scrolls, the browser should send pointercancel, but Safari on iOS can send
+    // pointerup, so the finger must also be where it came down.
+    let down: Point | null = null;
+    sheet.addEventListener(
+      'pointerdown',
+      ({ clientX: x, clientY: y }) => {
+        down = { x, y };
+      },
+      { signal },
+    );
     sheet.addEventListener(
       'pointerup',
       (event) => {
-        if (event.pointerType !== 'touch' || this.#grip) return;
+        if (event.pointerType !== 'touch' || this.#grip || !down) return;
+        if (Math.hypot(event.clientX - down.x, event.clientY - down.y) > TAP_REACH) return;
         this.#aim(this.#onSheet(event.clientX, event.clientY), GLIDE);
       },
       { signal },

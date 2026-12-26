@@ -3,6 +3,8 @@
 // The luminance that a cream text on the sky needs behind it. DESIGN.md gives the contrasts.
 const float MAX_BEHIND_TEXT = 0.10;
 
+uniform float uFold; // On a phone, where the visible part of the window ends. 0 on a wide screen.
+
 float luminance(vec3 colour) {
   return dot(colour, vec3(0.2126, 0.7152, 0.0722));
 }
@@ -48,6 +50,13 @@ void main() {
   colour = mix(colour, ink, engravedInk(scene, brightness, fwidth(scene.line)));
   // No lines on the sun itself.
   colour = mix(colour, scene.colour, smoothstep(0.80, 1.0, brightness) * 0.6);
+
+  // Safari on a phone shows its bars over the plain colour of the page, and cuts the landscape there.
+  // So the landscape comes out of the night, and goes back to it.
+  if (uFold > 0.0) {
+    float away = min(p.y, (uFold - p.y) * 0.8);
+    colour = mix(SKY_NIGHT, colour, smoothstep(0.0, 90.0, away));
+  }
 
   // Behind a text the grain only darkens, or some pixels would break the promise.
   outColour = vec4(toScreen(colour) + (grain(p * 1.7 + 3.1) - 0.5 * behindText) * 0.03, 1.0);

@@ -200,6 +200,26 @@ test.describe('on a phone', () => {
     }
   });
 
+  test('a finger that moved is not a tap', async ({ page, open }) => {
+    await open();
+    await page.getByTestId('sheet').evaluate((sheet) => {
+      const { x, y } = sheet.getBoundingClientRect();
+      const send = (type: string, clientY: number) =>
+        sheet.dispatchEvent(
+          new PointerEvent(type, {
+            pointerType: 'touch',
+            clientX: x + 300,
+            clientY,
+            bubbles: true,
+          }),
+        );
+      send('pointerdown', y + 300);
+      send('pointerup', y + 100);
+    });
+    await page.waitForTimeout(500);
+    await expectLightOn(page, spot(page, 'sender'));
+  });
+
   test('the light button stays with the sheet, and never covers the envelope', async ({
     page,
     open,
