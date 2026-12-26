@@ -1,46 +1,66 @@
 # Working with a coding agent
 
-I built Contrejour with Claude Code. I set the direction, chose
-between what it showed me, and decided when something was good enough. This page is about how that went,
-because the way of working mattered more than the prompts.
+I built Contrejour with Claude Code. I set the goal and the
+rules, chose between the versions it showed me, and tested on my phone. Near the end I let it take the
+remaining technical decisions, as long as each one was written down with its reasons.
+
+This page is about what went wrong, because that is the part I learnt from.
 
 ## The rules it worked under
 
-It got a brief and a list of rules before the first line of code. The ones that turned out to matter:
+They were written before the first line of code. These are the ones that turned out to matter:
 
-- **Never read a real email.** Scripts may open the corpora, and they only print totals.
-- **Every published number comes from a script** that is in the repository.
-- **A parity test is never edited to make it pass.** If Rust and Python differ, Rust is wrong.
-- **No new permission in the security policy** to make a library work. Find another library.
-- **Say first what failed** or was not checked.
-- Each decision that is hard to undo gets a [one-page record](adr), with what was refused.
+- Never read a real email. Scripts may open the corpora, and they only print totals.
+- Every published number comes from a script that is in the repository.
+- A parity test is never edited to make it pass.
+- Never loosen the security policy to make a library work. Find another library.
+- Say first what failed, or was not checked.
+- A decision that is hard to undo gets a [short record](adr), with what was refused.
 
-## What it got wrong, and what caught it
+## What went wrong
 
-**"Nothing can leave the page."** That was the sentence in the plan. We wrote a test that plays the
-attacker in three browsers and reads what the servers receive. It found that WebRTC and a plain change of
-address pass through a Content Security Policy that allows no connection. The code did not change much that
-day. The promise did.
+### The page could leak
 
-**A cause that sounded right.** Nine verdicts out of 2,113 differed between Rust and Python. The agent
-blamed the order of an addition, with a good explanation. I would have believed it. Asked to prove it by
-making the same change in Python, it found 0 cases out of 10. A cause is only a cause if you can make the
-problem go away.
+The plan said that nothing could leave the page, because its Content Security Policy allows no
+connection. We wrote a test that plays the attacker in three browsers and reads what the servers receive.
+Text got out through WebRTC, and by a simple change of address. The policy cannot stop either. So the
+text of the site now says something weaker, and the [threat model](threat-model.md) lists the exits.
 
-**A green test that tested nothing.** It said it checked the English version of the screen, and the page
-had stayed in French. Since then, a new test has to fail once before we trust it.
+### Rust and Python agreed, and both were wrong
 
-**A test that failed 4 times out of 240.** Running it again would have been easy. The error was real:
-Safari starts a script before the stylesheet has arrived, the other browsers wait, and the page was
-measuring itself without any style. Delaying the file by one second made it fail every time.
+Nine verdicts out of 2,113 differed between the Rust core and the Python reference. It came from the last
+digit of a sum. Once Rust added the numbers in the same order, all 2,113 agreed. The parity test was
+green, and the false alarms on honest mail had gone from 5 to 14.
 
-**One wrong bit.** The JSON reader of Rust, with its default settings, misreads the last bit of 4,757 of the
-30,507 decimals in the model. Nobody would see it by reading the code. The parity test did, because a
-decision tree compares numbers, and "almost equal" can fall on the other side.
+Ten honest emails go through the trees in exactly the same way, so they have the same score, and the
+threshold had been set on that score. Any difference in the last digit put all ten above it. The
+thresholds are now a billionth higher. A test that compares two programs says nothing about whether they
+are right, and we only saw this because another script counts the false alarms.
 
-## What I would tell someone starting
+### An idea that cost more than it gave
 
-The agent is fast at writing code and just as fast at explaining why it is right. So the useful work is
-building things that can say no: a reference implementation to compare with, an attacker in the test suite,
-a measure that runs in a minute. Where I had one of those, mistakes lasted an hour. Where I only had my
-eyes, they lasted until the next screenshot.
+"The reply goes to another address" is common on honest mailing lists, so it seemed wise to stop counting
+it. Measured, it avoided no false alarm and lost 31 good warnings. We put it back.
+
+### A test that checked nothing
+
+One test said that it checked the English version of the screen. The page had stayed in French. Since
+then, a new test has to fail once before we trust it.
+
+### A test that failed 4 times out of 240
+
+Safari can start a script before the stylesheet has arrived. The page then measured itself without any
+style. Running the test again would have hidden it. Delaying the stylesheet by one second made it fail
+every time, and then it was easy to fix.
+
+### One bit in the JSON
+
+The JSON reader of Rust, with its default settings, gets the last bit wrong on 4,757 of the 30,507
+decimals of the model. A decision tree compares numbers, so a value that is almost equal can go to the
+other side. The parity test caught it. There is an option to read them exactly.
+
+## What I would do again
+
+Before the code, build something that can say no: a reference to compare with, an attacker in the test
+suite, a measure that takes less than a minute. The agent explains its mistakes as well as its good
+ideas, so reading the explanation is not enough.
