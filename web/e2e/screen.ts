@@ -1,5 +1,6 @@
 // What the two tests of the main screen share: how to open it, and where to look.
 
+import AxeBuilder from '@axe-core/playwright';
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 import { type RunningServer, startServer } from '../server/serve.ts';
 import { examples } from '../src/examples.ts';
@@ -35,7 +36,7 @@ function isExcused(page: Page, message: string): boolean {
 type Fixtures = {
   site: RunningServer;
   /** Opens the screen, in French unless the query says otherwise. Waits until the sun is up. */
-  open: (query?: string) => Promise<void>;
+  open: (query?: string, hash?: string) => Promise<void>;
 };
 
 export const test = base.extend<Fixtures>({
@@ -54,9 +55,9 @@ export const test = base.extend<Fixtures>({
       if (message.type() !== 'error' || isExcused(page, message.text())) return;
       errors.push(message.text());
     });
-    await use(async (query = '') => {
+    await use(async (query = '', hash = '') => {
       // The page takes the first `lang`, so the one of the query wins.
-      await page.goto(`http://127.0.0.1:${site.port}/?${query}&lang=fr`);
+      await page.goto(`http://127.0.0.1:${site.port}/?${query}&lang=fr${hash}`);
       await expect(page.locator('html')).toHaveAttribute('data-sun', 'up', ARRIVES);
       await page.evaluate(() => document.fonts.ready.then(() => undefined));
     });
@@ -132,11 +133,27 @@ export async function dropFiles(page: Page, files: TestFile[]): Promise<void> {
 /** The texts that go over the right edge. overflow-x: clip hides them, so scrollWidth is not enough. */
 export const textsOutside = (page: Page) =>
   page.evaluate(() =>
-    [...document.querySelectorAll('h1, h2, p, code, button:not(.handle)')]
+    [...document.querySelectorAll('h1, h2, h3, p, a, li, th, td, code, button:not(.handle)')]
       .filter((element) => !element.closest('.lit, .for-screen-readers'))
       .filter((element) => element.getBoundingClientRect().right > innerWidth)
       .map((element) => element.textContent),
   );
+
+/** The line under the open button, once a file is shown. */
+export const readHere = (requests: number) =>
+  new RegExp(
+    `^Lu sur ton appareil en (moins de 1|\\d+)\u00a0ms\\. Requêtes réseau depuis\u00a0: ${requests}\\.$`,
+  );
+
+/** What axe finds, once nothing moves. */
+export async function expectNoViolation(page: Page, state?: string): Promise<void> {
+  await page.evaluate(() =>
+    Promise.all(document.getAnimations().map(({ finished }) => finished)).then(() => undefined),
+  );
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  const found = violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)]);
+  expect(found, state).toEqual([]);
+}
 
 /** A worker that answers what we want, for the states that no file can cause. */
 export async function pretendWorker(page: Page, answer: WorkerResponse | null): Promise<void> {

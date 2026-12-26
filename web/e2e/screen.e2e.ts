@@ -1,4 +1,3 @@
-import AxeBuilder from '@axe-core/playwright';
 import { translations } from '../src/i18n.ts';
 import {
   ARRIVES,
@@ -6,6 +5,7 @@ import {
   evidence,
   expect,
   expectLightOn,
+  expectNoViolation,
   light,
   mainOf,
   openFile,
@@ -25,12 +25,7 @@ for (const query of ['lang=fr', 'lang=en', 'light=all']) {
     test(`axe finds nothing: ${query}, ${email}`, async ({ page, open }) => {
       await withoutMotion(page);
       await open(`${query}&email=${email}`);
-      // The truths still fade in.
-      await page.evaluate(() =>
-        Promise.all(document.getAnimations().map(({ finished }) => finished)).then(() => undefined),
-      );
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      expect(violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)])).toEqual([]);
+      await expectNoViolation(page);
     });
   }
 }
@@ -284,7 +279,7 @@ for (const width of [320, 390, 900, 1024, 1200, 1280, 1440, 1920]) {
             word: box('.last-word'),
             sign: document.querySelector('.last-word .sign')?.getBoundingClientRect().bottom ?? 0,
             // On a smaller screen, the lead is one hidden pixel.
-            header: ['.header h1', '.lead', '.examples', '.languages']
+            header: ['.brand', '.lead', '.examples', '.languages']
               .filter((selector) => (document.querySelector(selector)?.clientWidth ?? 0) > 1)
               .map(box),
           };

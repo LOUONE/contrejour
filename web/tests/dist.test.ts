@@ -25,6 +25,18 @@ describe('web/dist', () => {
     expect(withoutDataUrls).not.toMatch(/https?:|["'(=]\s*\/\//i);
   });
 
+  test('the page has the two thresholds of the model, and nothing else of it', () => {
+    const script = assets.find((name) => /^index-.*\.js$/.test(name)) ?? '';
+    const code = readFileSync(resolve(WEB, 'dist/assets', script), 'utf8');
+    const { thresholds } = JSON.parse(readFileSync(resolve(WEB, '../artifact/model.json'), 'utf8'));
+    for (const { value, meaning } of Object.values<{ value: number; meaning: string }>(
+      thresholds,
+    )) {
+      expect(code).toContain(String(value).replace(/^0/, ''));
+      expect(code).not.toContain(meaning);
+    }
+  });
+
   test('there is no other kind of file, such as a source map or a loose .wasm', () => {
     expect(assets.filter((name) => !/\.(js|css|woff2)$/.test(name))).toEqual([]);
   });

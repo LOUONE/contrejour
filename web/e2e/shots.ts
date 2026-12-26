@@ -89,7 +89,27 @@ const failing = (reason: 'too-large' | 'timeout' | 'unreadable' | 'wasm-unavaila
   before: (page) => pretendWorker(page, { type: 'failed', reason }),
   open: (page) => openFile(page, plain('Hello')),
 });
+const onPage = (hash: string): State => ({
+  async open(page) {
+    await page.evaluate((to) => {
+      location.hash = to;
+    }, hash);
+  },
+});
+const openDetails = (page: Page) => page.getByTestId('details').locator('summary').click();
 const STATES: Record<string, State> = {
+  eml: onPage('#eml'),
+  method: onPage('#method'),
+  /** An example, then a file of the reader. */
+  details: { open: openDetails },
+  fileDetails: {
+    async open(page) {
+      await openFile(page, example('parcel.fr'));
+      await page.locator('.examples [aria-pressed="true"]').waitFor({ state: 'detached' });
+      await openDetails(page);
+      await page.evaluate(() => scrollTo(0, 0));
+    },
+  },
   file: { open: (page) => openFile(page, example('paypal.fr')) },
   list: {
     async open(page) {
@@ -152,7 +172,7 @@ async function captureState(browser: Browser, port: number, screen: StateScreen)
   await page.waitForTimeout(STILL_MS);
   if (lit) await page.keyboard.press('l');
   if (lit) await page.waitForTimeout(500);
-  const title = await page.getByTestId('verdict').getByRole('heading').textContent();
+  const title = await page.locator('h1:visible, .verdict h2:visible').last().textContent();
   await page.screenshot({ path: join(SHOTS, `${name}.png`) });
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   const window = page.viewportSize()?.height ?? 0;

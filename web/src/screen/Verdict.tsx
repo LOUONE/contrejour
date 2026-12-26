@@ -2,6 +2,7 @@ import type { Ref } from 'react';
 import type { Strings } from '../i18n.ts';
 import type { Level, Report } from '../report.ts';
 import type { Failed } from '../state.ts';
+import type { FailureReason } from '../worker/messages.ts';
 import { Sign } from './Sign.tsx';
 import './verdict.css';
 import { shortName, visible } from './visible.ts';
@@ -57,6 +58,9 @@ export function Verdict({ report, strings, isFocused = false, titleRef }: Verdic
   );
 }
 
+/** The failures where the reader has a file of another kind. */
+const NEEDS_EML: readonly FailureReason[] = ['not-an-email', 'outlook-format'];
+
 /** No sign here: a file that we cannot read is not good or bad news about an email. */
 export function Failure({
   failed: { file, reason },
@@ -72,7 +76,15 @@ export function Failure({
       {/* Before the advice, which must stay last: the scene measures it. */}
       <code className="failed-file">{shortName(file)}</code>
       <p className="why">{why}</p>
-      <p className="act">{act}</p>
+      <p className="act">
+        <span>{act}</span>
+        {NEEDS_EML.includes(reason) && (
+          <>
+            {' '}
+            <a href="#eml">{strings.links.eml}</a>
+          </>
+        )}
+      </p>
     </section>
   );
 }

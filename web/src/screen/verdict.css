@@ -71,6 +71,11 @@
   text-wrap: balance;
 }
 
+.act a {
+  color: var(--cream);
+  text-underline-offset: 3px;
+}
+
 .act {
   margin-top: 8px;
   color: var(--cream-soft);
