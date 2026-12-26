@@ -23,7 +23,11 @@ function Title({ text, level }: { text: string; level: Level }) {
 }
 
 export function Verdict({ report, strings }: { report: Report; strings: Strings }) {
-  const main = report.evidence.find(({ id }) => id === report.main)?.finding;
+  // Without a suspicion, a weak piece stays in the list, and the screen says that this proves nothing.
+  const main =
+    report.level === 'nothing'
+      ? undefined
+      : report.evidence.find(({ id }) => id === report.main)?.finding;
   const why = main ? visible(strings.why(main)) : strings.nothingWhy;
   const act = main ? visible(strings.act(main)) : strings.nothingAct;
   return (

@@ -64,7 +64,10 @@ export type Details = {
 
 export type Report = {
   level: Level;
-  /** The id of the evidence that explains the level best, or null when nothing was found. */
+  /**
+   * The id of the most useful evidence, or null when the list is empty. At the level `nothing`, the
+   * verdict does not use it.
+   */
   main: string | null;
   /** The most useful first. */
   evidence: Evidence[];
