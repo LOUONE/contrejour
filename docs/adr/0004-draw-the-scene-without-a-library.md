@@ -29,7 +29,8 @@ world, one for the paper. About 160 lines of TypeScript give them their numbers 
 - **three.js.** It is made for 3D objects, and there is none here. We would still write the same
   shaders, and add a dependency to read and to update.
 - **CSS only.** Gradients can make a sky, but no engraved lines that follow the light, no reflection
-  and no fibres. We keep it as the plain version, for browsers without WebGL2.
+  and no fibres. We keep it as the plain version, for browsers without WebGL2 and machines without a
+  graphics card.
 
 ## Consequences
 
@@ -37,4 +38,5 @@ world, one for the paper. About 160 lines of TypeScript give them their numbers 
 - The drawing depends on the machine. The resolution adapts, and the plain version must stay tested.
 - The system can take the graphics card back. The painter prepares itself again, and a test does it.
 - The colours are written twice, in `tokens.css` and in `palette.glsl`. A test compares them.
-- In CI the processor draws, slowly. The tests check where things arrive, not how fast.
+- In CI there is no graphics card. The tests of the scene pretend that there is one, and the processor
+  draws, slowly. They check where things arrive, not how fast.

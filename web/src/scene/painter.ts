@@ -33,9 +33,6 @@ export class Painter {
   #program: WebGLProgram | null = null;
   #places = new Map<string, { place: WebGLUniformLocation; type: number }>();
 
-  /** There is no graphics card: the processor computes each pixel, which is much slower. */
-  readonly slow: boolean;
-
   /** Resolves after the first try, whether it worked or not. */
   readonly tried: Promise<void>;
 
@@ -46,8 +43,15 @@ export class Painter {
     this.#onChange = onChange;
     // Every pixel is opaque, but `alpha: false` leaves a black hole under the sheet in a Chromium that
     // has no graphics card: it believes that the sheet hides the landscape below it too.
-    this.#gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false });
-    this.slow = this.#gl !== null && hasNoGraphicsCard(this.#gl);
+    // Without a graphics card, the processor would do the work and the page could freeze for seconds.
+    // The plain version is better there, so we ask for no WebGL at all, then check the answer.
+    const gl = canvas.getContext('webgl2', {
+      alpha: true,
+      antialias: false,
+      depth: false,
+      failIfMajorPerformanceCaveat: true,
+    });
+    this.#gl = gl && hasNoGraphicsCard(gl) ? null : gl;
 
     // The system can take the graphics card back at any time, for example when a phone sleeps.
     const { signal } = this.#listeners;

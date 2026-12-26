@@ -35,7 +35,8 @@ sheet. The reasons are in [ADR 0004](adr/0004-draw-the-scene-without-a-library.m
 - At rest, nothing is drawn. Scrolling draws again, at most once per frame.
 - The page measures where its texts are, and the sky stays dark there.
 - When the frames are slow, the world is drawn with fewer pixels, then only when the sun stops.
-  Without a graphics card, it starts there.
+- Without a graphics card, the page shows the plain version. The processor would need seconds to
+  draw the first landscape, and the page could not answer in the meantime.
 - When the browser cannot draw, `data-scene="css"` on `<html>` gives a quiet sky and a plain paper.
   All the texts and the lamp still work.
 - The watermark repeats the domain of the sender. It comes from the email, so hidden characters are

@@ -35,6 +35,24 @@ const expectRest = (page: Page) =>
     expect(await draws(page)).toBe(before);
   }).toPass({ timeout: 30_000 });
 
+/** The machines of our CI have no graphics card, and the page would show them the plain version. */
+const pretendGraphicsCard = (page: Page) =>
+  page.addInitScript(() => {
+    const canvas = HTMLCanvasElement.prototype;
+    const getContext = canvas.getContext;
+    canvas.getContext = function (this: HTMLCanvasElement, type: string, options?: object) {
+      const accepted = { ...options, failIfMajorPerformanceCaveat: false };
+      return Reflect.apply(getContext, this, [type, accepted]);
+    } as typeof getContext;
+    const { prototype } = WebGL2RenderingContext;
+    const getParameter = prototype.getParameter;
+    prototype.getParameter = function (name) {
+      const value = getParameter.call(this, name);
+      return typeof value === 'string' ? 'A graphics card' : value;
+    };
+  });
+test.beforeEach(({ page }) => pretendGraphicsCard(page));
+
 const withoutWebGL = (page: Page) =>
   page.addInitScript(() => {
     const { prototype } = HTMLCanvasElement;
@@ -312,7 +330,7 @@ test.describe('without a graphics card', () => {
   });
   test.afterAll(() => slow?.close());
 
-  test('the page still answers', async ({ site }) => {
+  test('the page shows the plain version, and still answers', async ({ site }) => {
     if (!slow) throw new Error('No browser');
     const page = await slow.newPage({ viewport: { width: 1440, height: 900 } });
     await page.addInitScript(() => {
@@ -326,13 +344,12 @@ test.describe('without a graphics card', () => {
         last = now;
       }, 10);
     });
-    // The first page also starts the software renderer. The browser needs a second or two for this,
-    // whatever we draw. So this looks at the second one.
+    // The first page also starts the software renderer, to ask its name. This looks at the second.
     for (const _visit of ['first', 'second']) {
       await page.goto(`http://127.0.0.1:${site.port}/?lang=fr`);
       await expect(page.locator('html')).toHaveAttribute('data-sun', 'up', ARRIVES);
     }
-    expect(await scene(page)).toBe('webgl');
+    expect(await scene(page)).toBe('css');
     await page.getByTestId('evidence').getByRole('button').nth(1).click();
     await expectLightOn(page, spot(page, 'link'));
     const longest = await page.evaluate(() => (window as unknown as { longest: number }).longest);

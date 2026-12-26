@@ -60,7 +60,7 @@ type Layout = {
 };
 
 /**
- * The landscape and the paper. Without WebGL, <html data-scene="css"> tells the CSS files to paint a
+ * The landscape and the paper. Without WebGL or without a graphics card, <html data-scene="css"> tells the CSS files to paint a
  * quiet version instead. This class never starts a frame by itself: it asks for one.
  */
 export class Scene {
@@ -68,7 +68,7 @@ export class Scene {
   readonly #requestFrame: () => void;
   readonly #world: Painter;
   readonly #paper: Painter;
-  readonly #quality: Quality;
+  readonly #quality = new Quality();
   readonly #listeners = new AbortController();
   readonly #resize: ResizeObserver;
 
@@ -99,7 +99,6 @@ export class Scene {
     const onChange = () => this.#onPainterChange();
     this.#world = new Painter(parts.world, WORLD, onChange);
     this.#paper = new Painter(parts.paper, PAPER, onChange);
-    this.#quality = new Quality(this.#world.slow);
     const longEnough = new Promise((done) => setTimeout(done, LONGEST_WAIT_MS));
     const bothTried = Promise.all([this.#world.tried, this.#paper.tried]);
     this.ready = Promise.race([bothTried, longEnough]).then(() => {

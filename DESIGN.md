@@ -210,7 +210,7 @@ Short, plain, kind. Tell people what to do before why. Never "safe". Never frigh
 - Do let the landscape stay empty. It is the light that is interesting. One barque with lateen sails,
   as on Lake Geneva a century ago, gives the scale. It is enough.
 - Do check every state with the sun high, low, left and right.
-- Do keep a plain version: without WebGL the page has a quiet painted sky and the same content.
+- Do keep a plain version: without WebGL or a graphics card the page has a quiet painted sky and the same content.
 - Don't add a second light, a glow on text, or a gradient on a button.
 - Don't use violet, frosted glass, shields, padlocks, hooded hackers, emojis or neon.
 - Don't put text on the bright part of the sky.

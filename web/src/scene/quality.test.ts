@@ -28,12 +28,6 @@ describe('Quality', () => {
     expect(run((scale) => 900 * scale ** 2, 9)).toMatchObject({ scale: 0.5, onlyAtRest: true });
   });
 
-  it('starts at the smallest size without a graphics card', () => {
-    const quality = new Quality(true);
-    for (let i = 0; i < 60; i++) quality.add(16);
-    expect(quality).toMatchObject({ scale: 0.5, onlyAtRest: true });
-  });
-
   it('keeps the full size when the browser limits the frames on its own', () => {
     expect(run(() => 33.3)).toMatchObject({ scale: 1, onlyAtRest: false });
   });

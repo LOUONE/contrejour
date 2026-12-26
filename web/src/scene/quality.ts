@@ -4,7 +4,7 @@ const SCALES = [1, 0.75, 0.5];
 /** Under 42 frames per second. */
 const TOO_SLOW_MS = 24;
 const FRAMES = 10;
-/** Without a graphics card a frame can take a second. Ten of them would be a long wait. */
+/** On a very slow graphics card a frame can take a second. Ten of them would be a long wait. */
 const FAR_TOO_SLOW_MS = 100;
 const FEWER_FRAMES = 3;
 /** A phone that saves its battery allows 30 frames per second, whatever we draw. */
@@ -22,14 +22,6 @@ export class Quality {
   #times: number[] = [];
   #firstMedian = 0;
   #settled = false;
-
-  /** When the browser already knows that it has no graphics card, there is nothing to measure. */
-  constructor(slow = false) {
-    if (!slow) return;
-    this.scale = SCALES.at(-1) ?? 1;
-    this.onlyAtRest = true;
-    this.#settled = true;
-  }
 
   /** `elapsed` is the time between two frames that follow each other. */
   add(elapsed: number): void {
