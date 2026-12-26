@@ -2,7 +2,6 @@
 target/
 node_modules/
 dist/
-dist-prototype/
 web/shots/
 web/src/generated/
 .vercel/

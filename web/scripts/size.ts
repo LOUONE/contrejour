@@ -1,10 +1,12 @@
-// Prints the raw, gzip and brotli size of every built file, for the site then for the prototype.
+// Prints the raw, gzip and brotli size of every built file, then of what a visit needs.
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 
 const WEB = resolve(import.meta.dirname, '..');
+const DIST = join(WEB, 'dist');
+const SHADERS = join(WEB, 'src/scene/shaders');
 
 const print = (name: string, cells: (string | number)[]) =>
   console.log(name.padEnd(68) + cells.map((cell) => String(cell).padStart(10)).join(''));
@@ -15,29 +17,29 @@ const sizesOf = (content: Buffer) =>
     ({ length }) => length,
   );
 
-function printBuild(title: string, folder: string) {
-  const root = join(WEB, folder);
-  const files = readdirSync(root, { recursive: true, encoding: 'utf8' })
-    .filter((name) => statSync(join(root, name)).isFile())
-    .sort();
+const files = readdirSync(DIST, { recursive: true, encoding: 'utf8' })
+  .filter((name) => statSync(join(DIST, name)).isFile())
+  .sort()
+  .map((name) => ({ name, sizes: sizesOf(readFileSync(join(DIST, name))) }));
 
-  const rows = files.map((name) => {
-    return { name, sizes: sizesOf(readFileSync(join(root, name))) };
-  });
+const isWorker = (name: string) => /worker-[^/]*\.js$/.test(name);
+const isFont = (name: string) => name.endsWith('.woff2');
 
-  const total = [0, 1, 2].map((column) =>
-    rows.reduce((sum, { sizes }) => sum + (sizes[column] ?? 0), 0),
+function printSum(title: string, isCounted: (name: string) => boolean) {
+  const counted = files.filter(({ name }) => isCounted(name));
+  print(
+    title,
+    [0, 1, 2].map((column) => counted.reduce((sum, { sizes }) => sum + (sizes[column] ?? 0), 0)),
   );
-
-  print(`${title}, web/${folder}, in bytes`, ['raw', 'gzip', 'brotli']);
-  for (const { name, sizes } of rows) print(name, sizes);
-  print('total', total);
 }
 
-// A browser only downloads the fonts in use, so a visit costs less than the total.
-printBuild('Site', 'dist');
-const SHADERS = join(WEB, 'src/scene/shaders');
-const shaders = readdirSync(SHADERS).map((name) => readFileSync(join(SHADERS, name)));
-print('of which the shaders, inside the JS', sizesOf(Buffer.concat(shaders)));
+print('Site, web/dist, in bytes', ['raw', 'gzip', 'brotli']);
+for (const { name, sizes } of files) print(name, sizes);
 console.log();
-printBuild('Prototype, not deployed', 'dist-prototype');
+printSum('the page: HTML, CSS and JS', (name) => !isWorker(name) && !isFont(name));
+const shaders = readdirSync(SHADERS).map((name) => readFileSync(join(SHADERS, name)));
+print('  of which the shaders', sizesOf(Buffer.concat(shaders)));
+printSum('the worker, with the core and the model', isWorker);
+// A browser only downloads the fonts in use, so a visit costs less than the total.
+printSum('the fonts', isFont);
+printSum('total', () => true);

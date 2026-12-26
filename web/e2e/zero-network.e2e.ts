@@ -1,7 +1,7 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { type BrowserType, expect, type TestInfo, test } from '@playwright/test';
-import { strings } from '../prototype/strings.ts';
 import { startServer } from '../server/serve.ts';
+import { translations } from '../src/i18n.ts';
 import { launch, openApp } from './app.ts';
 import { type BrowserName, expected, type Variant } from './expected.ts';
 import { instrumentedCopy } from './instrument.ts';
@@ -16,6 +16,8 @@ const EMAIL = [
   '',
   'Bonjour.',
 ].join('\r\n');
+
+const { fr } = translations;
 
 /** The two ways to serve the app. `csp: false` is the positive control. */
 const serve = {
@@ -44,15 +46,15 @@ async function useNormally(
   expect(before, 'the site server sees the page load').toBeGreaterThan(0);
 
   await browser.setOffline(offline);
-  const result = page.locator('.result');
-  await page.getByRole('button', { name: strings.analyseExample }).click();
-  await expect(result).toContainText('Votre compte a été limité');
-  await page.getByLabel(strings.chooseFile).setInputFiles({
+  const subject = page.locator('.front .subject');
+  await page.getByRole('button', { name: fr.exampleNames.newsletter }).click();
+  await expect(subject).toHaveText('Cinq cols à grimper ce printemps');
+  await page.locator('input[type="file"]').setInputFiles({
     name: 'test.eml',
     mimeType: 'message/rfc822',
     buffer: Buffer.from(EMAIL),
   });
-  await expect(result).toContainText('Petit fichier de test');
+  await expect(subject).toHaveText('Petit fichier de test');
   await sleep(1_000);
 
   const after = count();

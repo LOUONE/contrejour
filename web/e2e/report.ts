@@ -146,8 +146,8 @@ export default class ZeroNetworkReport implements Reporter {
 
 Written by \`make e2e\` on ${new Date().toISOString().slice(0, 10)}. Do not edit it by hand.
 
-The page under test is the prototype of phase 0, from \`web/dist-prototype\`, served with the headers of
-\`vercel.json\`. It is not the page that we deploy.
+The page under test is the one that we deploy: \`web/dist\`, served with the headers of
+\`vercel.json\`.
 
 ${table(['Browser', 'Version'], versions)}
 
@@ -169,8 +169,8 @@ The list of attempts is not complete. It is the list of the ways we thought of.
 
 ## Normal use
 
-Requests, connections and packets received after the page said it was ready, while it read the
-example and then a file.
+Requests, connections and packets received once the core was ready, while the page showed an example
+and then opened a file.
 
 ${this.#normalUse()}
 

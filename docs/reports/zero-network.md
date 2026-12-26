@@ -2,8 +2,8 @@
 
 Written by `make e2e` on 2026-12-26. Do not edit it by hand.
 
-The page under test is the prototype of phase 0, from `web/dist-prototype`, served with the headers of
-`vercel.json`. It is not the page that we deploy.
+The page under test is the one that we deploy: `web/dist`, served with the headers of
+`vercel.json`.
 
 | Browser | Version |
 | --- | --- |
@@ -29,8 +29,8 @@ The list of attempts is not complete. It is the list of the ways we thought of.
 
 ## Normal use
 
-Requests, connections and packets received after the page said it was ready, while it read the
-example and then a file.
+Requests, connections and packets received once the core was ready, while the page showed an example
+and then opened a file.
 
 | Browser | current, online | current, offline | strict, online | strict, offline |
 | --- | --- | --- | --- | --- |
@@ -165,5 +165,5 @@ Size in bytes:
 
 | Build | Files | Raw | gzip | brotli |
 | --- | --- | --- | --- | --- |
-| current | 4 | 1379368 | 518916 | 430654 |
-| strict | 1 | 1379288 | 519161 | 432952 |
+| current | 8 | 2580337 | 1056637 | 892312 |
+| strict | 1 | 2618157 | 1059806 | 894661 |

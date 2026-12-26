@@ -6,9 +6,9 @@ import { describe, expect, test } from 'vitest';
 
 const WEB = resolve(import.meta.dirname, '..');
 
-describe.each(['dist', 'dist-prototype'])('web/%s', (folder) => {
-  const html = readFileSync(resolve(WEB, folder, 'index.html'), 'utf8');
-  const assets = readdirSync(resolve(WEB, folder, 'assets'));
+describe('web/dist', () => {
+  const html = readFileSync(resolve(WEB, 'dist/index.html'), 'utf8');
+  const assets = readdirSync(resolve(WEB, 'dist/assets'));
 
   test('the page has no inline script and no inline style', () => {
     const scripts = html.match(/<script\b[^>]*>[^<]*/g) ?? [];
@@ -30,12 +30,12 @@ describe.each(['dist', 'dist-prototype'])('web/%s', (folder) => {
   });
 });
 
-// Only the prototype starts the worker for now.
-test('the WebAssembly is inside the worker, with no way to fetch it', () => {
-  const assets = resolve(WEB, 'dist-prototype/assets');
+test('the core and the model are inside the worker, with no way to fetch them', () => {
+  const assets = resolve(WEB, 'dist/assets');
   const workers = readdirSync(assets).filter((name) => name.startsWith('worker-'));
   expect(workers).toHaveLength(1);
   const code = readFileSync(resolve(assets, workers[0] ?? ''), 'utf8');
   expect(code).toContain('data:application/wasm;base64,');
+  expect(code).toContain('01pct');
   expect(code).not.toMatch(/\bfetch\b/);
 });

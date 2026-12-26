@@ -11,7 +11,7 @@ import type { AddressInfo } from 'node:net';
 import { resolve } from 'node:path';
 import type { Site } from '../run-attempts.ts';
 
-export const DIST = resolve(import.meta.dirname, '../../dist-prototype');
+export const DIST = resolve(import.meta.dirname, '../../dist');
 
 const hash = (text: string) => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
 
@@ -23,7 +23,7 @@ function replaceOnce(text: string, pattern: RegExp, replacement: string): string
   return text.replace(pattern, () => replacement);
 }
 
-/** `root` is a build of the prototype, web/dist-prototype or a copy. */
+/** `root` is a build of the site, web/dist or a copy. */
 export function buildStrictVariant(root: string): { html: string; csp: string } {
   const assets = resolve(root, 'assets');
   const read = (pattern: RegExp) => {
@@ -31,7 +31,12 @@ export function buildStrictVariant(root: string): { html: string; csp: string } 
     if (!name || others.length > 0) throw new Error(`Expected one file for ${pattern}`);
     return readFileSync(resolve(assets, name), 'utf8');
   };
-  const style = read(/^index-.*\.css$/);
+  // Without 'self', the page cannot load a font, so the fonts are inside too.
+  const style = read(/^index-.*\.css$/).replace(/url\(\/assets\/([^)]+\.woff2)\)/g, (_, name) => {
+    const font = readFileSync(resolve(assets, name)).toString('base64');
+    return `url(data:font/woff2;base64,${font})`;
+  });
+  if (style.includes('/assets/')) throw new Error('A file of the stylesheet is not inlined.');
   // "<" is escaped so that the HTML parser cannot see a tag inside the string.
   const workerCode = JSON.stringify(read(/^worker-.*\.js$/)).replaceAll('<', '\\u003c');
   const script = replaceOnce(
@@ -73,7 +78,7 @@ export async function serveStrictVariant(options: { root: string; csp: boolean }
     seen.push({ url });
     if (options.csp) response.setHeader('content-security-policy', csp);
     response.setHeader('cross-origin-opener-policy', 'same-origin');
-    const found = url === '/';
+    const found = url.split('?')[0] === '/';
     response.writeHead(found ? 200 : 404, { 'content-type': 'text/html; charset=utf-8' });
     response.end(found ? html : 'Not found');
   });
