@@ -1,8 +1,7 @@
 //! The facts that a person can check, with the passages they are about.
 //!
 //! The features copy mailguard, mistakes included. The evidence is stricter, it reads links like a
-//! browser, and it never changes a feature. The spec is in `docs/plan/phase-3-evidence.md`, and
-//! `docs/adr/0005-the-verdict-needs-evidence.md` changed three points of it.
+//! browser, and it never changes a feature. The kinds are described in `docs/evidence.md`.
 
 mod brands;
 pub mod browser;
