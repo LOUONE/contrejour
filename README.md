@@ -7,7 +7,8 @@ The page reads your `.eml` files. You hold the email against the sun, and what i
 its lines. The landscape is not a picture: a small program draws it on your device. The three examples
 are made-up emails, in `web/src/examples`, and their reports come from the same core.
 
-A Content Security Policy forbids the page to make network requests. It does not stop everything:
+The site is one HTML file, and its Content Security Policy forbids the page to make network requests. It
+does not stop everything:
 `make e2e` tries to send data out in three browsers, and writes what passed in
 [docs/reports/zero-network.md](docs/reports/zero-network.md).
 
@@ -23,10 +24,14 @@ make serve    # build, then open http://127.0.0.1:4173
 make shots    # captures of the main screen, in web/shots
 make setup-e2e  # download the three test browsers into web/node_modules
 make e2e      # test the page, and try to send data out of it, in three browsers
+make share-image  # after a change of the screen: take the image that goes with a link again
 make examples # after a change of the core: write the reports of the examples again
 ```
 
 `make` alone lists the targets.
+
+`make build-web` also writes `.vercel/output`, ready for `vercel deploy --prebuilt`: the files that are
+deployed are the files that were tested.
 
 ## Layout
 
@@ -41,7 +46,7 @@ make examples # after a change of the core: write the reports of the examples ag
 | `web/src/state.ts` | What the screen shows, and the emails of the session. |
 | `web/src/worker` | Runs the core and its model away from the page. |
 | `web/src/examples` | The example emails, and their reports. |
-| `vercel.json` | The only place where the HTTP headers are written. |
+| `web/build` | Makes the one HTML file, its headers, and the folder that we deploy. |
 | `DESIGN.md` | The identity: colours, fonts, layout, components. |
 | `docs/design.md` | How the main screen behaves, and why. |
 | `docs/adr` | Decisions, one page each. |
