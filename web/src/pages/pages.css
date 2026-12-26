@@ -1,0 +1,264 @@
+/* The two pages: a printed sheet, in full light. */
+
+.leaf {
+  /* The column of the text: 68 characters at 17 px. */
+  --measure: 34rem;
+
+  flex: none;
+  margin: 18px 0 40px;
+  padding: 18px var(--sheet-inset-narrow) 40px;
+  background: var(--paper-lit);
+  box-shadow:
+    0 6px 30px color-mix(in srgb, var(--sky-glow) 28%, transparent),
+    0 24px 60px var(--shadow);
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.leaf :focus-visible {
+  outline-color: var(--link);
+}
+
+.leaf a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+.leaf .back {
+  display: inline-block;
+  padding-block: 10px;
+  font-size: 15px;
+}
+
+.leaf h1 {
+  margin-top: 14px;
+  font-size: clamp(38px, 11.5vw, 48px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* It only takes the focus for screen readers. */
+.leaf h1:focus-visible {
+  outline: none;
+}
+
+.leaf p,
+.leaf ul,
+.leaf ol {
+  max-width: var(--measure);
+}
+
+.leaf p {
+  text-wrap: pretty;
+}
+
+.leaf p + p {
+  margin-top: 14px;
+}
+
+.leaf .leaf-lead {
+  margin-block: 18px 22px;
+  max-width: 38rem;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.leaf h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.leaf .small {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* How to get an .eml file */
+
+.services {
+  display: grid;
+  gap: 32px 72px;
+  margin-block: 36px;
+}
+
+.services section,
+.chapter {
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.leaf ol {
+  margin: 12px 0 0;
+  padding-inline-start: 1.5em;
+}
+
+.leaf ol li {
+  padding-inline-start: 4px;
+}
+
+.services li + li {
+  margin-top: 6px;
+}
+
+.leaf ol li::marker {
+  font-weight: 700;
+}
+
+.services .small {
+  margin-top: 12px;
+}
+
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.help a {
+  display: inline-block;
+  padding-block: 6px;
+}
+
+/* Method and limits */
+
+.chapter {
+  margin-top: 36px;
+}
+
+.chapter h2 {
+  margin-bottom: 12px;
+}
+
+.chapter ul {
+  list-style: disc;
+  padding-inline-start: 1.2em;
+}
+
+.chapter li + li {
+  margin-top: 8px;
+}
+
+.leaf table {
+  width: 100%;
+  max-width: var(--measure);
+  margin-bottom: 18px;
+  /* Not collapse: WebKit then draws a transparent rule twice. */
+  border-spacing: 0;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.leaf th {
+  font-weight: 400;
+  text-align: start;
+}
+
+.leaf thead th {
+  padding: 0 0 8px 8px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-align: end;
+  vertical-align: bottom;
+}
+
+.leaf tbody :is(th, td) {
+  padding-block: 9px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.leaf td {
+  padding-inline-start: 8px;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  text-align: end;
+  white-space: nowrap;
+}
+
+@media (width >= 900px) {
+  .leaf {
+    margin: 34px 0 72px;
+    padding: 30px 72px 64px;
+  }
+
+  .leaf h1 {
+    margin-top: 24px;
+    font-size: 72px;
+    letter-spacing: -0.045em;
+  }
+
+  .leaf .leaf-lead {
+    margin-block: 26px 28px;
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  .leaf h2 {
+    font-size: 24px;
+  }
+
+  .services {
+    margin-block: 48px;
+  }
+
+  /* The title in the margin, like in a book. */
+  .chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure));
+    column-gap: 48px;
+    margin-top: 48px;
+    padding-top: 18px;
+  }
+
+  .chapter h2 {
+    margin: 0;
+  }
+
+  /* There is room for three columns of the same width. */
+  .leaf table {
+    table-layout: fixed;
+  }
+
+  .leaf thead th {
+    width: 20%;
+    font-size: 14px;
+  }
+
+  .leaf thead th:first-child {
+    width: 40%;
+  }
+}
+
+@media (width >= 1024px) {
+  .services {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 48px;
+  }
+}
+
+/* The smallest phones: the table must not go out of the paper. */
+@media (width < 360px) {
+  .leaf {
+    padding-inline: 16px;
+  }
+
+  .leaf table {
+    font-size: 14px;
+  }
+
+  .leaf thead th {
+    font-size: 12px;
+  }
+
+  .leaf td {
+    font-size: 15px;
+  }
+}
