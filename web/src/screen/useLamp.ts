@@ -1,43 +1,82 @@
 import { useEffect, useRef } from 'react';
+import { Frames } from '../scene/frames.ts';
+import { Scene } from '../scene/scene.ts';
 import { Lamp } from './lamp.ts';
 
 const NARROW = '(width < 900px)';
 
-/**
- * Gives the lamp its elements. `layout` is a text that changes when the page has a new layout, so
- * that the lamp finds its passage again.
- */
-export function useLamp(home: string | null, layout: string) {
+type LampState = {
+  /** The evidence the light rests on. */
+  home: string | null;
+  allLit: boolean;
+  /** The domain the email really comes from, for the watermark. */
+  host: string;
+  /** A text that changes when the page has a new layout, so that the lamp finds its passage again. */
+  layout: string;
+};
+
+/** Gives their elements to the lamp and to the scene, and runs both in the same animation loop. */
+export function useLamp({ home, allLit, host, layout }: LampState) {
+  const world = useRef<HTMLCanvasElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
+  const paper = useRef<HTMLCanvasElement>(null);
   const hole = useRef<HTMLDivElement>(null);
-  const paper = useRef<HTMLDivElement>(null);
-  const halo = useRef<HTMLDivElement>(null);
+  const lit = useRef<HTMLDivElement>(null);
   const handle = useRef<HTMLButtonElement>(null);
   const lamp = useRef<Lamp>(null);
+  const scene = useRef<Scene>(null);
 
   useEffect(() => {
-    if (!sheet.current || !hole.current || !paper.current || !halo.current || !handle.current) {
-      return;
-    }
-    lamp.current = new Lamp({
-      sheet: sheet.current,
-      hole: hole.current,
-      paper: paper.current,
-      halo: halo.current,
-      handle: handle.current,
+    if (!world.current || !sheet.current || !paper.current) return;
+    if (!hole.current || !lit.current || !handle.current) return;
+
+    const frames = new Frames((now, elapsed) => {
+      const moving = newLamp.step(now, elapsed);
+      const { light, rise } = newLamp;
+      const settling = newScene.step(now, elapsed, { light, rise, moving });
+      return moving || settling;
     });
-    return () => lamp.current?.destroy();
+    const requestFrame = () => frames.request();
+    const newScene = new Scene(
+      { world: world.current, paper: paper.current, sheet: sheet.current },
+      requestFrame,
+    );
+    const newLamp = new Lamp(
+      { sheet: sheet.current, hole: hole.current, lit: lit.current, handle: handle.current },
+      requestFrame,
+    );
+    newScene.ready.then(() => newLamp.startSunrise());
+    scene.current = newScene;
+    lamp.current = newLamp;
+    return () => {
+      frames.destroy();
+      newLamp.destroy();
+      newScene.destroy();
+    };
   }, []);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: only a new layout moves it at once. A new home glides, see show().
   useEffect(() => {
-    lamp.current?.jumpHome(home);
+    const placeAgain = (evidence?: string | null) => {
+      lamp.current?.jumpHome(evidence);
+      scene.current?.refresh();
+    };
+    placeAgain(home);
     // The text moves again when a new font arrives.
-    document.fonts.ready.then(() => lamp.current?.jumpHome());
+    document.fonts.ready.then(() => placeAgain());
   }, [layout]);
 
+  useEffect(() => scene.current?.setHost(host), [host]);
+
+  const firstLight = useRef(true);
+  useEffect(() => {
+    scene.current?.setAllLit(allLit, firstLight.current);
+    firstLight.current = false;
+  }, [allLit]);
+
   return {
-    parts: { sheet, hole, paper, halo, handle },
+    world,
+    parts: { sheet, paper, hole, lit, handle },
     /** Takes the light to a passage. */
     show(evidence: string) {
       lamp.current?.glideHome(evidence);

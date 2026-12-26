@@ -1,28 +1,9 @@
-/* The page: the colours of the room, the text, the header and the two columns. */
+/* The page: the text, and the two columns. */
 
 :root {
-  /* What most files use: these change with the room. */
-  --room: var(--table);
-  --fg: var(--ink);
-  --fg-soft: var(--ink-soft);
-  --fg-alert: var(--alert);
-  --fg-doubt: var(--doubt);
-  --focus: var(--pattern);
+  --shadow: color-mix(in srgb, var(--sky-night) 55%, transparent);
 
-  color-scheme: light;
-  background: var(--room);
-  color: var(--fg);
-  transition: background-color 0.5s;
-}
-
-:root[data-room="night"] {
-  --room: var(--night);
-  --fg: var(--night-text);
-  --fg-soft: var(--night-text-soft);
-  --fg-alert: var(--night-alert);
-  --fg-doubt: var(--night-doubt);
-  --focus: var(--light);
-
+  color: var(--cream);
   color-scheme: dark;
 }
 
@@ -32,7 +13,6 @@
   box-sizing: border-box;
 }
 
-/* The halo is wider than a phone. */
 html,
 body {
   overflow-x: clip;
@@ -74,14 +54,14 @@ button {
 }
 
 code {
-  font: 500 var(--mono-size) / 1.4 var(--font-mono);
+  font: 600 16px / 1.4 var(--font-address);
   letter-spacing: -0.01em;
   /* A host in Arabic or Hebrew must not reorder the words around it. */
   unicode-bidi: isolate;
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--cream);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -95,149 +75,72 @@ code {
   white-space: nowrap;
 }
 
-/* The gradient cannot be animated, so it is a layer that fades in. */
-.night {
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(120% 90% at 36% 48%, #1b2d55 0, #0e1a33 55%, #0a1328 100%);
-  opacity: 0;
-  transition: opacity 0.5s;
-}
-
-[data-room="night"] .night {
-  opacity: 1;
-}
-
 .page {
   position: relative;
-  max-width: 1180px;
+  display: flex;
+  flex-direction: column;
+  max-width: 1240px;
+  min-height: 100svh;
   margin: 0 auto;
-  padding: 0 16px 110px;
-}
-
-.header {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  height: 52px;
-  padding: 12px 0 8px;
-}
-
-h1 {
-  font-size: 22px;
-  font-weight: var(--title-weight);
-  letter-spacing: -0.02em;
-}
-
-h1 span {
-  transition: color 0.5s;
-}
-
-[data-room="night"] h1 span {
-  color: var(--light);
-}
-
-.lead {
-  color: var(--fg-soft);
-}
-
-.languages {
-  display: flex;
-  gap: 14px;
-  margin-inline-start: auto;
-}
-
-/* A choice between a few words: the languages and the examples. */
-.choice {
-  color: var(--fg-soft);
-  line-height: 24px;
-  white-space: nowrap;
-}
-
-.choice[aria-pressed="true"] {
-  color: var(--fg);
-  text-decoration: underline 2px;
-  text-underline-offset: 6px;
-}
-
-/* The glow of the lamp goes under the text. */
-.header,
-.verdict,
-.evidence {
-  position: relative;
-  z-index: 3;
+  padding: 0 16px;
 }
 
 main {
   display: flex;
+  flex: 1;
   flex-direction: column;
 }
 
-@media (width < 900px) {
-  .lead {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
+.calculated {
+  margin-top: 28px;
+  color: var(--cream-soft);
+  font-size: 14px;
+  text-wrap: balance;
 }
 
 @media (width >= 900px) {
   .page {
-    padding: 0 24px 24px;
-  }
-
-  .header {
-    gap: 20px;
-    height: 60px;
-    padding: 16px 0 12px;
+    padding: 0 28px;
   }
 
   /*
    * Two columns that do not push each other. The letter crosses the 1fr row, so the row of the
-   * verdict keeps its own height. When the right column is longer, the sheet gets longer too, and
-   * the envelope stays under it.
+   * verdict keeps its own height. This row also takes what is left of the window: this is where the
+   * sun is reflected, between the sheet and the envelope.
    */
   main {
     display: grid;
     grid-template:
       "letter verdict" auto
-      "letter evidence" 1fr
-      "envelope evidence" auto
-      / minmax(0, 620px) minmax(340px, 1fr);
-    column-gap: clamp(40px, 5.8vw, 84px);
+      "letter findings" 1fr
+      "envelope findings" auto
+      / minmax(0, 600px) minmax(340px, 1fr);
+    column-gap: clamp(36px, 4.2vw, var(--gutter));
+    margin-top: 34px;
   }
 
   .verdict {
     grid-area: verdict;
+    /* The verdict stands in the sky, the evidence lies on the lake, and the dawn is between them. */
+    min-height: calc(60svh - 119px);
   }
 
   .letter {
     grid-area: letter;
   }
 
-  .evidence {
-    grid-area: evidence;
+  .findings {
+    display: flex;
+    flex-direction: column;
+    grid-area: findings;
+  }
+
+  .calculated {
+    margin-top: auto;
+    padding: 18px 0 24px;
   }
 
   .file-box {
     grid-area: envelope;
-  }
-}
-
-@media (pointer: coarse) {
-  .choice {
-    min-width: 44px;
-    min-height: 44px;
-  }
-
-  .languages {
-    gap: 0;
-    text-align: center;
-
-    & .choice {
-      text-align: center;
-    }
   }
 }

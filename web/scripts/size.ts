@@ -9,6 +9,12 @@ const WEB = resolve(import.meta.dirname, '..');
 const print = (name: string, cells: (string | number)[]) =>
   console.log(name.padEnd(68) + cells.map((cell) => String(cell).padStart(10)).join(''));
 
+const sizesOf = (content: Buffer) =>
+  // Brotli already uses its best level by default.
+  [content, gzipSync(content, { level: 9 }), brotliCompressSync(content)].map(
+    ({ length }) => length,
+  );
+
 function printBuild(title: string, folder: string) {
   const root = join(WEB, folder);
   const files = readdirSync(root, { recursive: true, encoding: 'utf8' })
@@ -16,10 +22,7 @@ function printBuild(title: string, folder: string) {
     .sort();
 
   const rows = files.map((name) => {
-    const content = readFileSync(join(root, name));
-    // Brotli already uses its best level by default.
-    const sizes = [content, gzipSync(content, { level: 9 }), brotliCompressSync(content)];
-    return { name, sizes: sizes.map((bytes) => bytes.length) };
+    return { name, sizes: sizesOf(readFileSync(join(root, name))) };
   });
 
   const total = [0, 1, 2].map((column) =>
@@ -32,6 +35,9 @@ function printBuild(title: string, folder: string) {
 }
 
 // A browser only downloads the fonts in use, so a visit costs less than the total.
-printBuild('Site with all the trial fonts', 'dist');
+printBuild('Site', 'dist');
+const SHADERS = join(WEB, 'src/scene/shaders');
+const shaders = readdirSync(SHADERS).map((name) => readFileSync(join(SHADERS, name)));
+print('of which the shaders, inside the JS', sizesOf(Buffer.concat(shaders)));
 console.log();
 printBuild('Prototype, not deployed', 'dist-prototype');

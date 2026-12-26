@@ -1,0 +1,48 @@
+/* Near the thumb as long as the sheet is there, then on its lower edge. */
+.light-button {
+  position: sticky;
+  z-index: 3;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  align-self: center;
+  order: 1;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 24px;
+  background: var(--sun);
+  box-shadow: 0 10px 30px var(--shadow);
+  color: var(--on-sun);
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: -24px;
+  white-space: nowrap;
+}
+
+.light-button:focus-visible {
+  border-radius: 24px;
+}
+
+.light-button kbd {
+  padding: 2px 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  font: 700 12px var(--font-address);
+}
+
+@media (width < 900px), (pointer: coarse) {
+  .light-button span {
+    display: none;
+  }
+}
+
+/* On the lower corner of the sheet. */
+@media (width >= 900px) {
+  .light-button {
+    position: absolute;
+    right: -18px;
+    bottom: -22px;
+    margin: 0;
+  }
+}

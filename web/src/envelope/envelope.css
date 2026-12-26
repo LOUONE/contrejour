@@ -1,63 +1,75 @@
+.envelope {
+  position: relative;
+  overflow: hidden;
+  color: var(--ink);
+  container-type: inline-size;
+}
+
+/* As wide as the envelope and longer than any text in it. */
 .envelope svg {
-  display: block;
-  height: auto;
-  /* The body covers the last pixel, so no line shows between the two. */
-  margin-bottom: -1px;
-  color: var(--pattern);
-  transition: color 0.5s;
-}
-
-.envelope-inside {
-  fill: #c3d0e4;
-  transition: fill 0.5s;
-}
-
-.envelope-pocket {
-  fill: #edf1f7;
-  transition: fill 0.5s;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
 }
 
 .envelope-body {
   position: relative;
-  padding: 6px 20px 18px;
-  border-radius: 0 0 4px 4px;
-  background: #edf1f7;
-  box-shadow: 0 18px 26px -10px color-mix(in srgb, var(--ink) 20%, transparent);
-  transition:
-    background-color 0.5s,
-    box-shadow 0.5s;
+  /* The first number is the lowest point of the opening, in the drawing 600 wide. */
+  padding: calc(132 / 600 * 100cqi + 14px) 16px 92px;
 }
 
-[data-room="night"] {
-  & .envelope svg {
-    color: #3d5c9f;
-  }
-
-  & .envelope-inside {
-    fill: #16264a;
-  }
-
-  & .envelope-pocket {
-    fill: #1a2947;
-  }
-
-  & .envelope-body {
-    background: #1a2947;
-    box-shadow: 0 18px 26px -10px transparent;
-  }
+.envelope-pattern {
+  fill: none;
+  stroke: var(--envelope-pattern);
 }
 
-@media (min-width: 900px) {
+.envelope-inside-top {
+  stop-color: color-mix(in srgb, var(--envelope-inside), var(--sky-blue));
+}
+
+.envelope-inside-bottom {
+  stop-color: color-mix(in srgb, var(--envelope-inside), var(--sky-night));
+}
+
+.envelope-near {
+  stop-color: color-mix(in srgb, var(--paper-edge) 80%, var(--paper-shade));
+}
+
+.envelope-middle {
+  stop-color: color-mix(in srgb, var(--paper-edge) 40%, var(--paper-shade));
+}
+
+.envelope-far {
+  stop-color: var(--paper-shade);
+}
+
+.envelope-fibres {
+  opacity: 0.22;
+}
+
+.envelope-flap-edge,
+.envelope-pocket-edge,
+.envelope-folds {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.envelope-flap-edge {
+  stroke: var(--paper-edge);
+}
+
+.envelope-pocket-edge {
+  stroke: var(--cream);
+}
+
+.envelope-folds {
+  stroke: var(--ink);
+  stroke-opacity: 0.13;
+}
+
+@media (width >= 900px) {
   .envelope-body {
-    padding: 2px 48px 20px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .envelope svg,
-  .envelope-inside,
-  .envelope-pocket,
-  .envelope-body {
-    transition: none;
+    padding: calc(132 / 600 * 100cqi + 2px) 32px 16px;
   }
 }

@@ -1,4 +1,4 @@
-import type { Finding, Level } from './report.ts';
+import type { Finding, Level, Strength } from './report.ts';
 
 export type Language = 'fr' | 'en';
 
@@ -17,9 +17,12 @@ const fr = {
   holdToLight: 'Mettre à contrejour',
   layFlat: 'Reposer à plat',
   email: "L'email",
-  moveLamp: 'Déplacer la lampe',
+  moveSun: 'Déplacer le soleil',
   evidence: 'Ce que la lumière montre',
   noEvidence: 'Aucun indice dans cet email.',
+  /** For screen readers, in the place of the sign. */
+  strength: { strong: 'indice fort', weak: 'indice faible' } satisfies Record<Strength, string>,
+  calculated: "Ce paysage est calculé sur ton appareil. Comme l'analyse.",
   openFile: 'Ouvrir un email (.eml)',
   dropHere: 'Dépose-le ici',
   privacy: `ou dépose-le n'importe où sur la page. Il reste sur ton appareil${NBSP}: une fois la page ouverte, coupe le wifi, ça marche pareil.`,
@@ -27,11 +30,6 @@ const fr = {
   sentFrom: 'écrit depuis',
   leadsTo: 'mène à',
   wouldNotify: 'préviendrait',
-  trial: 'Essai',
-  trialLamp: 'Lampe',
-  trialLamps: { torch: 'Torche', room: 'Pièce sombre' },
-  trialFonts: 'Polices',
-  trialFontNames: { press: 'Presse', legible: 'Lisible', postal: 'Postale' },
   title: {
     alert: 'Ne clique pas.',
     doubt: "Vérifie avant d'agir.",
@@ -102,9 +100,11 @@ const en: Strings = {
   holdToLight: 'Hold it to the light',
   layFlat: 'Lay it flat',
   email: 'The email',
-  moveLamp: 'Move the lamp',
+  moveSun: 'Move the sun',
   evidence: 'What the light shows',
   noEvidence: 'No clue in this email.',
+  strength: { strong: 'strong clue', weak: 'weak clue' },
+  calculated: 'This landscape is calculated on your device. So is the analysis.',
   openFile: 'Open an email (.eml)',
   dropHere: 'Drop it here',
   privacy:
@@ -113,11 +113,6 @@ const en: Strings = {
   sentFrom: 'sent from',
   leadsTo: 'leads to',
   wouldNotify: 'would notify',
-  trial: 'Trial',
-  trialLamp: 'Lamp',
-  trialLamps: { torch: 'Torch', room: 'Dark room' },
-  trialFonts: 'Fonts',
-  trialFontNames: { press: 'Press', legible: 'Legible', postal: 'Postal' },
   title: {
     alert: "Don't click.",
     doubt: 'Check before you act.',

@@ -1,0 +1,27 @@
+.sign {
+  display: block;
+  color: var(--cream);
+}
+
+.sign[data-level="alert"] {
+  color: var(--sign-strong);
+}
+
+.sign[data-level="doubt"] {
+  color: var(--sign-weak);
+}
+
+.sign-full {
+  fill: currentColor;
+}
+
+.sign-bar {
+  fill: var(--sky-deep);
+}
+
+.sign-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}

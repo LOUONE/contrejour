@@ -2,15 +2,18 @@
    colours and visibility. A different size would move the words under the light. */
 
 .print {
+  /* The margin at the bottom holds the watermark: scene.ts reads this padding. */
+  --watermark: 76px;
+
   position: relative;
   min-height: 100%;
-  padding: 22px 20px;
+  padding: 24px var(--sheet-inset-narrow) var(--watermark);
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
 .print > * + * {
-  margin-top: 14px;
+  margin-top: 13px;
 }
 
 .head {
@@ -20,7 +23,12 @@
   column-gap: 12px;
   justify-items: start;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
+}
+
+.front .head,
+[data-scene="css"] .head {
+  border-color: color-mix(in srgb, var(--ink) 25%, transparent);
 }
 
 .from {
@@ -28,17 +36,21 @@
 }
 
 .date {
-  color: var(--paper-soft);
   white-space: nowrap;
+}
+
+.front .date,
+[data-scene="css"] .date {
+  color: var(--ink-soft);
 }
 
 .subject {
   grid-column: 1 / -1;
-  margin-top: 6px;
-  font-size: 21px;
+  margin-top: 4px;
+  font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 /* Room for the outline. The margin takes the padding back, so the text does not move. */
@@ -51,22 +63,26 @@
 
 .truth {
   grid-column: 1 / -1;
-  color: var(--paper-soft);
   font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
+  font-weight: 650;
+  line-height: 1.4;
 }
 
 .front .truth {
   visibility: hidden;
 }
 
-.truth[data-strength="strong"] {
-  color: var(--alert);
+/* A sender without evidence. */
+.lit .truth {
+  color: var(--ink-soft);
 }
 
-.truth[data-strength="weak"] {
-  color: var(--doubt);
+.lit .truth[data-strength="strong"] {
+  color: var(--truth-strong);
+}
+
+.lit .truth[data-strength="weak"] {
+  color: var(--truth-weak);
 }
 
 /* The truth takes a second line, and the first one stays level with the sentence. */
@@ -79,25 +95,30 @@
 }
 
 .link-text {
-  color: var(--paper-link);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.front .link-text,
+[data-scene="css"] .link-text {
+  color: var(--link);
 }
 
 .quote {
   display: inline;
 }
 
-.lit .quote[data-strength="strong"] {
-  color: var(--alert);
+.lit .quote[data-strength] {
   text-decoration: underline 2px;
   text-underline-offset: 4px;
 }
 
+.lit .quote[data-strength="strong"] {
+  text-decoration-color: var(--truth-strong);
+}
+
 .lit .quote[data-strength="weak"] {
-  color: var(--doubt);
-  text-decoration: underline 2px;
-  text-underline-offset: 4px;
+  text-decoration-color: var(--truth-weak);
 }
 
 .image {
@@ -105,55 +126,64 @@
   display: grid;
   place-items: center;
   width: 100%;
-  min-height: 58px;
+  min-height: 44px;
   padding: 8px;
-  background: var(--paper-image);
   text-align: center;
 }
 
+.front .image {
+  --hatch: color-mix(in srgb, var(--ink) 17%, transparent);
+
+  /* Engravers fill an empty place with lines. 5.657 px is 8 px along the rows, so all lines look alike. */
+  background: repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 5.657px);
+  box-shadow: inset 0 0 0 1px var(--hatch);
+}
+
+.image .truth {
+  padding: 1px 10px;
+}
+
+.lit .image .truth {
+  background: var(--paper-lit);
+}
+
 .lit .image {
-  outline: 1.5px dashed var(--paper-soft);
+  outline: 1.5px dashed var(--ink-soft);
   outline-offset: -2px;
 }
 
 .lit .image[data-strength="strong"] {
-  outline-color: var(--alert);
+  outline-color: var(--truth-strong);
 }
 
 .lit .image[data-strength="weak"] {
-  outline-color: var(--doubt);
+  outline-color: var(--truth-weak);
 }
 
-/* With everything lit, the lamp no longer points at the chosen passage. */
-[data-light="all"] .lit .passage[aria-pressed="true"] {
+/* With everything lit, the sun no longer points at the chosen passage. */
+[data-light="all"] .front .passage[aria-pressed="true"],
+[data-light="all"][data-scene="css"] .lit .passage[aria-pressed="true"] {
   border-radius: 3px;
-  background: rgb(255 255 255 / 75%);
-  box-shadow: 0 0 6px 3px rgb(255 255 255 / 75%);
-  text-decoration: underline 2px;
-  text-underline-offset: 4px;
+  background: color-mix(in srgb, var(--cream) 80%, transparent);
+  box-shadow: 0 0 6px 3px color-mix(in srgb, var(--cream) 80%, transparent);
 }
 
-[data-light="all"] .lit .passage[aria-pressed="true"][data-strength="strong"] {
-  text-decoration-color: var(--alert);
-}
-
-[data-light="all"] .lit .passage[aria-pressed="true"][data-strength="weak"] {
-  text-decoration-color: var(--doubt);
-}
-
-/* The paper is light in both rooms, so its focus ring is always the dark one. */
+/* The lit copy covers the front one, so it draws the ring. */
 .lit .passage[data-focused="true"] {
-  outline: 3px solid var(--pattern);
+  outline: 3px solid var(--link);
   outline-offset: 0;
   border-radius: 2px;
 }
 
 @media (width >= 900px) {
   .print {
-    padding: 32px 48px 28px;
+    --watermark: 78px;
+
+    min-height: 500px;
+    padding: 30px var(--sheet-inset) var(--watermark);
   }
 
   .subject {
-    font-size: 25px;
+    font-size: 27px;
   }
 }

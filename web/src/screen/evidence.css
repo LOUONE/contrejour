@@ -1,88 +1,62 @@
 .evidence {
-  margin-top: 32px;
+  margin-top: 40px;
 }
 
 .evidence h2 {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   font-size: 17px;
-  font-weight: 650;
+  font-weight: 700;
 }
 
-.evidence li {
-  border-top: 1px solid color-mix(in srgb, var(--fg) 22%, transparent);
+.evidence li,
+.no-evidence {
+  border-top: 1px solid color-mix(in srgb, var(--cream) 24%, transparent);
+}
+
+.no-evidence {
+  padding-top: 10px;
 }
 
 .evidence button {
   position: relative;
   display: block;
-  /* The lit row starts a little before the mark. */
-  width: calc(100% + 12px);
+  width: 100%;
   min-height: 44px;
-  margin-inline-start: -12px;
-  padding: 12px 0 12px 42px;
+  padding: 10px 0 9px 32px;
   overflow-wrap: anywhere;
+}
+
+.evidence .sign {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 19px;
+  height: 19px;
 }
 
 .evidence-text {
   display: block;
-  font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 
 .evidence code {
   display: block;
-  margin-top: 3px;
+  margin-top: 1px;
+  color: var(--sign-address);
 }
 
-.evidence [data-strength="strong"] code {
-  color: var(--fg-alert);
-}
-
-.evidence [data-strength="weak"] code {
-  color: var(--fg-doubt);
-}
-
-/* The mark on the left: a full line for strong, dots for weak. */
-.evidence button::before {
+/* The passage under the light: its two rules are bright. Bold text would move the lines. */
+.evidence [aria-pressed="true"]::before {
   content: "";
   position: absolute;
-  top: 23px;
-  left: 12px;
-  width: 16px;
-  transform: translateY(-50%);
-}
-
-.evidence [data-strength="strong"]::before {
-  border-top: 5px solid var(--fg-alert);
-}
-
-.evidence [data-strength="weak"]::before {
-  border-top: 3px dotted var(--fg-doubt);
-}
-
-/* The passage under the light: its row is lit like the paper, and its mark grows. Bold text would
-   move the lines. */
-.evidence [aria-pressed="true"] {
-  background: linear-gradient(90deg, var(--row-light, var(--light)), transparent);
-}
-
-/* Mixed with the night and not transparent, or the glow of the lamp would show through and take
-   contrast away. */
-[data-room="night"] .evidence {
-  --row-light: color-mix(in srgb, var(--light) 12%, var(--night));
-}
-
-.evidence [aria-pressed="true"]::before {
-  width: 20px;
-  border-top-width: 10px;
-}
-
-.evidence [data-strength="weak"][aria-pressed="true"]::before {
-  border-top-width: 5px;
+  inset: -1px 0;
+  border-block: 1.5px solid var(--cream);
+  pointer-events: none;
 }
 
 @media (width >= 900px) {
   .evidence {
-    margin-top: 30px;
+    margin-top: 0;
   }
 }

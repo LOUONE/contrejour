@@ -96,7 +96,7 @@ e2e: build-web build-prototype
 # CI runs the two halves on two machines. The browsers draw this screen without a graphics card there,
 # so it also asks for fewer of them at the same time.
 e2e-screen: build-web
-	cd web && npm run e2e -- screen $(if $(WORKERS),--workers=$(WORKERS))
+	cd web && npm run e2e -- screen scene $(if $(WORKERS),--workers=$(WORKERS))
 
 e2e-network: build-prototype
 	cd web && npm run e2e -- zero-network
