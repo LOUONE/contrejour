@@ -1,7 +1,10 @@
 """Export a small model trained on made-up emails only, for the tests of the Rust core.
 
     cd ../mailguard
+    export PYTHONPATH=.
     uv run python ../contrejour/scripts/make_toy_artifact.py ../contrejour/crates/core/tests/toy
+
+`PYTHONPATH=.` lets it import the made-up corpus of mailguard's own tests.
 
 The real model holds hashes of n-grams of the corpora, so it stays out of git. This one has the same
 format and the same golden emails, and nothing in it comes from a real email. Its verdicts mean
