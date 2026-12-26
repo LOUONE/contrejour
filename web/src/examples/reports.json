@@ -29,6 +29,14 @@
             "kind": "deadline",
             "hours": 24
           }
+        },
+        {
+          "id": "remote-image-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "remote-image",
+            "host": "pixel.example"
+          }
         }
       ],
       "sheet": {
@@ -80,10 +88,15 @@
                 "text": "Merci de votre confiance,\nLe service client PayPal"
               }
             ]
+          },
+          {
+            "type": "image",
+            "host": "pixel.example",
+            "evidence": "remote-image-1"
           }
         ]
       },
-      "fingerprint": "289b4f699d432468de03feb9b7a7cc3f",
+      "fingerprint": "8163aa4695da88733d6a979bf7859090",
       "details": {
         "score": 0.996649,
         "margin": 7.699326,

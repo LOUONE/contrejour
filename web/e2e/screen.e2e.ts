@@ -228,8 +228,15 @@ test.describe('on a phone', () => {
     const button = page.locator('.light-button');
     await expect(button).toBeInViewport({ ratio: 1 });
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-    await expect(page.getByTestId('envelope')).toBeInViewport();
-    await expect(button).not.toBeInViewport();
+    const envelope = page.getByTestId('envelope');
+    await expect(envelope).toBeInViewport();
+    const top = (await envelope.boundingBox())?.y ?? 0;
+    await expect
+      .poll(async () => {
+        const box = await button.boundingBox();
+        return box ? box.y + box.height : Number.POSITIVE_INFINITY;
+      })
+      .toBeLessThan(top);
   });
 
   test('a choice in the list brings its passage into view', async ({ page, open }) => {

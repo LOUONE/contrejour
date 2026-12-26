@@ -34,6 +34,7 @@ Content-Transfer-Encoding: 8bit
 <p>Nous avons remarqué une activité inhabituelle et limité l'accès à votre compte. Confirmez vos informations <b>sous 24 heures</b>, sinon il sera fermé.</p>
 <p><a href="http://198.51.100.23/paypal/login.php?id=8f3a9c2e">www.paypal.com/verification</a></p>
 <p>Merci de votre confiance,<br>Le service client PayPal</p>
+<img src="http://pixel.example/o.gif?id=8f3a9c2e" width="1" height="1" alt="">
 </body>
 </html>
 
