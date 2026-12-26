@@ -28,7 +28,6 @@ const NOT_YET: &[(&str, &str)] = &[
         "headers__hdr_display_name_brand_mismatch",
         "to write: brand_mismatch",
     ),
-    ("urls__url_anchor_mismatches", "read_html is still a stub"),
 ];
 
 type Features = Vec<(&'static str, f64)>;
@@ -69,8 +68,7 @@ fn as_python(features: Features) -> Value {
     let found: BTreeMap<&str, f64> = features
         .into_iter()
         .filter(|(_, value)| *value != 0.0)
-        // The vectors do have anchors. Only the two functions left to write are missing there.
-        .filter(|(name, _)| !is_left_out(name) || *name == "urls__url_anchor_mismatches")
+        .filter(|(name, _)| !is_left_out(name))
         .map(|(name, value)| (name.split_once("__").unwrap().1, value))
         .collect();
     json!(found)
