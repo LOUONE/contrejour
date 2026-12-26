@@ -203,7 +203,10 @@ Short, plain, kind. Tell people what to do before why. Never "safe". Never frigh
   leaves with it.
 - **Evidence.** A ruled list, no cards. Choosing a line sends the sun to its passage.
 - **Envelope.** Its inside has a pattern drawn from the fingerprint of the email. The same
-  email always has the same pattern. This is where you open a file.
+  email always has the same pattern. This is where you open a file. Closed, without a pattern, when there is
+  no email to show.
+- **Session.** A quiet ruled list on the paper of the envelope. Its signs take the truth inks, because
+  the sign colours are made for the sky.
 
 ## Do's and Don'ts
 
