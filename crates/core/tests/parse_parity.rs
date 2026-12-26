@@ -3,10 +3,13 @@
 //! The expected values come from mailguard: the goldens of the artifact, then the made-up emails of
 //! `scripts/make_parse_vectors.py`. Never change one by hand.
 
+mod common;
+
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::time::{Duration, Instant};
 
+use common::artifacts;
 use contrejour_core::email::Email;
 use contrejour_core::parse::{parse_email, parse_email_with};
 use proptest::collection::vec;
@@ -81,13 +84,16 @@ fn assert_no_difference(count: usize, mut wrong: Vec<String>) {
 
 #[test]
 fn golden_files() {
+    for artifact in artifacts() {
+        check_golden_files(&artifact.join("golden"));
+    }
+}
+
+fn check_golden_files(folder: &Path) {
     #[derive(Deserialize)]
     struct Golden {
         email: Email,
     }
-    let artifact = std::env::var_os("CONTREJOUR_ARTIFACT")
-        .map_or_else(|| here().join("tests/toy"), PathBuf::from);
-    let folder = artifact.join("golden");
     let mut wrong = Vec::new();
     let mut count = 0;
     for entry in fs::read_dir(folder.join("raw")).unwrap() {

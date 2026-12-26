@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import json
 import multiprocessing
-import os
 import re
 import struct
 import subprocess
@@ -41,10 +40,8 @@ from mailguard.web.data import load_development
 
 ROOT = Path(__file__).resolve().parent.parent
 CLI = ROOT / "target/release/contrejour-cli"
-ARTIFACT = Path(os.environ.get("CONTREJOUR_ARTIFACT", ROOT / "artifact"))
+ARTIFACT = ROOT / "artifact"
 
-# These two are not written yet. Until then, Rust gets the value of Python.
-FROM_PYTHON = ("urls__url_max_host_entropy", "headers__hdr_display_name_brand_mismatch")
 TOLERANCE = 1e-6
 # Far below any real difference: two ways to add the same numbers.
 ROUNDING = 1e-9
@@ -113,8 +110,7 @@ def structured_features(email: Email) -> dict[str, float]:
 def verdict_from_contributions(result: reader.Result) -> dict[str, bool]:
     """The verdict of Python when the margin is the bias plus the contributions.
 
-    Rust adds them too, but `shap.rs` writes the formulas in another way, so its last digits differ
-    from these ones as well.
+    Neither side adds it this way. It shows how much the last digits decide on a threshold.
     """
     contributions: dict[int, float] = {}
     for tree in MODEL.trees:
@@ -152,17 +148,9 @@ def safe_python_side(raw: bytes) -> dict[str, Any]:
 # --- the Rust side -------------------------------------------------------------------------
 
 
-def rust_side(
-    cli: Path, artifact: Path, raws: Sequence[bytes], python: Sequence[dict[str, Any]], *mode: str
-) -> list[dict[str, Any]]:
-    requests = []
-    for raw, expected in zip(raws, python, strict=True):
-        known = expected.get("structured", {})
-        values = [known.get(name, 0.0) for name in FROM_PYTHON]
-        requests.append(struct.pack("<Idd", len(raw), *values) + raw)
-    done = subprocess.run(
-        [cli, artifact, *mode], input=b"".join(requests), capture_output=True, check=False
-    )
+def rust_side(raws: Sequence[bytes], *mode: str) -> list[dict[str, Any]]:
+    requests = b"".join(struct.pack("<I", len(raw)) + raw for raw in raws)
+    done = subprocess.run([CLI, ARTIFACT, *mode], input=requests, capture_output=True, check=False)
     if done.returncode != 0:
         # The program writes the place of a panic and nothing else. Check it all the same.
         place = re.search(rb"panic at [\w/.-]+:\d+", done.stderr)
@@ -297,19 +285,18 @@ def report(
     print_counts("rows that differ, by structured feature", features)
     print_counts("what the rows with a different field have (a row can count twice)", why_fields)
     print_counts("what the rows with a different verdict have", why_verdict)
-    print("\nProvisional: Rust received Python's value for " + " and ".join(FROM_PYTHON) + ".")
 
 
 def main() -> None:
-    if not CLI.exists() or not (ARTIFACT / "model.json").exists():
-        sys.exit("run `make parity-raw`, with CONTREJOUR_ARTIFACT when artifact/ is elsewhere")
+    if not CLI.exists():
+        sys.exit("run `make parity-raw`, which builds the Rust program first")
     start = time.monotonic()
     frame = load_development(get_settings().data_dir / "processed")
     raws = [bytes(raw) for raw in frame.loc[frame["split"] == "val", "raw"]]
     with multiprocessing.Pool(initializer=start_worker, initargs=(ARTIFACT,)) as pool:
         python = pool.map(safe_python_side, raws, chunksize=16)
     start_worker(ARTIFACT)  # The report needs the thresholds in this process too.
-    report(raws, python, rust_side(CLI, ARTIFACT, raws, python))
+    report(raws, python, rust_side(raws))
     print(f"\n{time.monotonic() - start:.0f} seconds")
 
 

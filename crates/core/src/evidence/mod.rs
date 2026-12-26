@@ -1,12 +1,14 @@
 //! The facts that a person can check, with the passages they are about.
 //!
 //! The features copy mailguard, mistakes included. The evidence is stricter, it reads links like a
-//! browser, and it never changes a feature. The spec is in `docs/plan/phase-3-evidence.md`.
+//! browser, and it never changes a feature. The spec is in `docs/plan/phase-3-evidence.md`, and
+//! `docs/adr/0005-the-verdict-needs-evidence.md` changed three points of it.
 
 mod brands;
 pub mod browser;
 mod files;
 mod known;
+mod language;
 mod wording;
 
 use std::collections::HashMap;
@@ -17,7 +19,7 @@ use crate::headers::{differs, domain_of};
 use crate::model::{Explanation, Model};
 use crate::page::{Link, Page};
 use crate::psl::registrable_domain;
-use crate::report::{Evidence, Finding};
+use crate::report::{Evidence, Finding, Strength};
 
 /// An email with a thousand links to a thousand servers must not give a thousand lines.
 pub const MAX_PER_KIND: usize = 5;
@@ -32,6 +34,9 @@ const MAX_SHOWN_CHARS: usize = 80;
 #[derive(Debug, Default)]
 pub(crate) struct Marks {
     pub sender: Option<usize>,
+    pub reply: Option<usize>,
+    /// For each attached file.
+    pub files: Vec<Option<usize>>,
     /// For each link of the page.
     pub links: Vec<Option<usize>>,
     /// By host.
@@ -66,9 +71,11 @@ pub(crate) fn collect(
 
     // The order of these calls is the order of the list.
     collector.sender(email);
-    collector.links(&page.links, link_to_ip);
+    collector.links(&page.links, |link| link_to_ip(link, Strength::Strong));
     collector.links(&page.links, link_with_decoy);
     collector.files(email);
+    // After the strong ones: the first of the list explains the verdict.
+    collector.links(&page.links, |link| link_to_ip(link, Strength::Weak));
     collector.links(&page.links, link_elsewhere);
     if says_dmarc_fail(email) {
         collector.add(Finding::UnverifiedSender);
@@ -93,16 +100,12 @@ impl Collector {
     /// The place of the finding in the list. `None` when there are already enough of its kind.
     fn add(&mut self, finding: Finding) -> Option<usize> {
         let kind = finding.kind();
-        // The kinds come one after the other, so the pieces of this kind are at the end.
         let mut same_kind = 0;
-        for (place, known) in self.evidence.iter().enumerate().rev() {
-            if known.finding.kind() != kind {
-                break;
-            }
+        for (place, known) in self.evidence.iter().enumerate() {
             if is_same_fact(&known.finding, &finding) {
                 return Some(place);
             }
-            same_kind += 1;
+            same_kind += usize::from(known.finding.kind() == kind);
         }
         if same_kind >= MAX_PER_KIND {
             return None;
@@ -139,14 +142,15 @@ impl Collector {
 
     fn files(&mut self, email: &Email) {
         for file in &email.attachments {
-            if let Some((shown, real)) = files::disguise(file) {
+            let id = files::disguise(file).and_then(|(shown, real)| {
                 let name = file.filename.as_deref().unwrap_or("");
                 self.add(Finding::DisguisedFile {
                     name: crop(name, MAX_VALUE_CHARS).to_owned(),
                     shown: crop(&shown, MAX_SHOWN_CHARS).to_owned(),
                     real,
-                });
-            }
+                })
+            });
+            self.marks.files.push(id);
         }
     }
 
@@ -164,15 +168,19 @@ impl Collector {
         };
         let sender = email.from_address.as_deref().and_then(domain_of);
         if differs(domain_of(reply).as_deref(), sender.as_deref()) {
-            self.add(Finding::ReplyElsewhere {
+            self.marks.reply = self.add(Finding::ReplyElsewhere {
                 address: crop(reply, MAX_VALUE_CHARS).to_owned(),
             });
         }
     }
 
-    /// One piece of evidence, however many passages it has.
+    /// One piece of evidence, however many passages it has. The model learnt English only, so its
+    /// words say nothing about a text in another language.
     fn known_wording(&mut self, model: &Model, explanation: &Explanation, texts: &[&str]) {
-        if !explanation.flagged.one_percent || !known::words_push_up(model, explanation) {
+        if !explanation.flagged.one_percent
+            || !known::words_push_up(model, explanation)
+            || !language::is_english(texts)
+        {
             return;
         }
         if let Some(id) = self.add(Finding::KnownWording) {
@@ -207,14 +215,17 @@ fn is_same_fact(one: &Finding, other: &Finding) -> bool {
     }
 }
 
-fn link_to_ip(link: &Link) -> Option<Finding> {
+/// Only the links of one strength. If one link to a server hides it and another one shows it, the first
+/// call finds the strong fact, and the second one adds nothing.
+fn link_to_ip(link: &Link, strength: Strength) -> Option<Finding> {
     let target = link.target.as_ref().filter(|target| target.is_ip)?;
     let shown = shown_domain(&link.text)
         .unwrap_or_else(|| crop(link.text.trim(), MAX_SHOWN_CHARS).to_owned());
-    Some(Finding::LinkToIp {
+    let finding = Finding::LinkToIp {
         shown,
         host: target.host.clone(),
-    })
+    };
+    (finding.strength() == strength).then_some(finding)
 }
 
 fn link_with_decoy(link: &Link) -> Option<Finding> {

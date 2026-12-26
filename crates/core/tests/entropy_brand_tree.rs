@@ -1,7 +1,5 @@
-//! The three functions left to write.
-//!
-//! `make to-write` runs these tests. When one function is done, remove the `#[ignore]` of its tests, so
-//! that `make test` keeps an eye on it.
+//! Three small functions that the score depends on: the entropy of a host, a brand in a name, and the
+//! walk down a tree.
 
 use std::fs;
 use std::path::PathBuf;
@@ -21,14 +19,12 @@ fn assert_close(found: f64, expected: f64) {
 // 1. Entropy. The expected values come from Python.
 
 #[test]
-#[ignore = "to write: shannon_entropy"]
 fn entropy_of_one_repeated_letter_is_zero() {
     assert_close(shannon_entropy("aaaa"), 0.0);
     assert_close(shannon_entropy(""), 0.0);
 }
 
 #[test]
-#[ignore = "to write: shannon_entropy"]
 fn entropy_counts_questions() {
     assert_close(shannon_entropy("ab"), 1.0);
     assert_close(shannon_entropy("abcd"), 2.0);
@@ -36,23 +32,43 @@ fn entropy_counts_questions() {
 }
 
 #[test]
-#[ignore = "to write: shannon_entropy"]
 fn entropy_of_real_looking_hosts() {
     assert_close(shannon_entropy("www.paypal.com"), 3.039_148_671_903_070_5);
     assert_close(shannon_entropy("x7f9q2kz.example"), 3.75);
 }
 
 #[test]
-#[ignore = "to write: shannon_entropy"]
 fn entropy_counts_characters_and_not_bytes() {
     // "é" is one character and two bytes. With bytes, this would give 1.52.
     assert_close(shannon_entropy("été"), 0.918_295_834_054_489_6);
 }
 
+/// Hosts and other texts, made up. The answers are those of mailguard, bit for bit on the machine that
+/// wrote them (`scripts/make_address_vectors.py`).
+///
+/// `log2` comes from the system, and two systems may differ in the last bit.
+#[test]
+fn entropy_gives_the_bits_of_python() {
+    let file = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("tests/vectors/addresses/shannon_entropy.json");
+    let cases: Vec<(String, f64)> = serde_json::from_slice(&fs::read(file).unwrap()).unwrap();
+    assert!(cases.len() > 2_000);
+    for (text, expected) in cases {
+        let found = shannon_entropy(&text);
+        if cfg!(target_os = "macos") {
+            // `+ 0.0` turns -0 into 0: they are the same for a tree.
+            let bits = |value: f64| (value + 0.0).to_bits();
+            assert_eq!(bits(found), bits(expected), "{text:?}");
+        } else {
+            let gap = (found - expected).abs();
+            assert!(gap < 1e-14, "{text:?}: {found} and {expected}");
+        }
+    }
+}
+
 // 2. Brand mismatch.
 
 #[test]
-#[ignore = "to write: brand_mismatch"]
 fn a_brand_from_another_domain_is_a_mismatch() {
     assert!(brand_mismatch(
         Some("PayPal Security"),
@@ -63,7 +79,6 @@ fn a_brand_from_another_domain_is_a_mismatch() {
 }
 
 #[test]
-#[ignore = "to write: brand_mismatch"]
 fn a_domain_that_contains_the_brand_is_not() {
     assert!(!brand_mismatch(Some("PayPal Security"), Some("paypal.com")));
     assert!(!brand_mismatch(
@@ -79,7 +94,6 @@ fn a_domain_that_contains_the_brand_is_not() {
 }
 
 #[test]
-#[ignore = "to write: brand_mismatch"]
 fn nothing_to_compare() {
     assert!(!brand_mismatch(Some("Camille"), Some("evil.example")));
     assert!(!brand_mismatch(
@@ -109,7 +123,6 @@ const SMALL: &str = r#"{
 }"#;
 
 #[test]
-#[ignore = "to write: Tree::value"]
 fn a_small_tree() {
     let tree: Tree = serde_json::from_str(SMALL).unwrap();
     assert_close(tree.value(&[1.0, 9.0]), -1.0);
@@ -119,7 +132,6 @@ fn a_small_tree() {
 }
 
 #[test]
-#[ignore = "to write: Tree::value"]
 fn a_tree_that_is_only_a_leaf() {
     let only_leaf = r#"{"feature": [], "threshold": [], "left": [], "right": [], "node_count": [],
         "leaf_value": [0.5], "leaf_count": [10]}"#;
@@ -139,9 +151,8 @@ struct ToyColumns {
     char_columns: (usize, usize),
 }
 
-/// The sum of 40 trees gives the margin that `LightGBM` computed, for each of the made-up emails.
+/// The sum of all the trees gives the margin that `LightGBM` computed, for each of the made-up emails.
 #[test]
-#[ignore = "to write: Tree::value"]
 fn the_trees_of_the_toy_model_give_the_margin_of_python() {
     let toy = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/toy");
     let model: ToyModel =

@@ -9,8 +9,8 @@ use contrejour_core::analyse::report;
 use contrejour_core::email::{Attachment, Email, Header};
 use contrejour_core::evidence::{MAX_PER_KIND, MAX_VALUE_CHARS, browser};
 use contrejour_core::model::Model;
-use contrejour_core::report::{Block, Report};
-use contrejour_core::sheet::{MAX_BLOCKS, MAX_CHARS, MAX_LINE_CHARS};
+use contrejour_core::report::{Block, Details, Report};
+use contrejour_core::sheet::{MAX_BLOCKS, MAX_CHARS, MAX_FILES, MAX_LINE_CHARS};
 use proptest::collection::vec;
 use proptest::option;
 use proptest::prelude::*;
@@ -29,6 +29,20 @@ static MODEL: LazyLock<Model> = LazyLock::new(|| {
 /// Every id on the sheet.
 fn ids_on_sheet(report: &Report) -> Vec<&String> {
     let mut ids: Vec<&String> = report.sheet.from.evidence.iter().collect();
+    ids.extend(
+        report
+            .sheet
+            .reply_to
+            .iter()
+            .filter_map(|it| it.evidence.as_ref()),
+    );
+    ids.extend(
+        report
+            .sheet
+            .files
+            .iter()
+            .filter_map(|it| it.evidence.as_ref()),
+    );
     for block in &report.sheet.blocks {
         match block {
             Block::Image { evidence, .. } => ids.extend(evidence),
@@ -38,6 +52,18 @@ fn ids_on_sheet(report: &Report) -> Vec<&String> {
         }
     }
     ids
+}
+
+fn check_details(details: &Details) {
+    assert!(details.contributions.len() <= 12);
+    for line in &details.contributions {
+        let has_term = ["text:word", "text:letters"].contains(&line.feature.as_str());
+        assert_eq!(line.term.is_some(), has_term, "{line:?}");
+        if let Some(term) = &line.term {
+            // Two words of 80 characters, and the space between them.
+            assert!((1..=161).contains(&term.chars().count()), "{line:?}");
+        }
+    }
 }
 
 fn check(email: &Email) {
@@ -50,7 +76,7 @@ fn check(email: &Email) {
     }
     assert_eq!(found.main.as_ref(), found.evidence.first().map(|it| &it.id));
     assert_eq!(found.fingerprint.len(), 32);
-    assert!(found.details.is_some());
+    check_details(found.details.as_ref().unwrap());
 
     for one in &found.evidence {
         let kind = one.finding.kind();
@@ -68,6 +94,11 @@ fn check(email: &Email) {
     }
 
     let sheet = &found.sheet;
+    assert!(sheet.files.len() <= MAX_FILES);
+    let names = sheet.files.iter().map(|it| &it.name);
+    for value in names.chain(sheet.reply_to.iter().map(|it| &it.address)) {
+        assert!(value.chars().count() <= MAX_VALUE_CHARS);
+    }
     assert!(sheet.blocks.len() <= MAX_BLOCKS);
     let mut chars = 0;
     for block in &sheet.blocks {

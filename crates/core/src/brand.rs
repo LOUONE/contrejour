@@ -1,4 +1,4 @@
-//! Brands in a display name. `brand_mismatch` is still to write.
+//! Brands in a display name.
 
 use std::collections::BTreeSet;
 
@@ -35,9 +35,16 @@ pub fn brands_in(name: &str) -> BTreeSet<&'static str> {
 /// `"PayPal Security"` written from `evil.example` is a mismatch. From `secure-paypal.example` it is
 /// not: this feature stays silent there, and another one looks at the address.
 ///
-/// `name` and `sender_domain` can be missing. `None` is what Python writes `None`, except that the
-/// compiler makes you handle it.
+/// `name` and `sender_domain` can be missing. When a brand is named and the sender is unknown, Python
+/// says mismatch, so we do too.
 #[must_use]
-pub fn brand_mismatch(_name: Option<&str>, _sender_domain: Option<&str>) -> bool {
-    false // TODO: write this function.
+pub fn brand_mismatch(name: Option<&str>, sender_domain: Option<&str>) -> bool {
+    let brands = brands_in(name.unwrap_or(""));
+    // The brands of the list have no hyphen, and `wells-fargo.com` does.
+    let compact: String = sender_domain
+        .unwrap_or("")
+        .chars()
+        .filter(|c| c.is_ascii_lowercase() || c.is_ascii_digit())
+        .collect();
+    !brands.is_empty() && !brands.iter().any(|brand| compact.contains(brand))
 }

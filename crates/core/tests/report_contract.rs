@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 use contrejour_core::analyse::report;
 use contrejour_core::email::{Attachment, Email, Header};
 use contrejour_core::model::Model;
-use contrejour_core::report::{Block, Finding, Level, Report};
+use contrejour_core::report::{Block, Finding, Level, Report, Strength};
 use serde_json::{Value, json};
 
 fn tests_folder() -> PathBuf {
@@ -104,8 +104,8 @@ fn the_file_in_git_is_up_to_date() {
     assert!(
         found == in_git,
         "tests/reports.json is not up to date. First difference: {different:?}.\n\
-         If you changed the core on purpose, or if you just wrote `shannon_entropy` or \
-         `brand_mismatch`, this is normal: run this test again with CONTREJOUR_WRITE_REPORTS=1."
+         If you changed the core on purpose, this is normal: run this test again with \
+         CONTREJOUR_WRITE_REPORTS=1."
     );
     // What Rust wrote, Rust can read.
     let again: BTreeMap<String, Report> = serde_json::from_str(&in_git).unwrap();
@@ -138,29 +138,15 @@ fn kinds_of_typescript() -> BTreeSet<String> {
 #[test]
 fn both_languages_have_the_same_kinds() {
     assert_eq!(kinds_of_rust(), kinds_of_typescript());
-    assert_eq!(kinds_of_rust().len(), 11);
+    let listed = Finding::KINDS.map(str::to_owned);
+    assert_eq!(kinds_of_rust(), BTreeSet::from(listed));
 }
 
 #[test]
 fn one_email_with_every_kind_in_order() {
     let found = report(&every_kind(), &model_that_flags(), b"");
     let kinds: Vec<&str> = found.evidence.iter().map(|it| it.finding.kind()).collect();
-    assert_eq!(
-        kinds,
-        [
-            "brand-mismatch",
-            "link-to-ip",
-            "link-with-decoy",
-            "disguised-file",
-            "link-elsewhere",
-            "unverified-sender",
-            "asks-secrets",
-            "deadline",
-            "reply-elsewhere",
-            "known-wording",
-            "remote-image",
-        ]
-    );
+    assert_eq!(kinds, Finding::KINDS);
     assert_eq!(found.level, Level::Alert);
     assert_eq!(found.main.as_deref(), Some("brand-mismatch-1"));
     assert_eq!(
@@ -196,6 +182,74 @@ fn each_passage_has_its_evidence() {
     let wording = passages(&found, "known-wording-1");
     assert!((1..=6).contains(&wording.len()), "{wording:?}");
     println!("{wording:?}");
+}
+
+/// The words of a French email are not those that the model learnt.
+#[test]
+fn the_wording_of_another_language_is_not_evidence() {
+    let has_wording = |text: &str| {
+        let email = Email {
+            text_body: text.to_owned(),
+            ..Email::default()
+        };
+        let found = report(&email, &model_that_flags(), b"");
+        found
+            .evidence
+            .iter()
+            .any(|it| it.finding == Finding::KnownWording)
+    };
+    let english = "Your account is suspended. Please verify it here, or the bank will close it.";
+    let french =
+        "Votre compte account est suspendu. Merci de le verify ici, ou la banque le ferme.";
+    assert!(has_wording(english));
+    assert!(!has_wording(french));
+}
+
+/// The first piece of the list explains the verdict, so a weak link must not stand before a strong file.
+#[test]
+fn a_link_that_shows_its_address_comes_after_the_strong_facts() {
+    let shown = "<a href='http://198.51.100.23/a'>http://198.51.100.23/a</a>";
+    let hidden = "<a href='http://198.51.100.23/b'>Log in</a>";
+    let ids = |html: &str, attachments: Vec<Attachment>| {
+        let email = Email {
+            html_body: html.to_owned(),
+            attachments,
+            ..Email::default()
+        };
+        let found = report(&email, &toy_model(|_| {}), b"");
+        let ids: Vec<(String, Strength)> = found
+            .evidence
+            .into_iter()
+            .map(|it| (it.id, it.strength))
+            .collect();
+        (found.level, ids)
+    };
+    let strong = |id: &str| (id.to_owned(), Strength::Strong);
+    let weak = |id: &str| (id.to_owned(), Strength::Weak);
+    let file = every_kind().attachments;
+    assert_eq!(
+        ids(shown, vec![]),
+        (Level::Nothing, vec![weak("link-to-ip-1")])
+    );
+    assert_eq!(
+        ids(shown, file),
+        (
+            Level::Doubt,
+            vec![strong("disguised-file-1"), weak("link-to-ip-1")]
+        )
+    );
+    // One server, shown once and hidden once: one fact, and it is strong.
+    assert_eq!(
+        ids(&format!("{shown} {hidden}"), vec![]),
+        (Level::Doubt, vec![strong("link-to-ip-1")])
+    );
+    // Many visible addresses do not push a hidden one out of the list.
+    let many: Vec<String> = (1..10)
+        .map(|n| format!("<a href='//192.0.2.{n}'>192.0.2.{n}</a> "))
+        .collect();
+    let (level, found) = ids(&(many.concat() + hidden), vec![]);
+    assert_eq!((level, found.len()), (Level::Doubt, 5));
+    assert_eq!(found[0], strong("link-to-ip-1"));
 }
 
 /// Under the threshold, the words are not evidence, and a strong fact alone is a doubt.

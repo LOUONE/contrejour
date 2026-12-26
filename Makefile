@@ -10,7 +10,7 @@ WASM_IN := target/wasm32-unknown-unknown/release/contrejour_wasm.wasm
 WASM_DIR := web/src/generated
 WASM_OUT := $(WASM_DIR)/contrejour_wasm_bg.wasm
 
-.PHONY: to-write parity parity-raw measure-core coverage help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web examples setup-e2e e2e e2e-screen e2e-network shots serve serve-lan size text check
+.PHONY: parity-raw measure-core coverage help setup setup-rust setup-web wasm lint lint-rust lint-web format test test-rust test-web build-web examples setup-e2e e2e e2e-screen e2e-network shots serve serve-lan size text check
 
 help:
 	@echo "contrejour, available targets:"
@@ -18,10 +18,8 @@ help:
 	@echo "  wasm     Build the Rust core into $(WASM_DIR)"
 	@echo "  lint     Check format and lints, Rust then web"
 	@echo "  format   Fix the format"
-	@echo "  test     Run all tests"
-	@echo \"  to-write  Run the tests of the three functions left to write"
-	@echo "  parity   Compare Rust and Python with the real model, in artifact/ (not in git)"
-	@echo "  parity-raw  Compare them on the raw validation emails of mailguard, and print totals"
+	@echo "  test     Run all tests, and compare Rust with Python on the toy model and on the real one"
+	@echo "  parity-raw  Compare Rust with Python on the raw validation emails of mailguard, and print totals"
 	@echo "  measure-core  Count the levels and the evidence on the same emails, and write docs/reports/core.md"
 	@echo "  coverage  Count the lines of the core that its tests run (needs rustup component add llvm-tools)"
 	@echo "  setup-e2e  Download the three test browsers into web/node_modules"
@@ -56,14 +54,7 @@ test: test-rust test-web
 test-rust:
 	cargo test --locked --workspace
 
-to-write:
-	cargo test --locked -p contrejour-core --test to_write -- --ignored
-
-# The same tests as `make test`, on the real model instead of the toy one.
-parity:
-	CONTREJOUR_ARTIFACT=$(CURDIR)/artifact cargo test --locked --release -p contrejour-core
-
-# Totals only, on the validation rows of mailguard. It reads real emails, so they are on one machine only.
+# Totals only, on the validation rows of mailguard. It reads real emails, which stay on one machine.
 parity-raw:
 	cargo build --locked --release -p contrejour-cli
 	cd $(MAILGUARD) && MAILGUARD_DATA_DIR=$(HOME)/mailguard-data uv run python $(CURDIR)/scripts/parity_raw.py
