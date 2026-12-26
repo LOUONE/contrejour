@@ -198,6 +198,27 @@ fn each_passage_has_its_evidence() {
     println!("{wording:?}");
 }
 
+/// The words of a French email are not those that the model learnt.
+#[test]
+fn the_wording_of_another_language_is_not_evidence() {
+    let has_wording = |text: &str| {
+        let email = Email {
+            text_body: text.to_owned(),
+            ..Email::default()
+        };
+        let found = report(&email, &model_that_flags(), b"");
+        found
+            .evidence
+            .iter()
+            .any(|it| it.finding == Finding::KnownWording)
+    };
+    let english = "Your account is suspended. Please verify it here, or the bank will close it.";
+    let french =
+        "Votre compte account est suspendu. Merci de le verify ici, ou la banque le ferme.";
+    assert!(has_wording(english));
+    assert!(!has_wording(french));
+}
+
 /// The first piece of the list explains the verdict, so a weak link must not stand before a strong file.
 #[test]
 fn a_link_that_shows_its_address_comes_after_the_strong_facts() {

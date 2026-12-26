@@ -78,7 +78,7 @@ Left out, because mailguard could not score them: 0.
 | over 1%, by the last digits only | 10 of 622 (1.61%) | 0 of 1206 (0.00%) | 0 of 285 (0.00%) | 0 of 300 (0.00%) | 0 of 41 (0.00%) |
 | score over 0.1% | 0 of 622 (0.00%) | 1184 of 1206 (98.18%) | 11 of 285 (3.86%) | 115 of 300 (38.33%) | 36 of 41 (87.80%) |
 | over 1%, and no evidence that counts | 5 of 622 (0.80%) | 518 of 1206 (42.95%) | 14 of 285 (4.91%) | 193 of 300 (64.33%) | 31 of 41 (75.61%) |
-| over 1%, and no evidence at all | 3 of 622 (0.48%) | 62 of 1206 (5.14%) | 4 of 285 (1.40%) | 135 of 300 (45.00%) | 22 of 41 (53.66%) |
+| over 1%, and no evidence at all | 3 of 622 (0.48%) | 101 of 1206 (8.37%) | 9 of 285 (3.16%) | 160 of 300 (53.33%) | 28 of 41 (68.29%) |
 | under 1%, and a strong piece | 0 of 622 (0.00%) | 1 of 1206 (0.08%) | 38 of 285 (13.33%) | 0 of 300 (0.00%) | 0 of 41 (0.00%) |
 | at least one strong piece | 0 of 622 (0.00%) | 373 of 1206 (30.93%) | 41 of 285 (14.39%) | 0 of 300 (0.00%) | 5 of 41 (12.20%) |
 
@@ -95,7 +95,7 @@ Left out, because mailguard could not score them: 0.
 | asks-secrets | 1 of 622 (0.16%) | 45 of 1206 (3.73%) | 1 of 285 (0.35%) | 0 of 300 (0.00%) | 4 of 41 (9.76%) |
 | deadline | 1 of 622 (0.16%) | 76 of 1206 (6.30%) | 17 of 285 (5.96%) | 0 of 300 (0.00%) | 4 of 41 (9.76%) |
 | reply-elsewhere | 95 of 622 (15.27%) | 61 of 1206 (5.06%) | 35 of 285 (12.28%) | 0 of 300 (0.00%) | 2 of 41 (4.88%) |
-| known-wording | 0 of 622 (0.00%) | 1099 of 1206 (91.13%) | 10 of 285 (3.51%) | 58 of 300 (19.33%) | 14 of 41 (34.15%) |
+| known-wording | 0 of 622 (0.00%) | 970 of 1206 (80.43%) | 4 of 285 (1.40%) | 33 of 300 (11.00%) | 7 of 41 (17.07%) |
 | remote-image | 31 of 622 (4.98%) | 639 of 1206 (52.99%) | 53 of 285 (18.60%) | 0 of 300 (0.00%) | 1 of 41 (2.44%) |
 
 ## The links to an IP address

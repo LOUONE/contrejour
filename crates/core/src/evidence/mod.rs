@@ -7,6 +7,7 @@ mod brands;
 pub mod browser;
 mod files;
 mod known;
+mod language;
 mod wording;
 
 use std::collections::HashMap;
@@ -168,9 +169,13 @@ impl Collector {
         }
     }
 
-    /// One piece of evidence, however many passages it has.
+    /// One piece of evidence, however many passages it has. The model learnt English only, so its
+    /// words say nothing about a text in another language.
     fn known_wording(&mut self, model: &Model, explanation: &Explanation, texts: &[&str]) {
-        if !explanation.flagged.one_percent || !known::words_push_up(model, explanation) {
+        if !explanation.flagged.one_percent
+            || !known::words_push_up(model, explanation)
+            || !language::is_english(texts)
+        {
             return;
         }
         if let Some(id) = self.add(Finding::KnownWording) {
