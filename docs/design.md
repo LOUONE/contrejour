@@ -1,8 +1,8 @@
 # Behaviour of the main screen
 
-[`DESIGN.md`](../DESIGN.md) decides how the screen looks. `BRIEF.md` section 6 gives the intent. This
-page keeps the decisions about behaviour. The interface shows a `Report` (`web/src/report.ts`), which the
-core writes. The reports of the examples are in git, so the page opens before the core has loaded.
+[`DESIGN.md`](../DESIGN.md) decides how the screen looks. This page keeps the decisions about behaviour.
+The interface shows a `Report` (`web/src/report.ts`), which the core writes. The reports of the examples
+are in git, so the page opens before the core has loaded.
 
 ## The truth between the lines
 

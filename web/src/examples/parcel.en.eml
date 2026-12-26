@@ -1,12 +1,12 @@
-Return-Path: <avis@suivi-livraison.example>
-Received: from mail.suivi-livraison.example (mail.suivi-livraison.example [198.51.100.87])
+Return-Path: <notice@track-parcel.example>
+Received: from mail.track-parcel.example (mail.track-parcel.example [198.51.100.87])
 	by mx.home.example with ESMTP id 6Wm3c75H; Thu, 14 Jan 2027 16:20:11 +0100
-Authentication-Results: mx.home.example; spf=pass smtp.mailfrom=suivi-livraison.example; dkim=none; dmarc=none
+Authentication-Results: mx.home.example; spf=pass smtp.mailfrom=track-parcel.example; dkim=none; dmarc=none
 Date: Thu, 14 Jan 2027 16:20:08 +0100
-From: Parcel Tracking <avis@suivi-livraison.example>
+From: Parcel Tracking <notice@track-parcel.example>
 To: robin@home.example
 Subject: Your parcel is waiting at the depot
-Message-ID: <20270114152008.a81f@suivi-livraison.example>
+Message-ID: <20270114152008.a81f@track-parcel.example>
 MIME-Version: 1.0
 Content-Type: multipart/alternative; boundary="b1"
 
@@ -18,7 +18,7 @@ Hello,
 
 Your parcel could not be delivered today. Please choose a new time slot and pay the £1.90 fee within 48 hours, or it will be sent back.
 
-www.suivi-livraison.example/creneau
+www.track-parcel.example/slot
 
 The delivery team
 
@@ -31,7 +31,7 @@ Content-Transfer-Encoding: 8bit
 <body>
 <p>Hello,</p>
 <p>Your parcel could not be delivered today. Please choose a new time slot and pay the £1.90 fee <b>within 48 hours</b>, or it will be sent back.</p>
-<p><a href="https://r.paiement-colis.example/a81f">www.suivi-livraison.example/creneau</a></p>
+<p><a href="https://r.parcel-fee.example/a81f">www.track-parcel.example/slot</a></p>
 <p>The delivery team</p>
 </body>
 </html>

@@ -592,8 +592,8 @@
           "strength": "weak",
           "finding": {
             "kind": "link-elsewhere",
-            "shown": "suivi-livraison.example",
-            "host": "r.paiement-colis.example"
+            "shown": "track-parcel.example",
+            "host": "r.parcel-fee.example"
           }
         },
         {
@@ -603,12 +603,19 @@
             "kind": "deadline",
             "hours": 48
           }
+        },
+        {
+          "id": "known-wording-1",
+          "strength": "weak",
+          "finding": {
+            "kind": "known-wording"
+          }
         }
       ],
       "sheet": {
         "from": {
           "name": "Parcel Tracking",
-          "host": "suivi-livraison.example"
+          "host": "track-parcel.example"
         },
         "subject": "Your parcel is waiting at the depot",
         "date": "2027-01-14T16:20:08+01:00",
@@ -625,7 +632,32 @@
             "type": "paragraph",
             "segments": [
               {
-                "text": "Your parcel could not be delivered today. Please choose a new time slot and pay the £1.90 fee "
+                "text": "Your parcel",
+                "evidence": "known-wording-1"
+              },
+              {
+                "text": " could not be "
+              },
+              {
+                "text": "delivered",
+                "evidence": "known-wording-1"
+              },
+              {
+                "text": " today. "
+              },
+              {
+                "text": "Please",
+                "evidence": "known-wording-1"
+              },
+              {
+                "text": " choose a new time slot and "
+              },
+              {
+                "text": "pay",
+                "evidence": "known-wording-1"
+              },
+              {
+                "text": " the £1.90 fee "
               },
               {
                 "text": "within 48 hours",
@@ -640,8 +672,8 @@
             "type": "paragraph",
             "segments": [
               {
-                "text": "www.suivi-livraison.example/creneau",
-                "leadsTo": "r.paiement-colis.example",
+                "text": "www.track-parcel.example/slot",
+                "leadsTo": "r.parcel-fee.example",
                 "evidence": "link-elsewhere-1"
               }
             ]
@@ -650,69 +682,73 @@
             "type": "paragraph",
             "segments": [
               {
-                "text": "The delivery team"
+                "text": "The "
+              },
+              {
+                "text": "delivery team",
+                "evidence": "known-wording-1"
               }
             ]
           }
         ]
       },
-      "fingerprint": "c8f547788c77d133080e5058a6d6bb68",
+      "fingerprint": "7407a31e26367a6f4487646c82499ef0",
       "details": {
-        "score": 0.970464,
-        "margin": 4.709308,
+        "score": 0.890278,
+        "margin": 2.811142,
         "contributions": [
           {
-            "feature": "urls__url_max_host_entropy",
-            "value": 1.37116
-          },
-          {
             "feature": "urls__url_anchor_mismatches",
-            "value": 0.972688
+            "value": 1.03972
           },
           {
             "feature": "text:link",
-            "value": -0.943386
+            "value": -0.760361
           },
           {
             "feature": "lexicon__body_credential_cues",
-            "value": -0.55375
+            "value": -0.612813
+          },
+          {
+            "feature": "urls__url_max_host_entropy",
+            "value": -0.521668
           },
           {
             "feature": "lexicon__subject_credential_cues",
-            "value": -0.488123
+            "value": -0.514046
           },
           {
             "feature": "urls__url_keyword_hits",
-            "value": -0.484974
-          },
-          {
-            "feature": "text:letters",
-            "term": "de",
-            "value": 0.372634
-          },
-          {
-            "feature": "text:letters",
-            "term": "a",
-            "value": -0.323244
+            "value": -0.50322
           },
           {
             "feature": "text:letters",
             "term": "pay",
-            "value": 0.320724
-          },
-          {
-            "feature": "headers__hdr_return_path_mismatch",
-            "value": 0.266337
+            "value": 0.458504
           },
           {
             "feature": "text:letters",
-            "term": "me",
-            "value": -0.264082
+            "term": "de",
+            "value": 0.391535
+          },
+          {
+            "feature": "text:letters",
+            "term": "a",
+            "value": -0.366236
           },
           {
             "feature": "text:letters",
             "term": "team",
-            "value": 0.262012
+            "value": 0.358686
+          },
+          {
+            "feature": "headers__hdr_return_path_mismatch",
+            "value": 0.307853
+          },
+          {
+            "feature": "text:letters",
+            "term": "me",
+            "value": -0.268164
           }
         ]
       }
