@@ -6,7 +6,8 @@
   --watermark: 76px;
 
   position: relative;
-  min-height: 100%;
+  /* On a shorter sheet, the handle of the sun would have no place away from the light button. */
+  min-height: 300px;
   padding: 24px var(--sheet-inset-narrow) var(--watermark);
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -71,6 +72,12 @@
   font-size: 16px;
   font-weight: 650;
   line-height: 1.4;
+}
+
+/* It goes to the next line in one piece, and only breaks when it is longer than a line. */
+.truth code {
+  display: inline-block;
+  max-width: 100%;
 }
 
 .front .truth {
@@ -205,11 +212,6 @@
 
 .lit .image[data-strength="weak"] {
   outline-color: var(--truth-weak);
-}
-
-/* An empty sheet, after a failure. */
-.blank {
-  min-height: 300px;
 }
 
 /* With everything lit, the sun no longer points at the chosen passage. */

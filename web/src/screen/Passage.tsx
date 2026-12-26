@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Strength } from '../report.ts';
-import { visible } from './visible.ts';
+import { Address } from './Address.tsx';
 
 /** What the passages of one copy of the sheet need to know. */
 export type Passages = {
@@ -60,7 +60,7 @@ type TruthProps = {
 export function Truth({ passages, label, host, evidence, strength }: TruthProps) {
   const text = (
     <>
-      {label} <code>{visible(host)}</code>
+      {label} <Address>{host}</Address>
     </>
   );
   return (
