@@ -2,7 +2,7 @@
 
 import { readFileSync } from 'node:fs';
 import { examples } from '../src/examples.ts';
-import type { Report } from '../src/report.ts';
+import type { Evidence, Report } from '../src/report.ts';
 import type { FailureReason } from '../src/worker/messages.ts';
 import type { TestFile } from './screen.ts';
 
@@ -49,11 +49,6 @@ export const emails = {
     [...HEADERS, 'Subject: A very long story'],
     'One more sentence of this story. '.repeat(900),
   ),
-  oneClue: eml(
-    'one-clue.eml',
-    [...HEADERS, 'Subject: Photos of the garden', HTML],
-    '<p>Hello,</p><p>Here are the photos of the garden.</p><img src="https://img.garden.example/a.png">',
-  ),
   longSubject: eml(
     `${'a-very-long-file-name-'.repeat(8)}final.eml`,
     [...HEADERS, `Subject: ${'Minutes of the meeting about the garden and the fence '.repeat(4)}`],
@@ -77,7 +72,7 @@ export const emails = {
       '',
       'The invoice is attached.',
       attachment('invoice.pdf.exe'),
-      attachment('plan.pdf'),
+      attachment(`plan-of-the-garden-${'version-'.repeat(8)}final.pdf`),
       '--b--',
       '',
     ].join('\r\n'),
@@ -113,32 +108,30 @@ export const notEmails: (TestFile & { reason: FailureReason })[] = [
   },
 ];
 
-/** The core does not send `replyTo` and `files` yet, so this report is written by hand. */
-export const replyAndFiles: Report = {
-  ...examples.fr.colleague,
-  level: 'doubt',
-  main: 'disguised-file-1',
-  evidence: [
-    {
-      id: 'disguised-file-1',
-      strength: 'strong',
-      finding: { kind: 'disguised-file', name: 'facture.pdf.exe', shown: 'pdf', real: 'exe' },
+const image = (id: string): Evidence => ({
+  id,
+  strength: 'weak',
+  finding: { kind: 'remote-image', host: `${id}.garden.example` },
+});
+
+/** Weak clues and the level `nothing`, whatever the threshold of the model is. */
+export const weakClues = (count: number): Report => {
+  const evidence = Array.from({ length: count }, (_, i) => image(`image-${i + 1}`));
+  return {
+    ...examples.fr.colleague,
+    level: 'nothing',
+    main: evidence[0]?.id ?? null,
+    evidence,
+    sheet: {
+      ...examples.fr.colleague.sheet,
+      blocks: [
+        ...examples.fr.colleague.sheet.blocks,
+        ...evidence.map(({ id }) => ({
+          type: 'image' as const,
+          host: `${id}.garden.example`,
+          evidence: id,
+        })),
+      ],
     },
-    {
-      id: 'reply-elsewhere-1',
-      strength: 'weak',
-      finding: { kind: 'reply-elsewhere', address: 'camille.rey.atelier@courrier.example' },
-    },
-  ],
-  sheet: {
-    ...examples.fr.colleague.sheet,
-    replyTo: {
-      address: 'camille.rey.atelier@courrier.example',
-      evidence: 'reply-elsewhere-1',
-    },
-    files: [
-      { name: 'facture.pdf.exe', evidence: 'disguised-file-1' },
-      { name: `plan-du-jardin-${'version-'.repeat(8)}finale.pdf` },
-    ],
-  },
+  };
 };

@@ -4,7 +4,7 @@ import { TIMEOUT_MS } from '../src/analyser.ts';
 import { examples } from '../src/examples.ts';
 import { type Language, translations } from '../src/i18n.ts';
 import type { FailureReason } from '../src/worker/messages.ts';
-import { emails, example, notEmails, plain, replyAndFiles } from './files.ts';
+import { emails, example, notEmails, plain, weakClues } from './files.ts';
 import {
   ARRIVES,
   dropFiles,
@@ -250,16 +250,17 @@ test('a quick file does not say that it is being read', async ({ page, open }) =
   expect(seen).not.toContain(fr.reading);
 });
 
-test('weak clues only are not called nothing', async ({ page, open }) => {
-  await open();
-  await openFile(page, emails.oneClue);
-  await expect(page.getByTestId('verdict')).toHaveAttribute('data-level', 'nothing');
-  await expect(title(page).locator('.for-screen-readers')).toHaveText(fr.fewClues.title);
-  await expect(page.getByText(fr.fewClues.why(1))).toBeVisible();
-  await expect(evidence(page)).toHaveCount(1);
-  await openFile(page, emails.onlyImages);
-  await expect(page.getByText(fr.fewClues.why(2))).toBeVisible();
-});
+for (const count of [1, 2]) {
+  test(`weak clues only are not called nothing: ${count}`, async ({ page, open }) => {
+    await pretendWorker(page, { type: 'done', report: weakClues(count), ms: 1, requests: 0 });
+    await open();
+    await openFile(page, plain('Hello'));
+    await expect(page.getByTestId('verdict')).toHaveAttribute('data-level', 'nothing');
+    await expect(title(page).locator('.for-screen-readers')).toHaveText(fr.fewClues.title);
+    await expect(page.getByText(fr.fewClues.why(count))).toBeVisible();
+    await expect(evidence(page)).toHaveCount(count);
+  });
+}
 
 test('what the sheet says about an unusual email', async ({ page, open }) => {
   await open();
@@ -277,14 +278,13 @@ test('what the sheet says about an unusual email', async ({ page, open }) => {
 });
 
 test('the light shows where a reply goes, and what a file is', async ({ page, open }) => {
-  await pretendWorker(page, { type: 'done', report: replyAndFiles, ms: 1, requests: 0 });
   await withoutMotion(page);
   await open();
-  await openFile(page, plain('Hello'));
-  await expect(evidence(page)).toHaveCount(2);
+  await openFile(page, emails.replyAndFiles);
+  await expect(evidence(page).first()).toContainText('invoice.pdf.exe');
   await expectLightOn(page, spot(page, 'disguised-file-1'));
   await expect(spot(page, 'disguised-file-1')).toHaveText('en fait un programme .exe');
-  await evidence(page).nth(1).click();
+  await evidence(page).filter({ hasText: 'camille.rey.atelier@post.example' }).click();
   await expectLightOn(page, spot(page, 'reply-elsewhere-1'));
   await expect(spot(page, 'reply-elsewhere-1')).toContainText(fr.replyGoesTo);
   await expectNoViolation(page, 'reply and files');

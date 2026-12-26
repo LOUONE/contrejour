@@ -15,7 +15,7 @@ import {
 } from '@playwright/test';
 import { startServer } from '../server/serve.ts';
 import { type Language, translations } from '../src/i18n.ts';
-import { emails, example, notEmails, plain, replyAndFiles } from './files.ts';
+import { emails, example, notEmails, plain, weakClues } from './files.ts';
 import { dropFiles, openFile, pretendWorker } from './screen.ts';
 
 const SHOTS = resolve(import.meta.dirname, '../shots');
@@ -108,9 +108,9 @@ const STATES: Record<string, State> = {
       { open: (page: Page) => openFile(page, file) },
     ]),
   ),
-  replyAndFiles: {
+  weakClues: {
     before: (page) =>
-      pretendWorker(page, { type: 'done', report: replyAndFiles, ms: 1, requests: 0 }),
+      pretendWorker(page, { type: 'done', report: weakClues(1), ms: 1, requests: 0 }),
     open: (page) => openFile(page, plain('Hello')),
   },
   notAnEmail: {
