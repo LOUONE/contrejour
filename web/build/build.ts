@@ -8,7 +8,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path';
 import { Script } from 'node:vm';
 import { build } from 'vite';
-import { dataBlock, fill, inlineScript, inlineStyle } from './page.ts';
+import { dataBlock, fill, inlineScript, inlineStyle, notice } from './page.ts';
 import { outputConfig } from './vercel.ts';
 
 const WEB = resolve(import.meta.dirname, '..');
@@ -46,6 +46,21 @@ async function bundle(entry: string): Promise<{ code: string; css: string }> {
   return { code, css };
 }
 
+const licenceOf = (name: string) =>
+  `${name}\n\n${readFileSync(resolve(WEB, 'node_modules', name, 'LICENSE'), 'utf8').trim()}`;
+
+const LICENCES = [
+  'Contrejour, MIT licence, Louis Forrer. This file also contains:',
+  ...[
+    '@fontsource-variable/schibsted-grotesk',
+    '@fontsource-variable/atkinson-hyperlegible-mono',
+    'react',
+    'react-dom',
+  ].map(licenceOf),
+  'The Public Suffix List, https://publicsuffix.org, Mozilla Public License 2.0',
+  'Rust crates under the MIT licence, listed in Cargo.lock',
+].join('\n\n----\n\n');
+
 const [app, engine] = await Promise.all([bundle('src/main.tsx'), bundle('src/worker/worker.ts')]);
 const template = readFileSync(resolve(WEB, 'index.html'), 'utf8');
 const html = fill(template.replaceAll('%SITE_URL%', SITE_URL), {
@@ -56,6 +71,7 @@ const html = fill(template.replaceAll('%SITE_URL%', SITE_URL), {
     dataBlock('model', readFileSync(resolve(ARTIFACT, 'model.json'), 'utf8')),
     dataBlock('vocabulary', readFileSync(resolve(ARTIFACT, 'vocab.bin'), 'base64')),
   ].join('\n'),
+  licences: notice(LICENCES),
 });
 // Outside a string, the escapes of page.ts would break the code. This compiles it without running it.
 for (const code of [inlineScript(app.code), dataBlock('engine', engine.code)]) {

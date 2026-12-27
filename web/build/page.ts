@@ -38,6 +38,12 @@ export function dataBlock(id: Block, text: string): string {
 const blockPattern = (id: Block) =>
   new RegExp(`<script [^>]*id="${id}"[^>]*>([\\s\\S]*?)</script>`);
 
+/** The licences of the fonts and of the libraries, which must travel with them. */
+export function notice(text: string): string {
+  if (/--!?>/.test(text)) throw new Error('The licences would end their comment early.');
+  return `<!--\n${text.replaceAll('\r', '').trim()}\n-->`;
+}
+
 /** Puts the parts in place of the comments of index.html, and removes the other comments. */
 export function fill(template: string, parts: Record<string, string>): string {
   const used = new Set<string>();

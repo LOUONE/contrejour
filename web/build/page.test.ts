@@ -1,6 +1,14 @@
 import { describe, expect, test } from 'vitest';
 import { CSP, headersFor } from './headers.ts';
-import { changeBlock, dataBlock, fill, inlineScript, inlineStyle, readBlock } from './page.ts';
+import {
+  changeBlock,
+  dataBlock,
+  fill,
+  inlineScript,
+  inlineStyle,
+  notice,
+  readBlock,
+} from './page.ts';
 
 const HOSTILE = '"</script><!--<script>$&"';
 
@@ -34,6 +42,11 @@ test('a block says its length, and can be changed', () => {
 test('the template gets each part once, and loses its other comments', () => {
   expect(fill('a<!-- style -->b<!-- a note -->c', { style: '$&' })).toBe('a$&bc');
   expect(() => fill('a', { style: '' })).toThrow('style');
+});
+
+test('the licences stay in one comment', () => {
+  expect(notice(' MIT\r\n----\n')).toBe('<!--\nMIT\n----\n-->');
+  expect(() => notice('a --> b')).toThrow('early');
 });
 
 describe('the CSP', () => {

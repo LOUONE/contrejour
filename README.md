@@ -95,4 +95,9 @@ The model learnt from the phishing corpus of [Jose Nazario](https://monkey.org/~
 and the [SpamAssassin public corpus](https://spamassassin.apache.org/old/publiccorpus/). No message from
 them is in this repository.
 
+The fonts are [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk) and
+[Atkinson Hyperlegible Mono](https://github.com/googlefonts/atkinson-hyperlegible-next-mono), under the
+SIL Open Font License. The names of domains come from the
+[Public Suffix List](https://publicsuffix.org) (MPL 2.0). Their licences are at the end of the page.
+
 MIT licence. Louis Forrer, 2026.
