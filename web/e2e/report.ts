@@ -1,21 +1,22 @@
 // Writes docs/reports/zero-network.md from what the tests measured. Never edit that file by hand.
 
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 import type { Reporter, TestCase, TestResult } from '@playwright/test/reporter';
+import { CSP, headersFor } from '../build/headers.ts';
 import { attempts, type Place } from './attempts.ts';
-import type { BrowserName, Variant } from './expected.ts';
+import type { BrowserName } from './expected.ts';
 import type { Result, Target } from './run-attempts.ts';
-import { buildStrictVariant, DIST } from './strict-variant/build.ts';
 
 const REPORT = resolve(import.meta.dirname, '../../docs/reports/zero-network.md');
+const PAGE = resolve(import.meta.dirname, '../dist/index.html');
 const BROWSERS: BrowserName[] = ['chromium', 'firefox', 'webkit'];
 const TITLES = { chromium: 'Chromium', firefox: 'Firefox', webkit: 'WebKit' };
 const NAMES = [...new Set(attempts.map(({ name }) => name))];
 
-type Normal = { browser: BrowserName; variant: Variant; mode: string; received: number };
-type Run = { browser: BrowserName; variant: Variant; version: string; results: Result[] };
+type Normal = { browser: BrowserName; mode: string; received: number };
+type Run = { browser: BrowserName; version: string; results: Result[] };
 
 function table(header: string[], rows: (string | number)[][]): string {
   const line = (cells: (string | number)[]) => `| ${cells.join(' | ')} |`;
@@ -43,8 +44,8 @@ export default class ZeroNetworkReport implements Reporter {
   }
 
   onEnd(): void {
-    // Three browsers, two variants, and for normal use online and offline.
-    if (this.#runs.length !== 6 || this.#normal.length !== 12) {
+    // Three browsers, and for normal use online and offline.
+    if (this.#runs.length !== 3 || this.#normal.length !== 6) {
       console.log('The run is not complete, so the report is not written.');
       return;
     }
@@ -53,8 +54,8 @@ export default class ZeroNetworkReport implements Reporter {
     console.log(`Wrote ${REPORT}`);
   }
 
-  #run(browser: BrowserName, variant: Variant): Run | undefined {
-    return this.#runs.find((run) => run.browser === browser && run.variant === variant);
+  #run(browser: BrowserName): Run | undefined {
+    return this.#runs.find((run) => run.browser === browser);
   }
 
   #allAttempts(target: Target): string {
@@ -62,7 +63,7 @@ export default class ZeroNetworkReport implements Reporter {
       name,
       ...BROWSERS.flatMap((browser) =>
         (['page', 'worker'] as const).map((place) =>
-          verdict(this.#run(browser, 'current'), name, place, target),
+          verdict(this.#run(browser), name, place, target),
         ),
       ),
     ]).filter((row) => row.slice(1).some((cell) => cell !== '-'));
@@ -73,81 +74,50 @@ export default class ZeroNetworkReport implements Reporter {
     return table(['Attempt', ...columns], rows);
   }
 
-  #strictLeaks(): string {
-    const rows = (['other', 'own'] as const).flatMap((target) =>
-      (['page', 'worker'] as const).flatMap((place) =>
-        NAMES.map((name) => [
-          name,
-          target === 'other' ? 'another server' : 'our own site',
-          place,
-          ...BROWSERS.map((browser) => verdict(this.#run(browser, 'strict'), name, place, target)),
-        ]).filter((row) => row.includes('**LEAKS**')),
-      ),
-    );
-    return table(['Attempt', 'To', 'From', ...BROWSERS.map((name) => TITLES[name])], rows);
-  }
-
   #counts(): string {
-    const variants: Variant[] = ['current', 'strict'];
-    const rows = variants.flatMap((variant) =>
-      BROWSERS.map((browser) => {
-        const results = this.#run(browser, variant)?.results ?? [];
-        const count = (wanted: string) => results.filter((one) => one.verdict === wanted).length;
-        const cells = [count('LEAKS'), count('blocked'), count('not proven')];
-        return [variant, TITLES[browser], ...cells];
-      }),
-    );
-    return table(['CSP', 'Browser', 'LEAKS', 'blocked', 'not proven'], rows);
+    const rows = BROWSERS.map((browser) => {
+      const results = this.#run(browser)?.results ?? [];
+      const count = (wanted: string) => results.filter((one) => one.verdict === wanted).length;
+      return [TITLES[browser], count('LEAKS'), count('blocked'), count('not proven')];
+    });
+    return table(['Browser', 'LEAKS', 'blocked', 'not proven'], rows);
   }
 
   #normalUse(): string {
     const rows = BROWSERS.map((browser) => [
       TITLES[browser],
-      ...(['current', 'strict'] as const).flatMap((variant) =>
-        ['online', 'offline'].map(
-          (mode) =>
-            this.#normal.find(
-              (one) => one.browser === browser && one.variant === variant && one.mode === mode,
-            )?.received ?? '-',
-        ),
+      ...['online', 'offline'].map(
+        (mode) =>
+          this.#normal.find((one) => one.browser === browser && one.mode === mode)?.received ?? '-',
       ),
     ]);
-    const columns = ['current, online', 'current, offline', 'strict, online', 'strict, offline'];
-    return table(['Browser', ...columns], rows);
+    return table(['Browser', 'online', 'offline'], rows);
   }
 
   #sizes(): string {
-    const files = readdirSync(DIST, { recursive: true, withFileTypes: true })
-      .filter((entry) => entry.isFile())
-      .map((entry) => readFileSync(resolve(entry.parentPath, entry.name)));
-    const row = (name: string, contents: Buffer[]) => {
-      const total = (size: (content: Buffer) => number) =>
-        contents.reduce((sum, content) => sum + size(content), 0);
-      return [
-        name,
-        contents.length,
-        total((content) => content.length),
-        total((content) => gzipSync(content, { level: 9 }).length),
-        total((content) => brotliCompressSync(content).length),
-      ];
-    };
-    return table(
-      ['Build', 'Files', 'Raw', 'gzip', 'brotli'],
-      [row('current', files), row('strict', [Buffer.from(buildStrictVariant(DIST).html)])],
-    );
+    const page = readFileSync(PAGE);
+    const gzip = gzipSync(page, { level: 9 }).length;
+    return table(['Raw', 'gzip', 'brotli'], [[page.length, gzip, brotliCompressSync(page).length]]);
   }
 
   #text(): string {
-    const versions = BROWSERS.map((name) => [
-      TITLES[name],
-      this.#run(name, 'current')?.version ?? '-',
-    ]);
+    const versions = BROWSERS.map((name) => [TITLES[name], this.#run(name)?.version ?? '-']);
+    const policy = headersFor(readFileSync(PAGE, 'utf8'))[CSP] ?? '';
     return `# What can leave the page
 
 Written by \`make e2e\` on ${new Date().toISOString().slice(0, 10)}. Do not edit it by hand.
 
-The page under test is the prototype of phase 0, from \`web/dist-prototype\`, served with the headers of
-\`vercel.json\`. It is not the page that we deploy.
+Contrejour promises that an email never leaves the device. This report checks how far that is true.
+
+The page under test is the one that we deploy: one HTML file, \`web/dist/index.html\`, with the same
+headers. Its Content Security Policy (CSP) is the list of what the browser lets it load:
+
+\`\`\`
+${policy.replaceAll('; ', ';\n')}
+\`\`\`
+
+The script and the style are inside the page, and each one is allowed by the hash of its content. The
+code of the worker is inside too. So no address of our own site is allowed, not even for a script.
 
 ${table(['Browser', 'Version'], versions)}
 
@@ -169,10 +139,20 @@ The list of attempts is not complete. It is the list of the ways we thought of.
 
 ## Normal use
 
-Requests, connections and packets received after the page said it was ready, while it read the
-example and then a file.
+Requests, connections and packets received once the core was ready, while the page showed an example
+and then opened a file.
 
 ${this.#normalUse()}
+
+## The result in numbers
+
+Number of attempts for each result. The next two sections show them one by one.
+
+${this.#counts()}
+
+Three ways out remain, and no CSP closes them today: the page can go to another address, it can use
+WebRTC, and it can ask the browser to connect to a server early. Hostile code would need to be in our page
+to use them. None of them works from the worker, where the email is read.
 
 ## Attempts to reach another server
 
@@ -183,23 +163,14 @@ ${this.#allAttempts('other')}
 
 ## Attempts to reach our own site
 
-The data would end up in the logs of our host. The CSP allows \`'self'\` for scripts, styles, fonts,
-workers and the manifest, and it does not look at the query string.
+The data would end up in the logs of our host. A CSP does not look at the query string, so a policy that
+allows our own site would let these pass. Ours does not.
 
 ${this.#allAttempts('own')}
 
-## A stricter CSP, as an experiment
+## Size of the page
 
-The same app in one HTML file. Scripts and styles are allowed by their hash, the worker starts from a
-\`blob:\` URL, and \`'self'\` is gone. It is not what we deploy. These are the leaks that remain:
-
-${this.#strictLeaks()}
-
-Number of attempts for each result:
-
-${this.#counts()}
-
-Size in bytes:
+In bytes:
 
 ${this.#sizes()}
 `;

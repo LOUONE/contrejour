@@ -42,6 +42,8 @@ const HALF_HANDLE = 28;
 const REACH = 97;
 /** The light button is fixed at the bottom of a phone. The handle stays above it. */
 const BOTTOM_BUTTON = 76;
+/** At the end of the sheet, the button covers this much of it. */
+const BUTTON_ON_EDGE = 30;
 
 const moveTo = (element: HTMLElement, { x, y }: Point) => {
   element.style.transform = `translate3d(${x}px, ${y}px, 0)`;
@@ -129,17 +131,16 @@ export class Lamp {
     this.#goHome(evidence, GLIDE);
   }
 
-  /** The passage of this evidence, or else the first line that only the light shows. */
-  spot(evidence: string | null): Element | null {
+  /** The passage of this evidence, or else the first line that only the light shows, or the sheet. */
+  spot(evidence: string | null): Element {
     const { sheet } = this.#parts;
     const own = evidence && sheet.querySelector(`[data-spot="${CSS.escape(evidence)}"]`);
-    return own || sheet.querySelector('.truth');
+    return own || sheet.querySelector('.truth') || sheet;
   }
 
   #goHome(evidence: string | null, pace: number): void {
     this.#home = evidence;
-    const box = this.spot(evidence)?.getBoundingClientRect();
-    if (!box) return;
+    const box = this.spot(evidence).getBoundingClientRect();
     this.#sides = { x: 1, y: 1 };
     this.#aim(this.#onSheet(box.x + box.width / 2, box.y + box.height / 2), pace);
   }
@@ -153,7 +154,7 @@ export class Lamp {
   #chooseSides(light: Point): void {
     const box = this.#parts.sheet.getBoundingClientRect();
     const top = Math.max(0, -box.y);
-    const bottom = Math.min(box.height, innerHeight - box.y - BOTTOM_BUTTON);
+    const bottom = Math.min(box.height - BUTTON_ON_EDGE, innerHeight - box.y - BOTTOM_BUTTON);
     const { x, y } = this.#sides;
     this.#sides = {
       x: handleSide(x, light.x, REACH, HALF_HANDLE, 0, box.width),

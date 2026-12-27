@@ -1,0 +1,9 @@
+{
+ "name": "link-anchor-mismatch",
+ "margin": 2.434379208058571,
+ "score": 0.860082495347225,
+ "flagged": {
+  "1pct": true,
+  "01pct": true
+ }
+}

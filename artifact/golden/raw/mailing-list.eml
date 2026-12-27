@@ -1,0 +1,17 @@
+From: Camille <camille@example.org>
+To: louise@example.org
+Subject: Re: [dev] release plan
+Message-ID: <golden@example.org>
+Date: Thu, 29 Oct 2026 10:00:00 +0000
+List-Id: <dev.lists.example.org>
+Return-Path: <dev-bounces@lists.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+On Monday, Bob wrote:
+> Shall we ship the release on Friday?
+
+Yes, the patch is merged. I will update the list.
+_______________
+dev mailing list

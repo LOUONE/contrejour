@@ -45,6 +45,12 @@ export function feather({ advice, findings }: TextBoxes, wide: boolean): number[
 /** Farther than any edge of the window. */
 const FAR = 10_000;
 
+/** On the two pages, the header is the only text on the scene. */
+export function onlyHeader({ header }: TextBoxes): TextBoxes {
+  const below = { left: 0, top: FAR, bottom: FAR };
+  return { header, title: header, advice: header, examples: header, findings: below };
+}
+
 /**
  * The bands where the sky must stay dark: four times left, top, right, bottom. A band that is not
  * used is all zeros. On a wide screen the dawn crosses the page between the verdict and the evidence.

@@ -156,6 +156,14 @@ them**: this strip has no text, so it is allowed to be bright. The envelope rest
 touches the bottom of the page. Between the sheet and the envelope, leave room for the reflection of the
 sun.
 
+Under 1024 px, the row of examples ends with a button that opens a file: the envelope is far below. The
+four fit on one line of 390 px, so they are smaller there.
+
+**The two pages** (how to get an .eml file, method and limits) lie on the same landscape, as one wide
+sheet of paper in full light. The sun stays low behind their left edge. The title is at the size of a
+verdict, and the text has 68 characters per line at most. On a wide screen the titles of the sections
+stand in the margin, as in a book.
+
 ## Elevation & Depth
 
 Depth comes from the light, not from shadows. The sheet has one soft shadow towards you and a warm rim
@@ -179,6 +187,8 @@ Meaning always has a shape as well as a colour:
 - **Sunrise**, once, when the page opens. From blue night to dawn, the light crosses the sheet and
   stops on the main evidence. Any gesture finishes it at once.
 - **The sun follows** the pointer with a short delay, like something heavy.
+- **On a phone, a small sun** is the handle of the light. It mixes with the ink under it, so it never hides
+  a word.
 - **The lake moves only when the sun moves**, and settles three seconds later. At rest the page draws
   nothing at all, which is also good for the battery.
 - With `prefers-reduced-motion`: no sunrise, no ripples, the sun is simply where it should be.
@@ -202,8 +212,17 @@ Short, plain, kind. Tell people what to do before why. Never "safe". Never frigh
   sheet, or takes it back. Key `L`. On a phone it stays near the thumb while the sheet is there, and
   leaves with it.
 - **Evidence.** A ruled list, no cards. Choosing a line sends the sun to its passage.
+- **Technical details.** Under the list, closed, in small letters: the verdict does not come from here.
+  Each weight is a thin cream bar from a middle line, to the right towards phishing, to the left away
+  from it. The two sides are named once. No colour, because a weight is not evidence.
+- **Address.** A long one breaks after `@`, a dot or a hyphen before it breaks inside a word.
+- **Printed page.** `paper.lit`, ink, thin rules, no texture and no lamp. A link takes the link ink and a
+  line under it.
 - **Envelope.** Its inside has a pattern drawn from the fingerprint of the email. The same
-  email always has the same pattern. This is where you open a file.
+  email always has the same pattern. This is where you open a file. Closed, without a pattern, when there is
+  no email to show.
+- **Session.** A quiet ruled list on the paper of the envelope. Its signs take the truth inks, because
+  the sign colours are made for the sky.
 
 ## Do's and Don'ts
 

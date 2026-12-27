@@ -136,6 +136,7 @@ pub struct Model {
     layout: Layout,
     vocabulary: Vocabulary,
     trees: Vec<Tree>,
+    base_score: f64,
     calibration: Calibration,
     thresholds: Thresholds,
     bias: f64,
@@ -166,6 +167,7 @@ impl Model {
             layout: file.features,
             vocabulary,
             trees: file.trees,
+            base_score: file.base_score,
             calibration: file.calibration,
             thresholds: file.thresholds,
             bias,
@@ -176,6 +178,12 @@ impl Model {
     #[must_use]
     pub fn structured_names(&self) -> &[String] {
         &self.layout.structured
+    }
+
+    /// Whether a column holds a word or a pair of words. The columns after them hold runs of characters.
+    #[must_use]
+    pub fn is_word_column(&self, column: usize) -> bool {
+        (self.layout.word_columns.0..self.layout.word_columns.1).contains(&column)
     }
 
     /// How many characters of the body were read in training.
@@ -209,8 +217,10 @@ impl Model {
         for tree in &self.trees {
             add_contributions(tree, &features, &mut contributions);
         }
-        // This will become the base score plus the sum of `Tree::value`, once it is written.
-        let margin = self.bias + contributions.iter().sum::<f64>();
+        // The bias plus the contributions is the same number, up to its last digits. Many emails sit
+        // exactly on a threshold, so these digits count: we add in the order of Python.
+        let trees = self.trees.iter().map(|tree| tree.value(&features));
+        let margin = self.base_score + trees.sum::<f64>();
         let score = self.calibration.apply(sigmoid(margin));
         Ok(Explanation {
             features,

@@ -1,19 +1,18 @@
-import { initSync, summarise } from '../generated/contrejour_wasm.js';
+import { Core, initSync } from '../generated/contrejour_wasm.js';
 // The whole file as a data: URL string, placed in the worker bundle at build time.
 import wasmDataUrl from '../generated/contrejour_wasm_bg.wasm?inline';
-import type { Summary } from './messages.ts';
+import type { Report } from '../report.ts';
+import type { StartRequest } from './messages.ts';
 
 /** Never fetch, not even a data: URL: the CSP says connect-src 'none'. */
-function decodeDataUrl(dataUrl: string): Uint8Array<ArrayBuffer> {
-  const base64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
-  return Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
-}
+const decode = (base64: string): Uint8Array<ArrayBuffer> =>
+  Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
 
-/** Compiles the WebAssembly. Throws if the browser refuses. */
-export function startEngine(): void {
-  initSync({ module: decodeDataUrl(wasmDataUrl) });
-}
+export type Engine = { readEmail: (bytes: Uint8Array) => Report };
 
-export function readEmail(bytes: Uint8Array): Summary {
-  return JSON.parse(summarise(bytes));
+/** Compiles the WebAssembly and loads the model, once. Throws if the browser refuses. */
+export function startEngine({ model, vocabulary }: Omit<StartRequest, 'type'>): Engine {
+  initSync({ module: decode(wasmDataUrl.slice(wasmDataUrl.indexOf(',') + 1)) });
+  const core = new Core(new TextEncoder().encode(model), decode(vocabulary));
+  return { readEmail: (bytes) => JSON.parse(core.analyse(bytes)) };
 }

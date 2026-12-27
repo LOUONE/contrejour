@@ -6,7 +6,8 @@
   --watermark: 76px;
 
   position: relative;
-  min-height: 100%;
+  /* On a shorter sheet, the handle of the sun would have no place away from the light button. */
+  min-height: 300px;
   padding: 24px var(--sheet-inset-narrow) var(--watermark);
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -39,8 +40,13 @@
   white-space: nowrap;
 }
 
+/* Our words, not those of the email. */
 .front .date,
-[data-scene="css"] .date {
+.front .note,
+.front [data-missing],
+[data-scene="css"] .date,
+[data-scene="css"] .note,
+[data-scene="css"] [data-missing] {
   color: var(--ink-soft);
 }
 
@@ -66,6 +72,12 @@
   font-size: 16px;
   font-weight: 650;
   line-height: 1.4;
+}
+
+/* It goes to the next line in one piece, and only breaks when it is longer than a line. */
+.truth code {
+  display: inline-block;
+  max-width: 100%;
 }
 
 .front .truth {
@@ -119,6 +131,48 @@
 
 .lit .quote[data-strength="weak"] {
   text-decoration-color: var(--truth-weak);
+}
+
+.files {
+  white-space: normal;
+}
+
+/* The clip, then the name, and the truth under the name. */
+.files li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  justify-items: start;
+  padding-block: 8px;
+  border-top: 1px solid transparent;
+}
+
+.front .files li,
+[data-scene="css"] .files li {
+  border-color: color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.files .truth {
+  grid-column: 2;
+}
+
+.file-name {
+  margin-inline: -4px;
+  padding-inline: 4px;
+}
+
+.paper-clip {
+  width: 14px;
+  height: 18px;
+  margin-top: 4px;
+  fill: none;
+  stroke: transparent;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.front .paper-clip,
+[data-scene="css"] .paper-clip {
+  stroke: var(--ink);
 }
 
 .image {

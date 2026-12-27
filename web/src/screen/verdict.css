@@ -22,6 +22,22 @@
   --size: min(48px, 13.4cqi);
 }
 
+/* A failure. The heading only takes the focus for screen readers: there is nothing to press. */
+[data-failure] h2 {
+  --size: min(44px, 12.3cqi);
+}
+
+.verdict h2:focus-visible {
+  outline: none;
+}
+
+.failed-file {
+  display: block;
+  margin-top: 14px;
+  color: var(--sign-address);
+  overflow-wrap: anywhere;
+}
+
 /* In "Nothing suspicious", a g comes down on an i. */
 .verdict[data-level="nothing"] h2 {
   line-height: 1.02;
@@ -55,6 +71,11 @@
   text-wrap: balance;
 }
 
+.act a {
+  color: var(--cream);
+  text-underline-offset: 3px;
+}
+
 .act {
   margin-top: 8px;
   color: var(--cream-soft);
@@ -78,6 +99,14 @@
 
   [data-level="nothing"] h2 {
     --size: min(80px, 15.2cqi);
+  }
+
+  [data-failure] h2 {
+    --size: min(72px, 13.6cqi);
+  }
+
+  .failed-file {
+    margin-top: 22px;
   }
 
   .why {

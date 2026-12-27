@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { Analyser, MAX_BYTES, TIMEOUT_MS } from './analyser.ts';
+import { examples } from './examples.ts';
 import type { Done, WorkerResponse } from './worker/messages.ts';
 
 /** Stands in for a real Worker. The test decides what it answers, and when. */
@@ -14,24 +15,11 @@ class FakeWorker {
   }
 }
 
-const done: Done = {
-  type: 'done',
-  parseMs: 1,
-  summary: {
-    from_name: null,
-    from_address: 'a@b.example',
-    subject: 'Bonjour',
-    text_chars: 1,
-    html_chars: 0,
-    parts: 1,
-    attachments: [],
-    bytes: 3,
-  },
-};
+const done: Done = { type: 'done', report: examples.fr.colleague, ms: 1, requests: 0 };
 
 let workers: FakeWorker[];
 const latest = () => workers.at(-1) as FakeWorker;
-const email = () => new Blob(['abc']);
+const email = () => new File(['abc'], 'a.eml');
 
 function newAnalyser(): Analyser {
   return new Analyser(() => {
@@ -67,11 +55,11 @@ test('announces that the worker is ready', async () => {
 });
 
 test('sends the bytes as a transfer and returns the answer', async () => {
-  const result = newAnalyser().analyse(email(), 50);
+  const result = newAnalyser().analyse(email());
   await requestSent(latest());
 
   const [request, transferred] = latest().postMessage.mock.calls[0] ?? [];
-  expect(request).toMatchObject({ type: 'analyse', repeat: 50 });
+  expect(request).toMatchObject({ type: 'analyse', name: 'a.eml' });
   expect(request.bytes.byteLength).toBe(3);
   expect(transferred).toEqual([request.bytes]);
 
@@ -88,8 +76,8 @@ test('runs one analysis at a time, in order', async () => {
   latest().answer(done);
   await first;
   await requestSent(latest(), 2);
-  latest().answer({ ...done, parseMs: 2 });
-  expect(await second).toMatchObject({ parseMs: 2 });
+  latest().answer({ ...done, ms: 2 });
+  expect(await second).toMatchObject({ ms: 2 });
 });
 
 test('kills a silent worker after the timeout, then works again with a new one', async () => {
@@ -113,7 +101,7 @@ test('kills a silent worker after the timeout, then works again with a new one',
 });
 
 test('refuses a file that is too large without reading it', async () => {
-  const large = { size: MAX_BYTES + 1, arrayBuffer: vi.fn() } as unknown as Blob;
+  const large = { size: MAX_BYTES + 1, arrayBuffer: vi.fn() } as unknown as File;
   expect(await newAnalyser().analyse(large)).toEqual({ type: 'failed', reason: 'too-large' });
   expect(large.arrayBuffer).not.toHaveBeenCalled();
   expect(latest().postMessage).not.toHaveBeenCalled();
@@ -121,8 +109,18 @@ test('refuses a file that is too large without reading it', async () => {
 
 test('reports a file that the browser cannot read', async () => {
   const broken = { size: 1, arrayBuffer: () => Promise.reject(new Error('gone')) };
-  const result = await newAnalyser().analyse(broken as unknown as Blob);
+  const result = await newAnalyser().analyse(broken as unknown as File);
   expect(result).toEqual({ type: 'failed', reason: 'unreadable' });
+});
+
+test('keeps the worker after a file that is not an email', async () => {
+  const analyser = newAnalyser();
+  const result = analyser.analyse(email());
+  await requestSent(latest());
+  latest().answer({ type: 'failed', reason: 'not-an-email' });
+  expect(await result).toEqual({ type: 'failed', reason: 'not-an-email' });
+  expect(latest().terminate).not.toHaveBeenCalled();
+  expect(workers).toHaveLength(1);
 });
 
 test('replaces the worker when it crashes during an analysis', async () => {
@@ -140,6 +138,15 @@ test('does not loop when the worker cannot start', async () => {
   latest().onerror?.();
   expect(await analyser.started).toEqual({ type: 'failed', reason: 'wasm-unavailable' });
   expect(workers).toHaveLength(1);
+});
+
+test('says so when the page has no engine to start', async () => {
+  const analyser = new Analyser(() => {
+    throw new Error('cut');
+  });
+  const failed = { type: 'failed', reason: 'wasm-unavailable' };
+  expect(await analyser.started).toEqual(failed);
+  expect(await analyser.analyse(email())).toEqual(failed);
 });
 
 test('creates no worker when the browser has no WebAssembly', async () => {

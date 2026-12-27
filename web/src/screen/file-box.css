@@ -11,7 +11,23 @@
   line-height: 1.4;
 }
 
+.file-open {
+  display: grid;
+  justify-items: center;
+
+  & a {
+    padding-block: 6px 4px;
+    color: var(--link);
+    text-underline-offset: 3px;
+  }
+
+  & a:focus-visible {
+    outline-color: var(--link);
+  }
+}
+
 .open-file {
+  width: 100%;
   height: 44px;
   padding: 0 18px;
   border: 2px solid var(--ink);
@@ -27,6 +43,11 @@
   outline-color: var(--link);
 }
 
+.open-file:disabled {
+  border-style: dotted;
+  cursor: default;
+}
+
 /* A file is held over the page. */
 [data-ready] .open-file {
   border-style: dashed;
@@ -40,6 +61,10 @@
 @media (width >= 900px) {
   .file-box {
     margin-top: 0;
+  }
+
+  .file-open a {
+    padding-block: 2px 1px;
   }
 
   .file-row {

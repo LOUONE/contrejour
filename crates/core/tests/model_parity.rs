@@ -1,14 +1,17 @@
 //! The model side, compared with Python: `mailguard/src/mailguard/web/reader.py`.
 //!
-//! The made-up emails come with an artifact: the toy one of this folder, or the folder named by
-//! `CONTREJOUR_ARTIFACT`. The vectors come from `scripts/make_model_vectors.py`.
+//! The made-up emails come with each artifact: the toy one of this folder, and the real one. The vectors
+//! come from `scripts/make_model_vectors.py`.
+
+mod common;
 
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 use std::time::Instant;
 
+use common::artifacts;
 use contrejour_core::calibration::Calibration;
 use contrejour_core::model::{Explanation, LoadError, Model, UnknownFeature};
 use contrejour_core::tfidf::{each_char_term, each_word_term, normalise};
@@ -18,7 +21,7 @@ use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 
-/// The gate of the phase is 1e-6. We ask for more, to see a small mistake before it grows.
+/// 1e-6 would be enough. We ask for more, to see a small mistake before it grows.
 const TOLERANCE: f64 = 1e-9;
 
 fn tests_folder() -> PathBuf {
@@ -67,7 +70,7 @@ struct Artifact {
     golden: Vec<Golden>,
 }
 
-fn read_artifact(folder: &std::path::Path) -> Artifact {
+fn read_artifact(folder: &Path) -> Artifact {
     let model_json = fs::read(folder.join("model.json")).unwrap();
     let vocab = fs::read(folder.join("vocab.bin")).unwrap();
     let model = Model::load(&model_json, &vocab).unwrap();
@@ -83,12 +86,9 @@ fn read_artifact(folder: &std::path::Path) -> Artifact {
     }
 }
 
-/// Read once and shared by the tests, which run at the same time.
-static ARTIFACT: LazyLock<Artifact> = LazyLock::new(|| {
-    let folder = std::env::var_os("CONTREJOUR_ARTIFACT")
-        .map_or_else(|| tests_folder().join("toy"), PathBuf::from);
-    read_artifact(&folder)
-});
+/// Read once and shared by the tests, which run at the same time. The toy one, then the real one.
+static ARTIFACTS: LazyLock<[Artifact; 2]> =
+    LazyLock::new(|| artifacts().map(|folder| read_artifact(&folder)));
 
 /// Always the toy model: small enough to be loaded thousands of times.
 static TOY: LazyLock<Artifact> = LazyLock::new(|| read_artifact(&tests_folder().join("toy")));
@@ -105,7 +105,12 @@ fn explain(model: &Model, case: &Golden) -> Explanation {
 
 #[test]
 fn every_made_up_email_gives_the_numbers_of_python() {
-    let Artifact { model, golden, .. } = &*ARTIFACT;
+    for Artifact { model, golden, .. } in &*ARTIFACTS {
+        check_numbers(model, golden);
+    }
+}
+
+fn check_numbers(model: &Model, golden: &[Golden]) {
     let mut largest = BTreeMap::from([("margin", 0.0), ("score", 0.0), ("bias", 0.0)]);
     let mut largest_contribution: f64 = 0.0;
     for case in golden {
@@ -150,7 +155,7 @@ fn every_made_up_email_gives_the_numbers_of_python() {
         assert_eq!(found.flagged.one_percent, case.flagged["1pct"], "{name}");
         assert_eq!(found.flagged.tenth_percent, case.flagged["01pct"], "{name}");
     }
-    assert!(!golden.is_empty());
+    assert_eq!(golden.len(), 41);
     println!(
         "{} emails, {} columns. Largest gaps: {largest:?}, contribution {largest_contribution:e}",
         golden.len(),
@@ -167,7 +172,7 @@ fn time_per_email() {
         vocab,
         model,
         golden,
-    } = &*ARTIFACT;
+    } = &ARTIFACTS[1];
     let start = Instant::now();
     std::hint::black_box(Model::load(model_json, vocab).unwrap());
     println!("load: {:?}", start.elapsed());
@@ -197,7 +202,12 @@ fn an_unknown_name_is_an_error() {
 
 #[test]
 fn a_known_term_leads_back_to_the_text() {
-    let Artifact { model, golden, .. } = &*ARTIFACT;
+    for Artifact { model, golden, .. } in &*ARTIFACTS {
+        check_known_terms(model, golden);
+    }
+}
+
+fn check_known_terms(model: &Model, golden: &[Golden]) {
     for case in golden {
         let text = normalise(&case.scrubbed_text);
         let found = explain(model, case);

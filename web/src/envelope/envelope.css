@@ -5,8 +5,8 @@
   container-type: inline-size;
 }
 
-/* As wide as the envelope and longer than any text in it. */
-.envelope svg {
+/* As wide as the envelope. */
+.envelope > svg {
   position: absolute;
   top: 0;
   left: 0;
@@ -15,6 +15,8 @@
 
 .envelope-body {
   position: relative;
+  /* The drawing is a square. Below it, the paper goes on as far as the text. */
+  background: linear-gradient(transparent 100cqi, var(--paper-shade) 100cqi);
   /* The first number is the lowest point of the opening, in the drawing 600 wide. */
   padding: calc(132 / 600 * 100cqi + 14px) 16px 92px;
 }
@@ -66,6 +68,13 @@
 .envelope-folds {
   stroke: var(--ink);
   stroke-opacity: 0.13;
+}
+
+/* The flap is a second sheet of paper: a dark line under its edge. */
+.envelope-flap-down {
+  fill: color-mix(in srgb, var(--cream) 35%, transparent);
+  stroke: color-mix(in srgb, var(--ink) 45%, transparent);
+  stroke-width: 1.5;
 }
 
 @media (width >= 900px) {

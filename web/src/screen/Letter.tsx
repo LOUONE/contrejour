@@ -6,7 +6,8 @@ import { Sheet } from './Sheet.tsx';
 import type { LampControls } from './useLamp.ts';
 
 type Props = {
-  report: Report;
+  /** Null leaves the paper empty. */
+  report: Report | null;
   strings: Strings;
   selected: string | null;
   onSelect: (evidence: string) => void;
@@ -31,17 +32,22 @@ export function Letter({ report, strings, selected, onSelect, parts }: Props) {
     },
   };
 
+  const print = (lit: boolean) =>
+    report ? (
+      <Sheet report={report} strings={strings} passages={{ ...passages, lit }} />
+    ) : (
+      <div className="print" />
+    );
+
   return (
     <div className="stack" ref={parts.sheet} data-testid="sheet">
       {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a canvas is not focusable without a tabindex. */}
       <canvas className="paper" ref={parts.paper} aria-hidden="true" />
-      <article className="front">
-        <Sheet report={report} strings={strings} passages={{ ...passages, lit: false }} />
-      </article>
+      <article className="front">{print(false)}</article>
       <div className="clip" aria-hidden="true" inert>
         <div className="hole" ref={parts.hole} data-testid="light">
           <div className="lit" ref={parts.lit}>
-            <Sheet report={report} strings={strings} passages={{ ...passages, lit: true }} />
+            {print(true)}
           </div>
         </div>
       </div>

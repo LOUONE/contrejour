@@ -1,0 +1,40 @@
+Return-Path: <bounce@secure-paypal.example>
+Received: from mail.secure-paypal.example (mail.secure-paypal.example [198.51.100.23])
+	by mx.home.example with ESMTP id 4Tz8k21Q; Thu, 14 Jan 2027 08:42:09 +0100
+Authentication-Results: mx.home.example; spf=pass smtp.mailfrom=secure-paypal.example; dkim=none; dmarc=none
+Date: Thu, 14 Jan 2027 08:42:07 +0100
+From: "PayPal Customer Service" <alert@secure-paypal.example>
+To: robin@home.example
+Subject: Your account is limited
+Message-ID: <20270114074207.8f3a9c2e@secure-paypal.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Hello,
+
+We noticed unusual activity and limited access to your account. Please confirm your details within 24 hours, or it will be closed.
+
+www.paypal.com/verification
+
+Thank you for your trust,
+PayPal Customer Service
+
+--b1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+<!doctype html>
+<html lang="en">
+<body>
+<p>Hello,</p>
+<p>We noticed unusual activity and limited access to your account. Please confirm your details <b>within 24 hours</b>, or it will be closed.</p>
+<p><a href="http://198.51.100.23/paypal/login.php?id=8f3a9c2e">www.paypal.com/verification</a></p>
+<p>Thank you for your trust,<br>PayPal Customer Service</p>
+</body>
+</html>
+
+--b1--

@@ -1,10 +1,14 @@
 import type { Browser, Page } from '@playwright/test';
+import { CSP, headersFor } from '../build/headers.ts';
+import { examples } from '../src/examples.ts';
 import {
   ARRIVES,
   capture,
   expect,
   expectLightOn,
   light,
+  mainOf,
+  rankOf,
   spot,
   test,
   withoutMotion,
@@ -62,7 +66,17 @@ const withoutWebGL = (page: Page) =>
     } as typeof getContext;
   });
 
-const TEXTS = ['.header', '.verdict h2', '.why', '.act', '.examples', '.evidence', '.calculated'];
+const TEXTS = [
+  '.header',
+  '.verdict h2',
+  '.why',
+  '.act',
+  '.examples',
+  '.evidence',
+  '.technical',
+  '.calculated',
+  '.links',
+];
 
 /**
  * The highest relative luminance (WCAG 2) of the pixels behind the texts that are on the screen. The
@@ -176,6 +190,39 @@ for (const [name, width, height] of [
   }
 }
 
+for (const width of [390, 1440]) {
+  test(`behind a page, the sun is up and the header stays readable: ${width} px`, async ({
+    page,
+    open,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await withoutMotion(page);
+    // The page opens here, so the sheet of the email never had a size.
+    await open('', '#method');
+    await page.waitForTimeout(500);
+    expect(await brightestBehindTexts(page)).toBeLessThanOrEqual(0.11);
+    // Beside the page, on the horizon: the dawn, or the painted sky.
+    const leaf = await page.getByTestId('page').boundingBox();
+    expect(leaf?.x).toBeGreaterThan(0);
+    const picture = await capture(page);
+    const brightest = await page.evaluate(
+      async ([data, width]) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${data}`;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        const pen = canvas.getContext('2d');
+        if (!pen) throw new Error('No 2D canvas');
+        pen.drawImage(image, 0, -380);
+        const { data: rgba } = pen.getImageData(0, 0, width, 60);
+        return Math.max(...rgba.filter((_, i) => i % 4 === 0));
+      },
+      [picture, Math.floor(leaf?.x ?? 0)] as const,
+    );
+    expect(brightest).toBeGreaterThan((await scene(page)) === 'webgl' ? 120 : 20);
+  });
+}
+
 test('the lake shows between the sheet and the envelope', async ({ page, open }) => {
   await withoutMotion(page);
   await open();
@@ -214,8 +261,8 @@ test('at rest, the page draws nothing', async ({ page, open }) => {
   expect(await draws(page)).toBe(before);
 
   // And it wakes up.
-  await page.getByTestId('evidence').getByRole('button').nth(1).click();
-  await expectLightOn(page, spot(page, 'link'));
+  await page.getByTestId('evidence').getByRole('button').nth(rankOf('link-to-ip')).click();
+  await expectLightOn(page, spot(page, 'link-to-ip-1'));
   expect(await draws(page)).toBeGreaterThan(before);
   await expectRest(page);
 });
@@ -225,8 +272,10 @@ test('without WebGL2, the screen still says everything', async ({ page, open }) 
   await open();
   expect(await scene(page)).toBe('css');
   await expect(page.getByRole('heading', { name: 'Ne clique pas.' })).toBeVisible();
-  await expect(page.getByTestId('evidence').getByRole('button')).toHaveCount(4);
-  await expectLightOn(page, spot(page, 'sender'));
+  await expect(page.getByTestId('evidence').getByRole('button')).toHaveCount(
+    examples.fr.paypal.evidence.length,
+  );
+  await expectLightOn(page, spot(page, mainOf('paypal')));
   await expect(page.locator('.lit .truth').first()).toBeVisible();
   await page.keyboard.press('l');
   await expect(page.locator('html')).toHaveAttribute('data-light', 'all');
@@ -266,8 +315,8 @@ const seenSun = (page: Page) =>
 test('the sun rises once', async ({ page, open }) => {
   await recordSun(page);
   await open();
-  await page.getByRole('button', { name: 'La newsletter' }).click();
-  await expectLightOn(page, spot(page, 'link'));
+  await page.getByRole('button', { name: 'Le colis' }).click();
+  await expectLightOn(page, spot(page, mainOf('parcel')));
   expect(await seenSun(page)).toEqual(['rising', 'up']);
 });
 
@@ -296,14 +345,15 @@ for (const width of [390, 1440]) {
   test(`a hostile domain breaks nothing: ${width} px`, async ({ page, open }) => {
     await page.setViewportSize({ width, height: 900 });
     const hostile = `\u202E\u2066${'long-'.repeat(48)}\u05D0\u05D1.example`;
-    // The reports are in the bundle for now, so this is where the email can be changed.
-    await page.route('**/assets/index-*.js', async (route) => {
+    // The reports of the examples are in the script, so its hash changes too.
+    await page.route(/\/(\?.*)?$/, async (route) => {
       const response = await route.fetch();
       const body = (await response.text()).replaceAll('secure-paypal.example', hostile);
-      await route.fulfill({ response, body });
+      const headers = { ...response.headers(), [CSP.toLowerCase()]: headersFor(body)[CSP] ?? '' };
+      await route.fulfill({ body, headers });
     });
     await open();
-    await expect(spot(page, 'sender')).toContainText('[U+202E][U+2066]long-');
+    await expect(spot(page, mainOf('paypal'))).toContainText('[U+202E][U+2066]long-');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const outside = await page.evaluate(
       () =>
@@ -350,8 +400,8 @@ test.describe('without a graphics card', () => {
     // Opening the page is not measured: to answer that it has no graphics card, Chromium first starts
     // its own software renderer, which takes 0.5 to 5 seconds on slow cores. From here on, it is us.
     await page.evaluate(() => Object.assign(window, { longest: 0 }));
-    await page.getByTestId('evidence').getByRole('button').nth(1).click();
-    await expectLightOn(page, spot(page, 'link'));
+    await page.getByTestId('evidence').getByRole('button').nth(rankOf('link-to-ip')).click();
+    await expectLightOn(page, spot(page, 'link-to-ip-1'));
     const longest = await page.evaluate(() => (window as unknown as { longest: number }).longest);
     expect(longest).toBeLessThan(500);
     await page.close();

@@ -61,9 +61,13 @@ describe('handleSide', () => {
     expect(side(-1, 124)).toBe(1);
   });
 
-  it('does not hesitate when there is room nowhere', () => {
+  it('goes out the least when there is room nowhere, and does not hesitate', () => {
     expect(handleSide(1, 50, 97, 28, 0, 100)).toBe(1);
     expect(handleSide(-1, 50, 97, 28, 0, 100)).toBe(-1);
+    for (const from of [1, -1] as const) {
+      expect(handleSide(from, 60, 97, 28, 0, 100)).toBe(-1);
+      expect(handleSide(from, 40, 97, 28, 0, 100)).toBe(1);
+    }
   });
 
   it('always keeps the handle on a phone sheet', () => {

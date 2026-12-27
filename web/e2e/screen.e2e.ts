@@ -1,5 +1,3 @@
-import AxeBuilder from '@axe-core/playwright';
-import type { Page } from '@playwright/test';
 import { translations } from '../src/i18n.ts';
 import {
   ARRIVES,
@@ -7,47 +5,45 @@ import {
   evidence,
   expect,
   expectLightOn,
+  expectNoViolation,
   light,
+  mainOf,
+  openFile,
+  rankOf,
   spot,
   test,
+  textsOutside,
   withoutMotion,
 } from './screen.ts';
 
-// The main screen, as it is deployed: web/dist, with the headers of vercel.json.
+// The main screen, as it is deployed: web/dist, with the headers of build/headers.ts.
 
 const { fr } = translations;
 
 for (const query of ['lang=fr', 'lang=en', 'light=all']) {
-  for (const email of ['paypal', 'colleague', 'newsletter']) {
+  for (const email of ['paypal', 'parcel', 'colleague']) {
     test(`axe finds nothing: ${query}, ${email}`, async ({ page, open }) => {
       await withoutMotion(page);
       await open(`${query}&email=${email}`);
-      // The truths still fade in.
-      await page.evaluate(() =>
-        Promise.all(document.getAnimations().map(({ finished }) => finished)).then(() => undefined),
-      );
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      expect(violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)])).toEqual([]);
+      await expectNoViolation(page);
     });
   }
 }
 
 test('nothing leaves while someone uses the page', async ({ page, site, open }) => {
   await open();
+  await expect(page.locator('html')).toHaveAttribute('data-engine', 'ready', ARRIVES);
   const before = site.requests().length;
   expect(before).toBeGreaterThan(0);
 
   await evidence(page).nth(1).click();
   await page.keyboard.press('l');
-  await page.getByRole('button', { name: fr.exampleNames.newsletter }).click();
-  await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.locator('.front .image').click();
-  await page.locator('input[type="file"]').setInputFiles({
-    name: 'test.eml',
-    mimeType: 'message/rfc822',
-    buffer: Buffer.from('Subject: test'),
-  });
-  await expect(page.getByText(translations.en.notYet)).toBeVisible();
+  await page.getByRole('button', { name: fr.exampleNames.parcel }).click();
+  await page.locator('.front .link button').click();
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await openFile(page, { name: 'test.eml', content: 'Subject: test' });
+  await expect(page.locator('.front .subject')).toHaveText('test');
   await page.waitForTimeout(500);
 
   expect(site.requests().slice(before)).toEqual([]);
@@ -68,11 +64,11 @@ test('the key L lights everything, and not with Ctrl', async ({ page, open }) =>
 
 test('the sun rests on the main evidence, then goes where you click', async ({ page, open }) => {
   await open();
-  await expectLightOn(page, spot(page, 'sender'));
-  await evidence(page).nth(1).click();
-  await expectLightOn(page, spot(page, 'link'));
-  await evidence(page).nth(2).click();
-  await expectLightOn(page, spot(page, 'deadline'));
+  await expectLightOn(page, spot(page, mainOf('paypal')));
+  await evidence(page).nth(rankOf('link-to-ip')).click();
+  await expectLightOn(page, spot(page, 'link-to-ip-1'));
+  await evidence(page).nth(rankOf('deadline')).click();
+  await expectLightOn(page, spot(page, 'deadline-1'));
 });
 
 test('without evidence, the sun rests on the sender', async ({ page, open }) => {
@@ -93,13 +89,13 @@ test('the light follows the mouse, then goes back', async ({ page, open, isMobil
     expect(Math.hypot(x - sheet.x - 400, y - sheet.y - 300)).toBeLessThan(2);
   }).toPass(ARRIVES);
   await page.mouse.move(sheet.x + sheet.width + 40, sheet.y + 300);
-  await expectLightOn(page, spot(page, 'sender'));
+  await expectLightOn(page, spot(page, mainOf('paypal')));
 });
 
 test('a passage marks its evidence in the list', async ({ page, open }) => {
   await open();
   await page.locator('.front').getByRole('button', { name: 'sous 24 heures' }).click();
-  await expect(evidence(page).nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await expect(evidence(page).nth(rankOf('deadline'))).toHaveAttribute('aria-pressed', 'true');
   await expect(evidence(page).nth(0)).toHaveAttribute('aria-pressed', 'false');
 });
 
@@ -107,7 +103,7 @@ test('everything works with the keyboard', async ({ page, open, browserName }) =
   await open();
   // On a Mac, Safari only stops at buttons with Alt.
   const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
-  const link = evidence(page).nth(1);
+  const link = evidence(page).nth(rankOf('link-to-ip'));
   for (let presses = 0; presses < 30; presses++) {
     await page.keyboard.press(tab);
     if (await link.evaluate((element) => element === document.activeElement)) break;
@@ -115,7 +111,7 @@ test('everything works with the keyboard', async ({ page, open, browserName }) =
   await expect(link).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(link).toHaveAttribute('aria-pressed', 'true');
-  await expectLightOn(page, spot(page, 'link'));
+  await expectLightOn(page, spot(page, 'link-to-ip-1'));
 
   await page.getByRole('button', { name: fr.moveSun }).focus();
   const before = await centre(light(page));
@@ -134,7 +130,7 @@ test.describe('on a phone', () => {
   test('the handle takes the light to the far corner', async ({ page, open, browserName }) => {
     await open();
     const handle = page.getByRole('button', { name: fr.moveSun });
-    await expectLightOn(page, spot(page, 'sender'));
+    await expectLightOn(page, spot(page, mainOf('paypal')));
     const from = await centre(handle);
     const sheet = await page.getByTestId('sheet').boundingBox();
     if (!sheet) throw new Error('No sheet');
@@ -193,7 +189,7 @@ test.describe('on a phone', () => {
   test('the verdict and the first truth need no scrolling', async ({ page, open }) => {
     for (const lang of ['fr', 'en']) {
       await open(`lang=${lang}`);
-      const truth = await spot(page, 'sender').boundingBox();
+      const truth = await spot(page, mainOf('paypal')).boundingBox();
       const button = await page.locator('.light-button').boundingBox();
       if (!truth || !button) throw new Error('Missing');
       expect(truth.y + truth.height).toBeLessThan(button.y);
@@ -217,7 +213,7 @@ test.describe('on a phone', () => {
       send('pointerup', y + 100);
     });
     await page.waitForTimeout(500);
-    await expectLightOn(page, spot(page, 'sender'));
+    await expectLightOn(page, spot(page, mainOf('paypal')));
   });
 
   test('the light button stays with the sheet, and never covers the envelope', async ({
@@ -228,35 +224,23 @@ test.describe('on a phone', () => {
     const button = page.locator('.light-button');
     await expect(button).toBeInViewport({ ratio: 1 });
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-    await expect(page.getByTestId('envelope')).toBeInViewport();
-    await expect(button).not.toBeInViewport();
+    const envelope = page.getByTestId('envelope');
+    await expect(envelope).toBeInViewport();
+    const top = (await envelope.boundingBox())?.y ?? 0;
+    await expect
+      .poll(async () => {
+        const box = await button.boundingBox();
+        return box ? box.y + box.height : Number.POSITIVE_INFINITY;
+      })
+      .toBeLessThan(top);
   });
 
   test('a choice in the list brings its passage into view', async ({ page, open }) => {
     await open();
-    await evidence(page).nth(3).tap();
-    await expect(spot(page, 'image')).toBeInViewport();
-    await expectLightOn(page, spot(page, 'image'));
+    await evidence(page).nth(rankOf('link-to-ip')).tap();
+    await expect(spot(page, 'link-to-ip-1')).toBeInViewport();
+    await expectLightOn(page, spot(page, 'link-to-ip-1'));
   });
-});
-
-/** The texts that go over the right edge. overflow-x: clip hides them, so scrollWidth is not enough. */
-const textsOutside = (page: Page) =>
-  page.evaluate(() =>
-    [...document.querySelectorAll('h1, h2, p, code, button:not(.handle)')]
-      .filter((element) => !element.closest('.lit, .for-screen-readers'))
-      .filter((element) => element.getBoundingClientRect().right > innerWidth)
-      .map((element) => element.textContent),
-  );
-
-// Safari runs the script of the page before the stylesheet has arrived. The other browsers wait.
-test('a stylesheet that arrives late breaks nothing', async ({ page, open }) => {
-  await page.route('**/*.css', async (route) => {
-    await new Promise((done) => setTimeout(done, 1000));
-    await route.continue();
-  });
-  await open('email=paypal');
-  await expect(page.locator('.verdict h2')).toBeVisible();
 });
 
 for (const width of [320, 390, 900, 1024, 1200, 1280, 1440, 1920]) {
@@ -264,7 +248,7 @@ for (const width of [320, 390, 900, 1024, 1200, 1280, 1440, 1920]) {
     test(`everything fits in the width: ${width} px, ${lang}`, async ({ page, open }) => {
       await page.setViewportSize({ width, height: 900 });
       await withoutMotion(page);
-      for (const email of ['paypal', 'colleague', 'newsletter']) {
+      for (const email of ['paypal', 'parcel', 'colleague']) {
         await open(`lang=${lang}&email=${email}`);
         await expect(page.locator('html')).toHaveAttribute('lang', lang);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -285,7 +269,7 @@ for (const width of [320, 390, 900, 1024, 1200, 1280, 1440, 1920]) {
             word: box('.last-word'),
             sign: document.querySelector('.last-word .sign')?.getBoundingClientRect().bottom ?? 0,
             // On a smaller screen, the lead is one hidden pixel.
-            header: ['.header h1', '.lead', '.examples', '.languages']
+            header: ['.brand', '.lead', '.examples', '.languages']
               .filter((selector) => (document.querySelector(selector)?.clientWidth ?? 0) > 1)
               .map(box),
           };
@@ -306,7 +290,7 @@ test('everything fits in 1440 x 900, with room for the reflection', async ({ pag
   await page.setViewportSize({ width: 1440, height: 900 });
   await withoutMotion(page);
   for (const lang of ['fr', 'en'] as const) {
-    for (const email of ['paypal', 'colleague', 'newsletter']) {
+    for (const email of ['paypal', 'parcel', 'colleague']) {
       await open(`lang=${lang}&email=${email}`);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       const name = `${lang}, ${email}`;
@@ -320,37 +304,19 @@ test('everything fits in 1440 x 900, with room for the reflection', async ({ pag
   }
 });
 
-test('a dropped file is not opened', async ({ page, open }) => {
-  await open();
-  const address = page.url();
-  const dataTransfer = await page.evaluateHandle(() => {
-    const data = new DataTransfer();
-    data.items.add(new File(['Subject: test'], 'test.eml'));
-    return data;
-  });
-  await page.dispatchEvent('h2', 'dragover', { dataTransfer });
-  await expect(page.getByRole('button', { name: fr.dropHere })).toBeVisible();
-  await page.dispatchEvent('h2', 'drop', { dataTransfer });
-  await expect(page.getByRole('status')).toHaveText(fr.notYet);
-  await expect(page.getByRole('button', { name: fr.openFile })).toBeVisible();
-  expect(page.url()).toBe(address);
-});
-
 for (const [width, height] of [
   [1440, 900],
   [390, 760],
 ] as const) {
-  for (const lang of ['fr', 'en']) {
+  for (const lang of ['fr', 'en'] as const) {
     test(`at rest, the light shows the whole truth: ${width} px, ${lang}`, async ({
       page,
       open,
     }) => {
       await page.setViewportSize({ width, height });
       await withoutMotion(page);
-      for (const [email, main] of [
-        ['paypal', 'sender'],
-        ['newsletter', 'link'],
-      ] as const) {
+      for (const email of ['paypal', 'parcel'] as const) {
+        const main = mainOf(email, lang);
         await open(`lang=${lang}&email=${email}`);
         await expectLightOn(page, spot(page, main));
         const truth = await spot(page, main).boundingBox();

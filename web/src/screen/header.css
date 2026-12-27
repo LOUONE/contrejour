@@ -5,7 +5,7 @@
   padding-top: 22px;
 }
 
-h1 {
+.brand {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -45,12 +45,33 @@ h1 {
   font-size: 15px;
 }
 
-.examples {
+.examples,
+.examples fieldset {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 20px;
+  column-gap: 14px;
+}
+
+/* The three names and the button fit in one line of 358 px, in both languages. */
+.examples {
   margin-top: 14px;
-  font-size: 15px;
+  font-size: 14px;
+}
+
+/* Not an example: it opens the files of the reader. On a wide screen, the envelope is in view. */
+.open-yours {
+  margin-inline-start: auto;
+  font-weight: 600;
+  line-height: 32px;
+  text-decoration: underline 1px;
+  text-underline-offset: 5px;
+  white-space: nowrap;
+}
+
+.open-yours:disabled {
+  color: var(--cream-soft);
+  text-decoration: none;
+  cursor: default;
 }
 
 /* A choice between a few words: the languages and the examples. */
@@ -79,7 +100,8 @@ h1 {
 }
 
 @media (pointer: coarse) {
-  .choice {
+  .choice,
+  .open-yours {
     min-width: 44px;
     line-height: 44px;
   }
@@ -105,6 +127,12 @@ h1 {
     top: 22px;
     right: calc(28px + 92px + 8px);
     margin: 0;
+    font-size: 15px;
+  }
+
+  .examples,
+  .examples fieldset {
+    column-gap: 20px;
   }
 
   @media (pointer: coarse) {
@@ -115,5 +143,11 @@ h1 {
     .examples {
       top: 16px;
     }
+  }
+}
+
+@media (width >= 1024px) {
+  .open-yours {
+    display: none;
   }
 }

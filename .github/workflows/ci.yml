@@ -75,17 +75,17 @@ jobs:
         run: make size
 
   e2e:
-    name: ${{ matrix.name }}, three browsers
+    name: ${{ matrix.half.name }}, ${{ matrix.browser }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: Zero network
-            target: e2e-network
-          - name: Main screen
-            target: e2e-screen WORKERS=2
+        # These machines have no graphics card, so each browser gets its own.
+        browser: [chromium, firefox, webkit]
+        half:
+          - { name: Zero network, target: e2e-network }
+          - { name: Main screen, target: e2e-screen }
     env:
       PLAYWRIGHT_BROWSERS_PATH: 0
     steps:
@@ -104,8 +104,5 @@ jobs:
       - run: make setup-web
       - name: Install the browsers and the system libraries they need
         working-directory: web
-        run: npx playwright install --with-deps chromium firefox webkit
-      - run: make ${{ matrix.target }}
-      - name: Print the report
-        if: always() && matrix.target == 'e2e-network'
-        run: cat docs/reports/zero-network.md
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: make ${{ matrix.half.target }} WORKERS=2 BROWSER=${{ matrix.browser }}

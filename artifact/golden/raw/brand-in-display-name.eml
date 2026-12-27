@@ -1,0 +1,10 @@
+From: "PayPal Security" <no-reply@account-check.example>
+To: louise@example.org
+Subject: Unusual activity
+Message-ID: <golden@example.org>
+Date: Thu, 29 Oct 2026 10:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Dear customer, Your account is suspended. Please verify your password within 24 hours at https://secure.account-check.example/login
