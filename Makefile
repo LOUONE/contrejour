@@ -114,13 +114,15 @@ setup-e2e:
 e2e: build-web
 	cd web && npm run e2e
 
-# CI runs the two halves on two machines. The browsers draw this screen without a graphics card there,
-# so it also asks for fewer of them at the same time.
+# CI runs each half and each browser on its own machine, for example:
+#   make e2e-screen BROWSER=firefox WORKERS=2
+E2E_OPTIONS = $(if $(filter command line,$(origin BROWSER)),--project=$(BROWSER)) $(if $(WORKERS),--workers=$(WORKERS))
+
 e2e-screen: build-web
-	cd web && npm run e2e -- screen scene open one-file $(if $(WORKERS),--workers=$(WORKERS))
+	cd web && npm run e2e -- screen scene open one-file $(E2E_OPTIONS)
 
 e2e-network: build-web
-	cd web && npm run e2e -- zero-network $(if $(WORKERS),--workers=$(WORKERS))
+	cd web && npm run e2e -- zero-network $(E2E_OPTIONS)
 
 shots: build-web
 	cd web && npm run --silent shots
