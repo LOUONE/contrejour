@@ -86,8 +86,8 @@ make e2e        # the screen, then the attacker, in three browsers
 
 - [Decisions](docs/adr), one page each, with what was refused
 - [How the screen behaves](docs/design.md) and [the visual identity](DESIGN.md)
-- [Working with a coding agent](docs/working-with-an-agent.md): I built this with Claude Code. What went
-  wrong, and what caught it
+- [Working with a coding agent](docs/working-with-an-agent.md): I built this with Claude Code. The rules
+  I gave it, what went wrong, and what caught it
 
 ## Credits
 

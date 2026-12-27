@@ -102,7 +102,7 @@ export const en = ({ date, phishing, honest, personal }: Numbers): PageTexts => 
         title: 'The data',
         blocks: [
           '[Phishing corpus](nazario) by Jose Nazario (CC BY 4.0) and the [SpamAssassin public corpus](spamassassin). The training and the measures of the model are in [mailguard](mailguard), another repository.',
-          'Louis Forrer, 2026. Built with Claude Code. The code is public, and the [repository](story) tells how that went.',
+          'Louis Forrer, 2026. Built with Claude Code. The code is public, and the [repository](story) tells how the work went.',
         ],
       },
     ],

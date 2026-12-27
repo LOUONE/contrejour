@@ -1,6 +1,6 @@
 # What can leave the page
 
-Written by `make e2e` on 2026-12-26. Do not edit it by hand.
+Written by `make e2e` on 2026-12-27. Do not edit it by hand.
 
 Contrejour promises that an email never leaves the device. This report checks how far that is true.
 
@@ -9,7 +9,7 @@ headers. Its Content Security Policy (CSP) is the list of what the browser lets 
 
 ```
 default-src 'none';
-script-src 'sha256-YCo0XHDvKweQsNWexYcHDY1dlQJhF8xOYzLC6Vn7yWI=' 'wasm-unsafe-eval';
+script-src 'sha256-YuhMCrioswgsKTW0MNLOGbbTgMxtayOjxbuOkopivJo=' 'wasm-unsafe-eval';
 worker-src blob:;
 font-src data:;
 style-src 'sha256-kTI4sNBhMwqmWvGoLyLGxnVeIE2e2cXvGAavB0a4Nhw=';
@@ -171,4 +171,4 @@ In bytes:
 
 | Raw | gzip | brotli |
 | --- | --- | --- |
-| 2678598 | 1081643 | 912512 |
+| 2678610 | 1081658 | 913791 |
